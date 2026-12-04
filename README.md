@@ -12,7 +12,7 @@ AI 유기합성학 기말 프로젝트. 중심 후보 CHEMBL4909099에서 아마
 
 ## 새 복제본에서 보고서 재현
 
-Windows 10/11 x64에서 ZIP을 풀거나 저장소를 복제한 후 **`run-report.cmd`를 한 번 실행**한다. 첫 실행에는 인터넷과 개인 Upstage API 키가 필요하다. 키는 숨김 입력으로 받으며, Solar API 사용에는 계정 요금이 적용될 수 있다. Python·OpenCode·보고서 라이브러리는 사용자 폴더에 준비되며 Microsoft Word는 필요하지 않다.
+Windows 10/11 x64에서 ZIP을 풀거나 저장소를 복제한 후 **`run-report.cmd`를 한 번 실행**한다. 첫 실행에는 인터넷이 필요하다. 본문을 새로 작성하려면 자신의 Upstage API 키를 숨김 입력란에 넣는다. 키 없이 제출본을 그대로 재현하려면 입력란에서 Enter를 누른다. Python과 보고서 라이브러리는 사용자 폴더에 준비되며 Microsoft Word는 필요하지 않다. 독립 작성 시 OpenCode를 자동으로 준비하고 Solar API를 호출한다. 본문 검산에서 오류가 확인될 경우 빈 환경에서 한 번 더 작성하며, 각 호출에 계정 요금이 적용될 수 있다.
 
 기본 실행은 매번 빈 폴더에서 출발한다. 저장소의 `report/`와 이전 세션을 입력에서 제외하고 351회 탐색 원본을 검산해 표를 다시 만들며, 새 Solar Pro 4 세션이 본문을 작성한다. 완성된 DOCX와 PDF, 표, 본문, 생성 기록은 콘솔에 표시되는 `runs/<실행 시각>-<구분값>/`에 함께 저장된다. 같은 입력으로 생성한 서술은 실행마다 표현이 달라질 수 있다.
 
@@ -22,11 +22,11 @@ API 키 없이 제출 당시 결과만 재현할 때는 `run-report.cmd -Replay`
 
 ### 개별 검산 명령
 
-아래 명령은 저장소 루트에서 실행한다. 검산은 Python 3.8 이상과 표준 라이브러리를 사용한다. Word 문서 생성에는 python-docx 1.2.0이 필요하다.
+아래 명령은 Windows x64 저장소 루트에서 Python 3.11로 개별 실행할 때 사용한다. 경로 검산은 표준 라이브러리로 수행한다. 문서와 구조 그림을 함께 만들 때는 고정 버전 패키지 목록을 사용한다.
 
 ```powershell
 python skill/synthesis-report/scripts/prepare.py
-python -m pip install python-docx==1.2.0
+python -m pip install --require-hashes -r skill/synthesis-report/scripts/report-requirements.txt
 python skill/synthesis-report/scripts/render.py
 ```
 

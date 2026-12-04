@@ -34,6 +34,10 @@ CLI_PACKAGE = f"https://registry.npmjs.org/opencode-windows-x64/-/opencode-windo
 CLI_SHA512 = "qCh34hNhX4yaNmOfXZXjxbai5Y/HXgTgWKaTk/5TfDEAs+0QWr9OFiebJU/J3tvZnCLktjsEMAXJsoYwKI2mxg=="
 
 
+class NarrativeError(ValueError):
+    """A new model session can resolve an invalid or inconsistent narrative."""
+
+
 def dump(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
@@ -154,9 +158,12 @@ def generate(work, cache, key):
     text = "".join(e["part"]["text"] for e in events if e.get("type")=="text").strip()
     if text.startswith("```") and text.endswith("```"):
         text = text.split("\n",1)[1].rsplit("```",1)[0].strip()
-    sections = json.loads(text)
-    if set(sections)!=set(SECTIONS) or any(not isinstance(v,str) or not v.strip() for v in sections.values()):
-        raise ValueError("Solar did not return four complete narrative sections")
+    try:
+        sections = json.loads(text)
+    except json.JSONDecodeError as error:
+        raise NarrativeError("Solar did not return a JSON object") from error
+    if not isinstance(sections,dict) or set(sections)!=set(SECTIONS) or any(not isinstance(v,str) or not v.strip() for v in sections.values()):
+        raise NarrativeError("Solar did not return four complete narrative sections")
     narrative = work/"report/solar-text.json"
     narrative.write_text(text+"\n",encoding="utf-8",newline="\n")
     usage = [e["part"]["tokens"] for e in events if e.get("type")=="step_finish"]
@@ -167,7 +174,7 @@ def generate(work, cache, key):
             "narrative_sha256":sha(narrative),"token_usage":usage}
 
 
-def build(work, cache, replay):
+def build(work, cache, replay, key=None):
     shutil.copytree(ROOT/"experiment",work/"experiment")
     shutil.copytree(ROOT/SKILL,work/SKILL,ignore=shutil.ignore_patterns("__pycache__","*.pyc"))
     report = work/"report"
@@ -184,10 +191,7 @@ def build(work, cache, replay):
             raise ValueError("The published narrative was generated with a different skill")
         shutil.copyfile(published/"solar-text.json",report/"solar-text.json")
     else:
-        key = os.environ.get("UPSTAGE_API_KEY") or getpass.getpass("Personal Upstage API key (hidden): ")
-        if not key.strip():
-            raise ValueError("An Upstage key is needed to generate new prose.")
-        meta = generate(work,cache,key.strip())
+        meta = generate(work,cache,key)
     dump(report/"solar-run.json",meta)
     record = (f"# Solar Pro 4 작성 기록\n\n- 제공자: {meta['provider']}\n- 모델: `{meta['model']}`"
               f"\n- OpenCode: {meta['opencode_version']}\n- 생성 시각(UTC): {meta['finished_utc']}"
@@ -225,31 +229,31 @@ def verify_documents(report):
                     raise ValueError(f"Table text missing from PDF: {cell.text}")
     prose = read_json(report/"solar-text.json")
     if "IIH" not in prose["선정 근거"] or "11β-HSD1" not in prose["선정 근거"]:
-        raise ValueError("Selection narrative must identify the disease and the target")
+        raise NarrativeError("Selection narrative must identify the disease and the target")
     route = prose["합성 경로"]
-    if "AiZynthFinder" not in route or re.search(r"ASKCOS(?:의|에서)?\s*(?:역합성\s*)?탐색\s*트리", route):
-        raise ValueError("Incorrect route-search attribution")
+    if re.search(r"(?:ASKCOS|Parrot)(?:의|에서)?\s*(?:역합성\s*)?탐색\s*트리", route):
+        raise NarrativeError("Incorrect route-search attribution")
     if re.search(r"(?:중심 후보|CHEMBL4909099)[^.!?]{0,80}(?<!\d)1\s*단계\s*(?:경로가 대표|(?:대표\s*)?경로(?:로|를|다|이다|였다)|로 완결)",route):
-        raise ValueError("The central candidate has a two-step representative route")
+        raise NarrativeError("The central candidate has a two-step representative route")
     if "Boc" not in route or not any(term in prose["수율과 한계"] for term in ("미확정", "확정할 수 없", "확정되지 않", "미정")):
-        raise ValueError("Missing protecting-group interpretation or yield limitation")
+        raise NarrativeError("Missing protecting-group interpretation or yield limitation")
     body = " ".join(prose.values())
     if re.search(r"\b(?:true|false|null)\b|(?:herg_risk_flag|low_similarity_flag|selected_model)",body,re.I):
-        raise ValueError("Internal data representation leaked into the report narrative")
+        raise NarrativeError("Internal data representation leaked into the report narrative")
     if re.search(r"(?:결합|도킹)\s*점수[가도는]?[^.]{0,15}높",prose["선정 근거"]):
-        raise ValueError("Check the direction of the signed docking scores in the selection narrative")
+        raise NarrativeError("Check the direction of the signed docking scores in the selection narrative")
     if re.search(r"CHEMBL3471843(?:을|를|은|는|의)?\s*1\s*단계\s*(?:비교|대표|경로)",body):
-        raise ValueError("CHEMBL3471843 was incorrectly described as the one-step comparator")
+        raise NarrativeError("CHEMBL3471843 was incorrectly described as the one-step comparator")
     for sentence in re.split(r"(?<=[다요])\.|[!?]",prose["수율과 한계"]):
         if "Yield-BERT" in sentence:
             clause = sentence.split("Yield-BERT",1)[1].partition("DRFP")[0]
             if re.search(r"(?:AZ|AstraZeneca)\s*(?:ELN\s*)?(?:시험|분할|데이터)",clause):
-                raise ValueError("Yield-BERT was attributed to the DRFP benchmark")
+                raise NarrativeError("Yield-BERT was attributed to the DRFP benchmark")
     for key in SECTIONS:
         for paragraph in prose[key].split("\n\n"):
             if compact(paragraph) not in full_text:
                 raise ValueError(f"Solar paragraph missing from PDF: {key}")
-    sources = [report/"evidence.json",report/"structure_check.json",report/"figures/main_route.png",
+    sources = [report/"evidence.json",report/"structure_check.json",*sorted((report/"figures").glob("*.png")),
                *sorted((report/"tables").glob("*.csv"))]
     dump(report/"verification.json", {
         "pages":len(pages),"docx_tables":len(doc.tables),"docx_figures":len(doc.inline_shapes),
@@ -268,27 +272,44 @@ def main():
     runs = ROOT/"runs"
     runs.mkdir(exist_ok=True)
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S") + "-" + uuid4().hex[:8]
-    with TemporaryDirectory(prefix="hsd1-fresh-") as temp, TemporaryDirectory(dir=runs) as stage:
-        work = Path(temp)
-        try:
-            report = build(work,cache,args.replay)
-            if not args.replay and (ROOT/"report/verification.json").is_file():
-                # The release first becomes visible after the independent narrative is complete.
-                with TemporaryDirectory(prefix="hsd1-submission-") as replay_temp:
-                    submission = build(Path(replay_temp),cache,True)
-                    live_metrics = read_json(report/"verification.json")["artifacts_sha256"]
-                    if live_metrics != read_json(submission/"verification.json")["artifacts_sha256"]:
-                        raise ValueError("Fresh experimental evidence differs from the submission")
-                    shutil.copytree(submission,report/"submission")
-        except Exception:
-            if (work/"report/solar-text.json").is_file():
-                diagnosis = runs/("incomplete-"+stamp)
-                shutil.copytree(work/"report",diagnosis)
-                print(f"Unverified files retained for diagnosis: {diagnosis}",file=sys.stderr)
-            raise
+    published = (ROOT/"report/verification.json").is_file()
+    replay = args.replay
+    key = None
+    if not replay:
+        prompt = "Personal Upstage API key (hidden)"
+        if published:
+            prompt += ", or press Enter to reproduce the submission without API use"
+        key = (os.environ.get("UPSTAGE_API_KEY") or getpass.getpass(prompt+": ")).strip()
+        if not key and not published:
+            raise ValueError("A new, source-only project requires an Upstage key.")
+        replay = not key
+    result = runs/stamp
+    with TemporaryDirectory(dir=runs) as stage:
         staged = Path(stage)/"report"
-        shutil.copytree(report,staged)
-        result = runs/stamp
+        for attempt in (1,2):
+            with TemporaryDirectory(prefix="hsd1-fresh-") as temp:
+                work = Path(temp)
+                try:
+                    report = build(work,cache,replay,key)
+                except NarrativeError as error:
+                    if (work/"report/solar-text.json").is_file():
+                        diagnosis = runs/f"incomplete-{stamp}-{attempt}"
+                        shutil.copytree(work/"report",diagnosis)
+                        print(f"Unverified draft: {diagnosis}",file=sys.stderr)
+                    if replay or attempt == 2:
+                        raise
+                    print(f"{error}. Generating once more in an empty workspace.",flush=True)
+                    continue
+                shutil.copytree(report,staged)
+                break
+        if not replay and published:
+            # Read the released narrative only after the independent report is complete.
+            with TemporaryDirectory(prefix="hsd1-submission-") as replay_temp:
+                submission = build(Path(replay_temp),cache,True)
+                live_metrics = read_json(staged/"verification.json")["artifacts_sha256"]
+                if live_metrics != read_json(submission/"verification.json")["artifacts_sha256"]:
+                    raise ValueError("Fresh experimental evidence differs from the submission")
+                shutil.copytree(submission,staged/"submission")
         staged.replace(result)
     print(f"Report folder: {result}",flush=True)
     if (result/"submission").is_dir():

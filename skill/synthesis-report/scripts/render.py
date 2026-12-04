@@ -8,6 +8,8 @@ from docx.oxml.ns import qn
 from docx.shared import Cm, Pt
 from prepare import ROOT, EXP, MAIN, main as prepare, read, rows
 from condition_labels import components, NAMES
+from evidence_figures import main as draw_evidence_figures
+from route_figure import main as draw_route
 
 
 def grid(doc, headings, records):
@@ -25,6 +27,9 @@ def main():
     args=parser.parse_args()
     if not args.case:
         prepare()
+        if not args.solar_text:
+            draw_route()
+        draw_evidence_figures()
         evidence=read(ROOT/"report/evidence.json")
     narrative=read(args.solar_text) if args.solar_text else {}
     sections=["선정 근거","합성 경로","반응 조건","수율과 한계"]
@@ -88,7 +93,7 @@ def main():
     grid(doc,["후보","예측 pIC50","도킹 점수","완결 / 전체","대표 경로"],
          [[r["id"],f'{float(selection[r["id"]]["pred_pIC50"]):.2f}',f'{float(selection[r["id"]]["affinity"]):.2f}',
            f"{r['solved_runs']} / {r['total_runs']}",f"{r['steps']}단계"] for r in evidence["candidates"]])
-    doc.add_picture(str(EXP/"candidate_structures.png"),width=Cm(16.4))
+    doc.add_picture(str(ROOT/"report/figures/candidate_structures.png"),width=Cm(16.4))
     doc.add_paragraph("그림 1. 딥러닝 과제에서 선정한 후보 구조. 억제 활성과 치료 효과는 이 합성 계산에서 측정하지 않았다.")
     doc.add_page_break()
     heading(sections[1])
@@ -136,7 +141,7 @@ def main():
     doc.add_paragraph("표 5. 모델별 공개 시험 분할에서 측정한 평균 절대 오차(MAE)와 결정계수.")
     grid(doc,["모델","시험 반응 수","MAE (%p)","R²"],
          [[k,v["test_count"],f"{v['test_mae_points']:.2f}",f"{v['test_r2']:.3f}"] for k,v in evidence["test_metrics"].items()])
-    doc.add_picture(str(EXP/"validation_errors.png"),width=Cm(16.4))
+    doc.add_picture(str(ROOT/"report/figures/validation_errors.png"),width=Cm(16.4))
     doc.add_paragraph("그림 3. 공개 시험 분할의 오차와 조건 성분 생략에 따른 오차 변화. 두 모델은 서로 다른 시험 데이터셋에서 평가했다.")
     doc.add_paragraph("대표 경로의 보고 수율은 모두 미확정이다. 모델 원시 출력과 보고 수율은 report/tables/yield_diagnostics.csv에 별도 열로 보존했다.")
     if narrative:
