@@ -48,8 +48,9 @@ def main():
     label="Solar Pro 4 보고서" if args.solar_text else "검산 자료집 · Solar 보고서 작성 전"
     s.header.paragraphs[0].text="AI 유기합성학   /   11β-HSD1"
     s.footer.paragraphs[0].text=label
-    def heading(k):
-        doc.add_heading(k,1)
+    def heading(k, new_page=False):
+        title = doc.add_heading(k,1)
+        title.paragraph_format.page_break_before = new_page
         if narrative:
             for para in narrative[k].split("\n\n"):
                 doc.add_paragraph(para.strip())
@@ -95,8 +96,7 @@ def main():
            f"{r['solved_runs']} / {r['total_runs']}",f"{r['steps']}단계"] for r in evidence["candidates"]])
     doc.add_picture(str(ROOT/"report/figures/candidate_structures.png"),width=Cm(16.4))
     doc.add_paragraph("그림 1. 딥러닝 과제에서 선정한 후보 구조. 억제 활성과 치료 효과는 이 합성 계산에서 측정하지 않았다.")
-    doc.add_page_break()
-    heading(sections[1])
+    heading(sections[1], new_page=True)
     doc.add_picture(str(ROOT/"report/figures/main_route.png"),width=Cm(16.4))
     doc.add_paragraph("그림 2. 각 줄은 전구체에서 생성물로 향하는 정방향 반응이다. 주황색은 아마이드 결합 형성 부위, 청록색은 Boc 보호기가 제거되는 부위를 표시한다.")
     formula_file = ROOT/"report/structure_check.json"
@@ -117,8 +117,7 @@ def main():
     doc.add_paragraph(f"중심 후보 탐색에서 반환한 경로 기록은 총 {center_search['returned']:,}건이다. "
                       f"완결 경로의 반응 문자열 모음을 비교해 중복을 합치면 {center_search['distinct_solved_reaction_sets']}종이다. "
                       "같은 경로를 여러 번 찾을 수 있어 이 수는 표 1의 완결 탐색 횟수와 다르다.")
-    doc.add_page_break()
-    heading(sections[2])
+    heading(sections[2], new_page=True)
     overlap=[r for r in evidence["top3_overlap"] if r["id"]==MAIN]
     doc.add_paragraph("표 2. 중심 후보의 모델별 1순위 조합. 온도는 ASKCOS의 제안값이며, Parrot은 현재 설정에서 온도를 출력하지 않는다.")
     top = []
@@ -132,8 +131,7 @@ def main():
     grid(doc, ["단계","ASKCOS 후보 수","Parrot 후보 수","공통 성분"],
          [[r["step"],r["askcos_candidates"],r["parrot_candidates"],
            " · ".join(NAMES.get(v,v) for v in r["common_top3_components"])] for r in overlap])
-    doc.add_page_break()
-    heading(sections[3])
+    heading(sections[3], new_page=True)
     doc.add_paragraph("표 4. 중심 후보의 단계별 모델 출력. 두 모델의 수치는 적용 범위를 점검하기 위한 진단값이다.")
     grid(doc,["단계","Yield-BERT 진단값","DRFP-RF 진단값","보고 수율"],
          [[r["step"],f'{r["yieldbert_diagnostic"]:.2f}',f'{r["drfp_diagnostic"]:.2f}',r["reportable_yield"]]
@@ -145,8 +143,7 @@ def main():
     doc.add_paragraph("그림 3. 공개 시험 분할의 오차와 조건 성분 생략에 따른 오차 변화. 두 모델은 서로 다른 시험 데이터셋에서 평가했다.")
     doc.add_paragraph("대표 경로의 보고 수율은 모두 미확정이다. 모델 원시 출력과 보고 수율은 report/tables/yield_diagnostics.csv에 별도 열로 보존했다.")
     if narrative:
-        doc.add_page_break()
-        doc.add_heading("분석 방법과 출처", 1)
+        doc.add_heading("분석 방법과 출처", 1).paragraph_format.page_break_before = True
         doc.add_paragraph("표 6. 각 도구가 이 분석에서 실제로 수행한 계산.")
         grid(doc, ["도구", "입력", "이 보고서에서 사용한 결과"], [
             ["AiZynthFinder", "후보의 SMILES", "USPTO·RingBreaker 탐색 및 ZINC 말단 재고 대조"],
@@ -157,6 +154,7 @@ def main():
             ["DRFP + 랜덤 포레스트", "반응 지문", "AZ ELN 분할의 수율 진단값과 훈련 반응 유사도"],
         ])
         doc.add_heading("문헌과 재현 자료", 2)
+        doc.add_paragraph("11β-HSD1 억제제 AZD4017의 IIH 임상시험에서 12주째 두개내압의 군 간 차이는 통계적으로 유의하지 않았다. 이 시험에 사용된 AZD4017과 본 보고서의 세 후보는 서로 다른 화합물이다.")
         doc.add_paragraph("Markey K 외. 11β-Hydroxysteroid dehydrogenase type 1 inhibition in idiopathic intracranial hypertension: a double-blind randomized controlled trial. Brain Communications (2020). https://doi.org/10.1093/braincomms/fcz050")
         doc.add_paragraph("프로젝트 저장소: https://github.com/20251253-hub/hsd1-synthesis-report")
         doc.add_paragraph("후보 선정은 experiment/finalists.csv, 도구별 소스·버전은 experiment/model_manifest.json, 경로와 재고 대조는 experiment/결과요약.md에 연결돼 있다. 새 실행의 작성 모델과 입력 해시는 solar-run.md에 기록한다.")

@@ -73,6 +73,8 @@ def export(docx_path):
             story.extend((view, Spacer(1, 9)))
         elif node.tag == qn("w:p"):
             para = WordParagraph(node, doc)
+            if para.paragraph_format.page_break_before:
+                story.append(PageBreak())
             if node.xpath('.//w:br[@w:type="page"]'):
                 story.append(PageBreak())
                 continue
