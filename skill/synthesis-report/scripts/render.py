@@ -90,7 +90,7 @@ def main():
         doc.save(output)
         print(output)
         return
-    doc.add_heading("11β-HSD1 후보의 합성 경로와 반응 조건",0)
+    doc.add_heading("특발성 두개내압 항진증의 11β-HSD1 억제 후보 3종에 대한 합성 가능성 평가",0)
     doc.add_paragraph(label)
     heading(sections[0])
     doc.add_paragraph("표 1. 랜덤 포레스트의 예측 활성(pIC50), GNINA 도킹 점수 및 경로 탐색 결과. 완결 횟수는 모든 말단 구조가 ZINC 재고에 포함된 경로를 하나 이상 찾은 탐색의 수다.")
@@ -131,19 +131,19 @@ def main():
         temperature = f'{float(row["temperature_K"]):.2f} K' if row["temperature_K"] else "미출력"
         top.append([row["step"], row["model"], " · ".join(components(row)), temperature])
     grid(doc, ["단계", "모델", "용매와 시약", "온도"], top)
-    doc.add_paragraph("표 3. 각 모델의 상위 세 조합에 한 번이라도 등장한 공통 성분. 조합별 순위는 저장소의 conditions_top3.csv에서 확인할 수 있다.")
-    grid(doc, ["단계","ASKCOS 후보 수","Parrot 후보 수","공통 성분"],
+    doc.add_paragraph("표 3. 모델별 전체 반환 조합 수와 상위 조합의 공통 성분. 공통 성분은 각 모델의 1~3순위에서 집계했다.")
+    grid(doc, ["단계","ASKCOS 전체 반환 조합 수","Parrot 전체 반환 조합 수","공통 성분"],
          [[r["step"],r["askcos_candidates"],r["parrot_candidates"],
            " · ".join(NAMES.get(v,v) for v in r["common_top3_components"])] for r in overlap])
     batch = evidence["parrot_batch_comparison"]
     doc.add_heading("Parrot 입력 묶음과 조건 순위",2)
     doc.add_paragraph(f"대표 경로 밖의 대안 반응 {batch['alternative_reactions']}개를 원래의 {batch['groups']}개 묶음으로 다시 계산하자 "
-                      f"조건 {batch['all_rows']}개의 순위와 점수가 모두 재현됐다. 같은 반응들을 한 묶음으로 계산했을 때 "
-                      f"1순위 조합은 {batch['top1_matched']}/{batch['alternative_reactions']}개, 상위 세 순위의 같은 위치에 놓인 조합은 "
-                      f"{batch['top3_matched']}/{batch['top3_rows']}개가 일치했다. 조건 순위를 재현할 때는 반응 순서와 입력 묶음도 함께 보존해야 한다.")
+                      f"조건 {batch['all_rows']}개의 순위와 점수가 모두 재현됐다. 반응 순서를 유지하고 한 묶음으로 입력하자 "
+                      f"{batch['alternative_reactions'] - batch['top1_matched']}개 반응에서 1순위 조합이 달라졌다. "
+                      f"상위 3개 조합을 같은 순위끼리 비교하면 {batch['top3_rows']}건 중 {batch['top3_matched']}건이 일치했다.")
     heading(sections[3], new_page=True)
-    doc.add_paragraph("표 4. 중심 후보의 단계별 모델 출력. 두 모델의 수치는 적용 범위를 점검하기 위한 진단값이다.")
-    grid(doc,["단계","Yield-BERT 진단값","DRFP-RF 진단값","보고 수율"],
+    doc.add_paragraph("표 4. 중심 후보의 단계별 모델 출력과 실험 분리 수율. 모델 출력은 수율 % 척도로 표시한 진단값이다.")
+    grid(doc,["단계","Yield-BERT 모델 출력 (%)","DRFP-RF 모델 출력 (%)","실험 분리 수율"],
          [[r["step"],f'{r["yieldbert_diagnostic"]:.2f}',f'{r["drfp_diagnostic"]:.2f}',r["reportable_yield"]]
           for r in evidence["yield_diagnostics"] if r["id"]==MAIN])
     doc.add_paragraph("표 5. 모델별 공개 시험 분할에서 측정한 평균 절대 오차(MAE)와 결정계수.")
