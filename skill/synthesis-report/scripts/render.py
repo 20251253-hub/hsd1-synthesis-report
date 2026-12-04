@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from docx import Document
+from docx.enum.text import WD_LINE_SPACING
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt
 from prepare import ROOT, EXP, MAIN, main as prepare, read, rows
@@ -41,6 +42,9 @@ def main():
         style.font.name="Malgun Gothic"
         style.element.get_or_add_rPr().rFonts.set(qn("w:eastAsia"),"맑은 고딕")
     normal.font.size=Pt(11)
+    normal.paragraph_format.space_after = Pt(5)
+    normal.paragraph_format.line_spacing = Pt(15)
+    normal.paragraph_format.line_spacing_rule = WD_LINE_SPACING.AT_LEAST
     s=doc.sections[0]
     s.page_height,s.page_width=Cm(29.7),Cm(21)
     s.left_margin=s.right_margin=Cm(2.1)
@@ -97,7 +101,7 @@ def main():
     doc.add_picture(str(ROOT/"report/figures/candidate_structures.png"),width=Cm(16.4))
     doc.add_paragraph("그림 1. 딥러닝 과제에서 선정한 후보 구조. 억제 활성과 치료 효과는 이 합성 계산에서 측정하지 않았다.")
     heading(sections[1], new_page=True)
-    doc.add_picture(str(ROOT/"report/figures/main_route.png"),width=Cm(16.4))
+    doc.add_picture(str(ROOT/"report/figures/main_route.png"),width=Cm(15.5))
     doc.add_paragraph("그림 2. 각 줄은 전구체에서 생성물로 향하는 정방향 반응이다. 주황색은 아마이드 결합 형성 부위, 청록색은 Boc 보호기가 제거되는 부위를 표시한다.")
     formula_file = ROOT/"report/structure_check.json"
     if formula_file.is_file():
