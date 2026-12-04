@@ -1,0 +1,21 @@
+{
+  "pages": 5,
+  "docx_tables": 5,
+  "docx_figures": 3,
+  "solar_sections_verified": [
+    "선정 근거",
+    "합성 경로",
+    "반응 조건",
+    "수율과 한계"
+  ],
+  "artifacts_sha256": {
+    "evidence.json": "8b8532a9d96ada02ee6fd7a4defd90f80b9ffd38f912f9c06960ce46af7fc401",
+    "figures/main_route.png": "aaf13baa7038fa5af267b9af21ba1a2675da7d00b842fff3f41837162f37f131",
+    "tables/candidates.csv": "60d3e16913c0e9dc919242b5b205027faa1f073f82a488346e75782d0c50d70d",
+    "tables/conditions_top3.csv": "86d61694adba0b931fa423e4d5f4b9545d89ff16bec295fe535019d82d44e07a",
+    "tables/route_steps.csv": "e253612cf775997df68b7214b9b42363e260fb4b4010d072a5775c81a4960378",
+    "tables/yield_diagnostics.csv": "cde686d11a6f7262d03a834c219f0c9cc6c83aae2a0c934a88797f00905fab96"
+  },
+  "docx_sha256": "e8bcea67b8d2f504f138e9c05c2d2cee141ab5fb0bb465834bfe04917516e1f4",
+  "pdf_sha256": "dd8035dcec7404704bebdeab6b10d8cac6d12ac08eae4236a316e163ab080136"
+}

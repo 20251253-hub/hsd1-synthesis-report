@@ -1,0 +1,22 @@
+{
+  "provider": "Upstage Console",
+  "model": "upstage/solar-pro4",
+  "opencode_version": "1.19.6",
+  "session": "ses_dc06684e6ffehdK0p4KoE0VNTz",
+  "finished_utc": "2026-12-04T05:49:23+00:00",
+  "skill_sha256": "9b1ad207510821b8b7886dd88991baff69f69f070a50a7d0e0f90074a04e5c61",
+  "evidence_sha256": "a02979c2ee31f167db2367acb54342ae1ee0650263df45ebd8bbf656f1de8f24",
+  "narrative_sha256": "721b27ce316f2879950dce08e2bf427bbd7458c5985b0c8c14a883f7f787f41b",
+  "token_usage": [
+    {
+      "total": 2954,
+      "input": 2216,
+      "output": 738,
+      "reasoning": 0,
+      "cache": {
+        "write": 0,
+        "read": 0
+      }
+    }
+  ]
+}
