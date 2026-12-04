@@ -12,7 +12,13 @@ if (-not (Test-Path -LiteralPath $uv)) {
     $archive = Join-Path $tmp 'uv.zip'
     $url = 'https://files.pythonhosted.org/packages/d0/f8/2782c12c27d15b14952c2a203d08b2bb82d95b61ff59b7a3d24f1735afd5/uv-0.13.12-py3-none-win_amd64.whl'
     [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-    (New-Object Net.WebClient).DownloadFile($url, $archive)
+    $curl = Get-Command curl.exe -ErrorAction SilentlyContinue
+    if ($curl) {
+        & $curl.Source -fsSL --retry 2 --connect-timeout 15 --max-time 180 -o $archive $url
+        if ($LASTEXITCODE) { throw 'Could not download the pinned report bootstrap.' }
+    } else {
+        (New-Object Net.WebClient).DownloadFile($url, $archive)
+    }
     if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ne '6122dd1196dc2fcd236c4d13a327eeae995ec62bf3b85428c8aef7c72ccf0808') {
         throw 'The uv download checksum did not match.'
     }
@@ -32,5 +38,6 @@ $runner = Join-Path $PSScriptRoot 'fresh_report.py'
 $deps = Join-Path $PSScriptRoot 'report-requirements.txt'
 $argsForRunner = if ($Replay) { @('--replay') } else { @() }
 Set-Location -LiteralPath $root
+Write-Host 'Checking pinned Python and report packages...'
 & $uv run --no-project --no-config --isolated --python 3.11.18 --with-requirements $deps python $runner @argsForRunner
 exit $LASTEXITCODE

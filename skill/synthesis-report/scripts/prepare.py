@@ -40,6 +40,22 @@ def require(ok, message):
         raise ValueError(message)
 
 
+def reaction_parts(smiles):
+    return [sorted(side.split(".")) for side in smiles.split(">>")]
+
+
+def check_evaluations(folder, steps):
+    wanted = [(s["id"], s["step"], s["smiles"]) for s in steps]
+    ask = read(folder/"askcos.json")
+    bert, drfp = [read(folder/name) for name in ("yieldbert.json", "drfp.json")]
+    for result in (ask, bert["steps"], drfp["steps"]):
+        actual = [(s["id"], s["step"], s["smiles"]) for s in result]
+        require(actual == wanted, f"{folder.name}: candidate, reaction or order mismatch")
+    reactions = [reaction_parts(r["rxn_smiles"]) for r in rows(folder/"parrot.csv") if r["top-k"]=="top-1"]
+    require(reactions == [reaction_parts(s["smiles"]) for s in steps], f"{folder.name}: Parrot reaction mismatch")
+    return ask, bert, drfp
+
+
 def main():
     TABLES.mkdir(parents=True, exist_ok=True)
     inputs = read(EXP/"inputs.json")
@@ -47,6 +63,9 @@ def main():
     finalists = rows(EXP/"finalists.csv")
     trials = rows(EXP/"search_comparison.csv")
     steps = read(EV/"steps.json")
+    listed = [t["file"] for t in trials]
+    require(len(set(listed)) == len(listed) and set(listed)=={p.name for p in (EXP/"search_runs").glob("*.json")},
+            "Trial index does not cover every unique search output")
     for trial in trials:
         run = read(EXP/"search_runs"/trial["file"])
         require(run["settings"]["id"] == trial["id"] and sum(r["solved"] for r in run["routes"]) == int(trial["solved_returned"]), trial["file"])
@@ -64,11 +83,7 @@ def main():
         sample = [t for t in trials if t["id"] == cid]
         candidates.append(dict(id=cid, smiles=c["smiles"], steps=len(seq), solved_runs=sum(int(t["solved_returned"])>0 for t in sample),
                                total_runs=len(sample), source=seq[0]["route_file"], route_index=index))
-    bert, drfp = [read(EV/(n+".json")) for n in ("yieldbert","drfp")]
-    key = lambda r: (r["id"], r["step"], r["smiles"])
-    ask = read(EV/"askcos.json")
-    for records in (ask, bert["steps"], drfp["steps"]):
-        require(list(map(key, records)) == list(map(key, steps)), "Inconsistent step order")
+    ask, bert, drfp = check_evaluations(EV, steps)
     groups = []
     for r in rows(EV/"parrot.csv"):
         if r["top-k"] == "top-1":
@@ -91,7 +106,12 @@ def main():
         require(b["reportable_yield_percent"] is None and d["reportable_yield_percent"] is None, "Unexpected reportable yield")
         yields.append(dict(id=s["id"],step=s["step"],yieldbert_diagnostic=b["diagnostic_output_percent"],
                            drfp_diagnostic=d["diagnostic_output_percent"],reportable_yield="미확정"))
-    batches = [read(p)["verified_steps"] for p in sorted((EXP/"branch_review").glob("*/done.json"))]
+    batches = []
+    for flag in sorted((EXP/"branch_review").glob("*/done.json")):
+        reactions = read(flag.parent/"steps.json")
+        check_evaluations(flag.parent, reactions)
+        require(read(flag)["verified_steps"] == len(reactions), f"{flag.parent.name}: incorrect batch count")
+        batches.append(len(reactions))
     packet = dict(main_candidate=MAIN,candidates=candidates,selected_steps=steps,
                   additional_steps_by_batch=batches,successful_searches=sum(c["solved_runs"] for c in candidates),
                   total_searches=len(trials),top3_overlap=agreement,yield_diagnostics=yields,

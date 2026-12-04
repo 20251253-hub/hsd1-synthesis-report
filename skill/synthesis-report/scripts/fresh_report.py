@@ -177,13 +177,37 @@ def build(work, cache, replay):
     execute(work,"render.py","--solar-text",str(report/"solar-text.json"))
     normalize_office_package(report/"final.docx")
     export(report/"final.docx")
+    verify_documents(report)
+    return report
+
+
+def verify_documents(report):
     pages = PdfReader(report/"final.pdf").pages
-    if not 1 <= len(pages) <= 20 or any(not p.extract_text().strip() for p in pages):
+    page_text = [p.extract_text() or "" for p in pages]
+    if not 1 <= len(pages) <= 20 or any(not text.strip() for text in page_text):
         raise ValueError("Invalid PDF length or empty page")
     doc = Document(report/"final.docx")
-    if len(doc.inline_shapes) < 3 or len(doc.tables) < 3:
+    if len(doc.inline_shapes) != 3 or len(doc.tables) < 4:
         raise ValueError("Missing report structures or tables")
-    return report
+    compact = lambda text: "".join(text.split())
+    full_text = compact("".join(page_text))
+    for table in doc.tables:
+        for row in table.rows:
+            for cell in row.cells:
+                if compact(cell.text) not in full_text:
+                    raise ValueError(f"Table text missing from PDF: {cell.text}")
+    prose = read_json(report/"solar-text.json")
+    for key in SECTIONS:
+        for paragraph in prose[key].split("\n\n"):
+            if compact(paragraph) not in full_text:
+                raise ValueError(f"Solar paragraph missing from PDF: {key}")
+    sources = [report/"evidence.json",report/"figures/main_route.png",*sorted((report/"tables").glob("*.csv"))]
+    dump(report/"verification.json", {
+        "pages":len(pages),"docx_tables":len(doc.tables),"docx_figures":len(doc.inline_shapes),
+        "solar_sections_verified":list(SECTIONS),
+        "artifacts_sha256":{p.relative_to(report).as_posix():sha(p) for p in sources},
+        "docx_sha256":sha(report/"final.docx"),"pdf_sha256":sha(report/"final.pdf"),
+    })
 
 
 def main():
