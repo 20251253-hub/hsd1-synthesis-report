@@ -95,19 +95,21 @@ def compact_evidence(work):
     data = read_json(report / "evidence.json")
     selections = []
     for r in read_csv(work/"experiment/finalists.csv"):
-        selections.append({"후보":r["id"],"활성 예측기":r["selected_model"],
+        predictor = {"rf":"랜덤 포레스트"}.get(r["selected_model"],r["selected_model"])
+        selections.append({"후보":r["id"],"활성 예측기":predictor,
                            "예측 pIC50":round(float(r["pred_pIC50"]),2),
                            "GNINA 도킹 점수":round(float(r["affinity"]),2),
-                           "hERG 위험 예측 신호":r["herg_risk_flag"]=="1",
-                           "낮은 학습 구조 유사도":r["low_similarity_flag"]=="True"})
+                           "hERG 위험 예측 신호":"경고 있음" if r["herg_risk_flag"]=="1" else "경고 기준 미달",
+                           "훈련 화합물과의 구조 유사도":"낮은 유사도 경고 있음" if r["low_similarity_flag"]=="True" else "낮은 유사도 경고 없음"})
     conditions = []
     for r in read_csv(report/"tables/conditions_top3.csv"):
         if r["id"] == data["main_candidate"] and r["rank"]=="1":
             conditions.append({"단계":r["step"],"모델":r["model"],"1순위":components(r),
-                               "온도(K)":round(float(r["temperature_K"]),2) if r["temperature_K"] else None})
+                               "제안 온도":f'{float(r["temperature_K"]):.2f} K' if r["temperature_K"] else "이 설정에서 미출력"})
     coverage = read_json(work/"experiment/evaluation/coverage.json")
     return {"선정 기록": selections, "대표 경로와 재고 완결 탐색": [
-                {"후보":c["id"],"대표 단계 수":c["steps"],"완결 탐색":c["solved_runs"],"전체 탐색":c["total_runs"]}
+                {"후보":c["id"],"대표 단계 수":c["steps"],"시도 횟수":c["total_runs"],
+                 "그중 재고 완결 경로가 한 개 이상 나온 횟수":c["solved_runs"]}
                 for c in data["candidates"]],
             "중심 후보의 조건":conditions,"대표 경로의 보고 수율":"미확정",
             "AZ 시험 분할 최근접 유사도 5백분위":round(coverage["test_nearest_similarity_quantiles"]["p05"],3),
@@ -227,6 +229,8 @@ def verify_documents(report):
     if "Boc" not in route or not any(term in prose["수율과 한계"] for term in ("미확정", "확정할 수 없", "확정되지 않", "미정")):
         raise ValueError("Missing protecting-group interpretation or yield limitation")
     body = " ".join(prose.values())
+    if re.search(r"\b(?:true|false|null)\b|(?:herg_risk_flag|low_similarity_flag|selected_model)",body,re.I):
+        raise ValueError("Internal data representation leaked into the report narrative")
     if re.search(r"CHEMBL3471843(?:을|를|은|는|의)?\s*1\s*단계\s*(?:비교|대표|경로)",body):
         raise ValueError("CHEMBL3471843 was incorrectly described as the one-step comparator")
     for sentence in re.split(r"(?<=[다요])\.|[!?]",prose["수율과 한계"]):
