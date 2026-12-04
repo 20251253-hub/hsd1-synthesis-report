@@ -5,7 +5,8 @@ $cache = if ($env:REPORT_TOOLS_DIR) { $env:REPORT_TOOLS_DIR } else { Join-Path $
 $null = New-Item -ItemType Directory -Force -Path $cache
 $uvDir = Join-Path $cache 'uv-0.13.12'
 $uv = Join-Path $uvDir 'uv.exe'
-if (-not (Test-Path -LiteralPath $uv)) {
+function Install-ReportBootstrap {
+    if (Test-Path -LiteralPath $uv) { return }
     Write-Host 'Preparing the report environment (first run)...'
     $tmp = Join-Path $cache ([Guid]::NewGuid().ToString())
     $null = New-Item -ItemType Directory -Path $tmp
@@ -56,6 +57,7 @@ while ($true) {
     }
 }
 try {
+    Install-ReportBootstrap
     if (-not (Test-Path -LiteralPath $python)) {
         & $uv venv --no-config --python 3.11.18 $venv
         if ($LASTEXITCODE) { throw 'Could not prepare the pinned Python environment.' }

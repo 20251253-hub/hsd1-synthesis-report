@@ -91,7 +91,12 @@ def prepare_opencode(cache):
             staged = Path(temp) / "opencode.exe"
             with package.extractfile(binary) as src, staged.open("wb") as dst:
                 shutil.copyfileobj(src, dst)
-        staged.replace(target)
+        # Windows renames are create-only here. Another verified download may have won.
+        try:
+            staged.rename(target)
+        except (FileExistsError, PermissionError):
+            if not target.is_file():
+                raise
     return target
 
 
