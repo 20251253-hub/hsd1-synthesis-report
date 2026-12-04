@@ -9,7 +9,7 @@
     "수율과 한계"
   ],
   "artifacts_sha256": {
-    "evidence.json": "6fcedefcb5d383f002b18ad3db079108ba956b01aa18be3e815d9b9424a33b90",
+    "evidence.json": "62b034411390030c7dd28a43d9f7508674ce1bf12772633b0d66731c24e00fc8",
     "structure_check.json": "61c391f1f0cf850e3b68f645a32c468082426dcbc07df93aee99e243c0dfd324",
     "figures/candidate_structures.png": "d50ee2604912c9552fdca335f589401d21b711e91c360c4ce03f391eb631bed0",
     "figures/main_route.png": "aaf13baa7038fa5af267b9af21ba1a2675da7d00b842fff3f41837162f37f131",
@@ -19,6 +19,6 @@
     "tables/route_steps.csv": "e253612cf775997df68b7214b9b42363e260fb4b4010d072a5775c81a4960378",
     "tables/yield_diagnostics.csv": "cde686d11a6f7262d03a834c219f0c9cc6c83aae2a0c934a88797f00905fab96"
   },
-  "docx_sha256": "d4993cb83487d6befae95608ca8d569ca487319d006850feb8d316a94439de1d",
-  "pdf_sha256": "4bf0e62ab8e3887b7236a1cefd58691b3dd1b7cc6bace07696f3ba987c687766"
+  "docx_sha256": "5d6d534c3cc5a123885fce0b66feb340c47a4d523572f2b746e06d319c0896b6",
+  "pdf_sha256": "5231fde33acae9946b50c4a3a603820aeafde4abed6a7fc816c9e4cd36fb9923"
 }

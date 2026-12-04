@@ -229,6 +229,15 @@
       "reportable_yield": "미확정"
     }
   ],
+  "parrot_batch_comparison": {
+    "groups": 6,
+    "alternative_reactions": 29,
+    "top1_matched": 28,
+    "top3_rows": 87,
+    "top3_matched": 82,
+    "all_rows": 435,
+    "all_matched": 388
+  },
   "test_metrics": {
     "Yield-BERT": {
       "test_count": 1188,

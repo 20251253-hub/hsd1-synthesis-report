@@ -3,8 +3,8 @@
 - 제공자: Upstage Console
 - 모델: `upstage/solar-pro4`
 - OpenCode: 1.19.6
-- 생성 시각(UTC): 2026-12-04T06:18:12+00:00
-- 세션: `ses_dc04c2a44ffeSjZ6fM7U4DBIMU`
-- 스킬 SHA-256: `f4e9f2c1b9fb88dd1dcfee384e8e3caf219967b4e5273929e4113ca6c1c0c063`
+- 생성 시각(UTC): 2026-12-04T08:11:30+00:00
+- 세션: `ses_dbfe4562bffe350o73ZZxs2jEP`
+- 스킬 SHA-256: `62f4ffa674a40460dc5204718427b535eed086659dff6d51595e79503b9399f3`
 - 검산 입력 SHA-256: `de5dc0b0969b5a680fb6ea97b19d9caf2b15c251b26e99fd141348e207cb4668`
-- 본문 SHA-256: `878a8bd3aafe9cb9804fe90cbf3dcffc1d604d7c9306f9ae846cafc8ba374515`
+- 본문 SHA-256: `4d59142c7250aecbafbceeba27e4b62f844a701f30c4ece010c40d0cd9dc02ba`
