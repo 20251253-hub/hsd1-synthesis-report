@@ -1,12 +1,37 @@
 """Draw the two verified forward reactions and mark their changing functional groups."""
 from io import BytesIO
 from pathlib import Path
+from collections import Counter
+import json
 
 from PIL import Image, ImageDraw, ImageFont
 from rdkit import Chem
+from rdkit.Chem import rdMolDescriptors
 from rdkit.Chem.Draw import rdMolDraw2D
 
 from prepare import ROOT, MAIN, read
+
+
+def composition(smiles):
+    mol = Chem.MolFromSmiles(smiles)
+    counts = Counter(a.GetSymbol() for a in Chem.AddHs(mol).GetAtoms())
+    return rdMolDescriptors.CalcMolFormula(mol), counts
+
+
+def formula_checks(steps):
+    checks = []
+    for step, expected in zip(steps, ({"H":2,"O":1},{"C":5,"H":8,"O":2})):
+        left,right = step["smiles"].split(">>")
+        precursors = [composition(s) for s in left.split(".")]
+        product, counts = composition(right)
+        difference = sum((c for _,c in precursors),Counter())
+        difference.subtract(counts)
+        delta = {k:v for k,v in difference.items() if v}
+        if delta != expected:
+            raise ValueError(f"Unexpected elemental difference in step {step['step']}: {delta}")
+        checks.append({"step":step["step"], "reactant_formulas":[f for f,_ in precursors],
+                       "product_formula":product, "reactants_minus_product":delta})
+    return checks
 
 
 def draw_molecule(smiles, smarts, rgb):
@@ -65,6 +90,8 @@ def main():
     folder = ROOT/"report/figures"
     folder.mkdir(parents=True,exist_ok=True)
     sheet.save(folder/"main_route.png")
+    (folder.parent/"structure_check.json").write_text(
+        json.dumps(formula_checks(steps),indent=2)+"\n",encoding="utf-8",newline="\n")
 
 
 if __name__=="__main__":

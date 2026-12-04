@@ -56,6 +56,32 @@ def check_evaluations(folder, steps):
     return ask, bert, drfp
 
 
+def validate_searches(trials, finalists):
+    inputs = {c["id"]:c["smiles"] for c in finalists}
+    returned = {cid:0 for cid in inputs}
+    distinct = {cid:set() for cid in inputs}
+    for trial in trials:
+        run = read(EXP/"search_runs"/trial["file"])
+        config, routes = run["settings"], run["routes"]
+        cid = trial["id"]
+        require(config["smiles"] == inputs[cid] and all(str(config[k]) == trial[k] for k in
+                ("id","policy","depth","seed","iterations","seconds")), trial["file"])
+        solved = []
+        for route in routes:
+            reactions = route["forward_reactions"]
+            digest = hashlib.sha256("\n".join(sorted(reactions)).encode()).hexdigest()
+            leaves = route["leaves"]
+            complete = bool(reactions and leaves and all(leaf["in_stock"] for leaf in leaves))
+            require(route["signature"] == digest and route["solved"] == complete, trial["file"])
+            if complete:
+                solved.append(digest)
+        require(len(routes)==int(trial["returned"]) and len(solved)==int(trial["solved_returned"])
+                and len(set(solved))==int(trial["unique_solved"]), trial["file"])
+        returned[cid] += len(routes)
+        distinct[cid].update(solved)
+    return {cid:{"returned":returned[cid], "distinct_solved_reaction_sets":len(distinct[cid])} for cid in inputs}
+
+
 def main():
     TABLES.mkdir(parents=True, exist_ok=True)
     inputs = read(EXP/"inputs.json")
@@ -66,9 +92,7 @@ def main():
     listed = [t["file"] for t in trials]
     require(len(set(listed)) == len(listed) and set(listed)=={p.name for p in (EXP/"search_runs").glob("*.json")},
             "Trial index does not cover every unique search output")
-    for trial in trials:
-        run = read(EXP/"search_runs"/trial["file"])
-        require(run["settings"]["id"] == trial["id"] and sum(r["solved"] for r in run["routes"]) == int(trial["solved_returned"]), trial["file"])
+    search_audit = validate_searches(trials, finalists)
     require(len(trials) == read(EXP/"overnight_status.json")["completed_this_run"], "Run count mismatch")
     candidates = []
     for c in finalists:
@@ -112,7 +136,7 @@ def main():
         check_evaluations(flag.parent, reactions)
         require(read(flag)["verified_steps"] == len(reactions), f"{flag.parent.name}: incorrect batch count")
         batches.append(len(reactions))
-    packet = dict(main_candidate=MAIN,candidates=candidates,selected_steps=steps,
+    packet = dict(main_candidate=MAIN,candidates=candidates,selected_steps=steps,archived_route_counts=search_audit,
                   additional_steps_by_batch=batches,successful_searches=sum(c["solved_runs"] for c in candidates),
                   total_searches=len(trials),top3_overlap=agreement,yield_diagnostics=yields,
                   test_metrics={key:{f:data[f] for f in ("test_count","test_mae_points","test_r2")}
@@ -122,7 +146,8 @@ def main():
     write_table("route_steps.csv",steps)
     write_table("conditions_top3.csv",cond)
     write_table("yield_diagnostics.csv",yields)
-    (ROOT/"report/evidence.json").write_text(json.dumps(packet,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
+    with (ROOT/"report/evidence.json").open("w",encoding="utf-8",newline="\n") as stream:
+        stream.write(json.dumps(packet,ensure_ascii=False,indent=2)+"\n")
     print(f"Verified {len(trials)} searches, {len(steps)} representative steps and {sum(batches)} additional reactions.")
 
 

@@ -94,7 +94,21 @@ def main():
     heading(sections[1])
     doc.add_picture(str(ROOT/"report/figures/main_route.png"),width=Cm(16.4))
     doc.add_paragraph("그림 2. 각 줄은 전구체에서 생성물로 향하는 정방향 반응이다. 주황색은 아마이드 결합 형성 부위, 청록색은 Boc 보호기가 제거되는 부위를 표시한다.")
+    formula_file = ROOT/"report/structure_check.json"
+    if formula_file.is_file():
+        doc.add_heading("중성 구조의 분자식 대조",2)
+        for check in read(formula_file):
+            precursors = " + ".join(check["reactant_formulas"])
+            delta = check["reactants_minus_product"]
+            order = [a for a in ("C","H","O") if a in delta]
+            difference = "".join(a+(str(delta[a]) if delta[a]!=1 else "") for a in order)
+            doc.add_paragraph(f'{check["step"]}단계   {precursors} → {check["product_formula"]}   (원소 조성 차이 {difference})')
+        doc.add_paragraph("분자식 차이는 구조에 기록된 원자 수에서 계산했다. 부산물의 정체, 반응의 진행 또는 수율을 실험적으로 확인한 값은 아니다.")
     doc.add_paragraph("CHEMBL3471843의 직접 4단계 경로는 입체중심 하나가 미지정된 입력에서 얻었다. 재고 밖 중간체의 탐색 결과를 이어 붙인 보완 경로는 8단계였다.")
+    center_search = evidence["archived_route_counts"][MAIN]
+    doc.add_paragraph(f"중심 후보 탐색에서 반환한 경로 기록은 총 {center_search['returned']:,}건이다. "
+                      f"완결 경로의 반응 문자열 모음을 비교해 중복을 합치면 {center_search['distinct_solved_reaction_sets']}종이다. "
+                      "같은 경로를 여러 번 찾을 수 있어 이 수는 표 1의 완결 탐색 횟수와 다르다.")
     doc.add_page_break()
     heading(sections[2])
     overlap=[r for r in evidence["top3_overlap"] if r["id"]==MAIN]

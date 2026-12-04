@@ -230,7 +230,8 @@ def verify_documents(report):
         for paragraph in prose[key].split("\n\n"):
             if compact(paragraph) not in full_text:
                 raise ValueError(f"Solar paragraph missing from PDF: {key}")
-    sources = [report/"evidence.json",report/"figures/main_route.png",*sorted((report/"tables").glob("*.csv"))]
+    sources = [report/"evidence.json",report/"structure_check.json",report/"figures/main_route.png",
+               *sorted((report/"tables").glob("*.csv"))]
     dump(report/"verification.json", {
         "pages":len(pages),"docx_tables":len(doc.tables),"docx_figures":len(doc.inline_shapes),
         "solar_sections_verified":list(SECTIONS),
