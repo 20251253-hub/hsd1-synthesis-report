@@ -3,6 +3,7 @@ import csv
 import hashlib
 import json
 from pathlib import Path
+import re
 
 ROOT = Path(__file__).resolve().parents[3]
 EXP = ROOT / "experiment"
@@ -38,6 +39,22 @@ def forward(node):
 def require(ok, message):
     if not ok:
         raise ValueError(message)
+
+
+def verify_docking_scores(finalists):
+    columns = (("affinity","minimizedAffinity"), ("cnn_pose_score","CNNscore"), ("cnn_affinity","CNNaffinity"))
+    for candidate in finalists:
+        path = ROOT/candidate["pose_sdf"]
+        data = path.read_bytes()
+        require(hashlib.sha256(data).hexdigest() == candidate["pose_sha256"], f"{path.name}: pose file hash mismatch")
+        poses = [dict(re.findall(r"^>\s*<([^>]+)>[^\r\n]*\r?\n([^\r\n]+)",record,re.M))
+                 for record in data.decode("utf-8").split("$$$$") if record.strip()]
+        require(len(poses) == int(candidate["nposes"]), f"{path.name}: pose count mismatch")
+        first = poses[0]
+        require(float(first["CNNscore"]) == max(float(p["CNNscore"]) for p in poses),
+                f"{path.name}: first pose does not have the highest CNNscore")
+        require(all(float(first[field]) == float(candidate[col]) for col,field in columns),
+                f"{path.name}: docking table differs from the first pose")
 
 
 def reaction_parts(smiles):
@@ -87,6 +104,7 @@ def main():
     inputs = read(EXP/"inputs.json")
     require(hashlib.sha256((EXP/inputs["source"]).read_bytes()).hexdigest() == inputs["sha256"], "Finalist CSV hash mismatch")
     finalists = rows(EXP/"finalists.csv")
+    verify_docking_scores(finalists)
     trials = rows(EXP/"search_comparison.csv")
     steps = read(EV/"steps.json")
     listed = [t["file"] for t in trials]

@@ -38,6 +38,8 @@ python skill/synthesis-report/scripts/render.py
 
 실험 폴더에는 351회의 탐색 원본과 모델 출력이 있다. 계산 시 사용한 공개 재고에서 완결된 경로와 실험적 수율 확보는 별개다. 보고 수율은 미확정이다.
 
+표 1의 도킹 점수는 후보별 GNINA 포즈 5개 중 CNNscore가 가장 높은 첫 포즈의 minimizedAffinity 값이다. [원본 SDF 3개](experiment/docking/poses)에 포즈 15개와 점수 필드가 들어 있다. 보고서 실행 시 각 파일의 해시, 포즈 수, 선택된 포즈의 세 점수 필드를 후보 선정표와 대조한다.
+
 ## 새 물질 계산
 
 모델을 다시 돌릴 때는 `--tools-root` 아래에 모델별 가상환경과 데이터를 준비한다. 정확한 패키지 버전과 모델 파일은 모델 목록에 기록돼 있다. AiZynthFinder·SynthEx·DRFP에는 Python 3.11, 나머지 모델에는 Python 3.8을 사용했다. 하위 폴더 이름은 `합성경로/aizynthfinder`, `합성경로/synthex`, `합성조건/context_recommender`, `합성조건/Parrot`, `산출율/rxn_yields`, `산출율/drfp`이다.
