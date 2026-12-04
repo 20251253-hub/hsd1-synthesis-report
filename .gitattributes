@@ -1,6 +1,8 @@
 * text=auto
 experiment/** -text
 report/tables/*.csv -text
+report/solar-text.json -text
+skill/synthesis-report/SKILL.md text eol=lf
 *.png binary
 *.docx binary
 *.pdf binary

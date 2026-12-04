@@ -193,6 +193,13 @@ def build(work, cache, replay):
     normalize_office_package(report/"final.docx")
     export(report/"final.docx")
     verify_documents(report)
+    if replay:
+        reference = read_json(ROOT/"report/verification.json")
+        rebuilt = read_json(report/"verification.json")
+        for field in ("artifacts_sha256","docx_sha256","pdf_sha256"):
+            if reference[field] != rebuilt[field]:
+                raise ValueError(f"Published report replay differs: {field}")
+        print("Replay matches the published evidence, DOCX and PDF (SHA-256).",flush=True)
     return report
 
 

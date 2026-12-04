@@ -2,6 +2,7 @@
 
 AI 유기합성학 기말 프로젝트. 중심 후보 CHEMBL4909099에서 아마이드 형성과 Boc 제거로 이어지는 2단계 경로를 검토하고 두 비교 후보의 결과를 함께 제시한다. 공간을 많이 차지하는 모델 환경은 외부 저장소로 참조한다.
 
+- [제출용 보고서 PDF](report/final.pdf) · [Word 파일](report/final.docx) · [Solar Pro 4 생성 기록](report/solar-run.md)
 - [Solar Pro 4 보고서 스킬](skill/synthesis-report/SKILL.md)
 - [실행 결과와 근거 색인](experiment/결과요약.md)
 - [검산 자료집 PDF](report/evidence-preview.pdf) · [Word 파일](report/evidence-preview.docx)
@@ -14,6 +15,8 @@ AI 유기합성학 기말 프로젝트. 중심 후보 CHEMBL4909099에서 아마
 Windows 10/11 x64에서 ZIP을 풀거나 저장소를 복제한 후 **`run-report.cmd`를 한 번 실행**한다. 첫 실행에는 인터넷과 개인 Upstage API 키가 필요하다. 키는 숨김 입력으로 받으며, Solar API 사용에는 계정 요금이 적용될 수 있다. Python·OpenCode·보고서 라이브러리는 사용자 폴더에 준비되며 Microsoft Word는 필요하지 않다.
 
 기본 실행은 매번 빈 폴더에서 출발한다. 저장소의 `report/`와 이전 세션을 입력에서 제외하고 351회 탐색 원본을 검산해 표를 다시 만들며, 새 Solar Pro 4 세션이 본문을 작성한다. 완성된 DOCX와 PDF, 표, 본문, 생성 기록은 콘솔에 표시되는 `runs/<실행 시각>-<구분값>/`에 함께 저장된다. 같은 입력으로 생성한 서술은 실행마다 표현이 달라질 수 있다.
+
+제출 당시 문구까지 동일한지 별도로 대조하려면 `run-report.cmd -Replay`를 실행한다. 제출 시 저장한 Solar 원문의 SHA-256을 확인한 다음 원본 실험의 표와 반응 그림을 재생성하고, 새로 조판한 DOCX와 PDF의 SHA-256을 제출본 기록과 비교한다. 이 대조에는 Solar API 키가 필요하지 않다.
 
 ### 개별 검산 명령
 
