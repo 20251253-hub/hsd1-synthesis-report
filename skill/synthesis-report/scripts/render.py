@@ -135,6 +135,12 @@ def main():
     grid(doc, ["단계","ASKCOS 후보 수","Parrot 후보 수","공통 성분"],
          [[r["step"],r["askcos_candidates"],r["parrot_candidates"],
            " · ".join(NAMES.get(v,v) for v in r["common_top3_components"])] for r in overlap])
+    batch = evidence["parrot_batch_comparison"]
+    doc.add_heading("Parrot 입력 묶음과 조건 순위",2)
+    doc.add_paragraph(f"대표 경로 밖의 대안 반응 {batch['alternative_reactions']}개를 원래의 {batch['groups']}개 묶음으로 다시 계산하자 "
+                      f"조건 {batch['all_rows']}개의 순위와 점수가 모두 재현됐다. 같은 반응들을 한 묶음으로 계산했을 때 "
+                      f"1순위 조합은 {batch['top1_matched']}/{batch['alternative_reactions']}개, 상위 세 순위의 같은 위치에 놓인 조합은 "
+                      f"{batch['top3_matched']}/{batch['top3_rows']}개가 일치했다. 조건 순위를 재현할 때는 반응 순서와 입력 묶음도 함께 보존해야 한다.")
     heading(sections[3], new_page=True)
     doc.add_paragraph("표 4. 중심 후보의 단계별 모델 출력. 두 모델의 수치는 적용 범위를 점검하기 위한 진단값이다.")
     grid(doc,["단계","Yield-BERT 진단값","DRFP-RF 진단값","보고 수율"],

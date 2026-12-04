@@ -1,0 +1,46 @@
+{
+  "selection": "All 29 archived alternative steps, in batch and step order. The seven representative steps were excluded.",
+  "provider": "local Parrot repository, same checkpoint, config_inference_use_uspto.yaml",
+  "original_group_order": [
+    "batch-1",
+    "batch-2",
+    "batch-3",
+    "batch-4",
+    "batch-5",
+    "batch-6"
+  ],
+  "original_group_repeat": [
+    {
+      "group": "batch-1",
+      "reference_sha256": "4e2d6d4d551dffebe10e9014624836eb8e8614d66dec380dac40cdf9210cb58a",
+      "repeat_sha256": "4e2d6d4d551dffebe10e9014624836eb8e8614d66dec380dac40cdf9210cb58a"
+    },
+    {
+      "group": "batch-2",
+      "reference_sha256": "675d8a0f478d79993337755b3aecd0e65880d24a322b9620b02e7789c818b3e0",
+      "repeat_sha256": "675d8a0f478d79993337755b3aecd0e65880d24a322b9620b02e7789c818b3e0"
+    },
+    {
+      "group": "batch-3",
+      "reference_sha256": "94ad396acdd8a558b8badf2e304fd2f1f113d31f2e0b8e6000ad5cfdd2538920",
+      "repeat_sha256": "94ad396acdd8a558b8badf2e304fd2f1f113d31f2e0b8e6000ad5cfdd2538920"
+    },
+    {
+      "group": "batch-4",
+      "reference_sha256": "9ff6a84504e351b85c023846d2ea32291564a6b3f938a42445397cf68e1450f1",
+      "repeat_sha256": "9ff6a84504e351b85c023846d2ea32291564a6b3f938a42445397cf68e1450f1"
+    },
+    {
+      "group": "batch-5",
+      "reference_sha256": "d63f8835d592e496e5b09637bb8a2372dcf03f0e5c0726c0e264c7b7db4a5f66",
+      "repeat_sha256": "d63f8835d592e496e5b09637bb8a2372dcf03f0e5c0726c0e264c7b7db4a5f66"
+    },
+    {
+      "group": "batch-6",
+      "reference_sha256": "2b39381b3b460caa01608acb6b5185192bd7ab74ec1d0b367f51c996d95efef7",
+      "repeat_sha256": "2b39381b3b460caa01608acb6b5185192bd7ab74ec1d0b367f51c996d95efef7"
+    }
+  ],
+  "combined_sha256": "885cbd9170a1de421bfbba13d75f41c57d30dcca46cba4cfe03627f777016398",
+  "combined_repeat_sha256": "885cbd9170a1de421bfbba13d75f41c57d30dcca46cba4cfe03627f777016398"
+}

@@ -73,6 +73,36 @@ def check_evaluations(folder, steps):
     return ask, bert, drfp
 
 
+def compare_parrot_batches():
+    folder = EXP/"parrot_batch_check"
+    record = read(folder/"repeat.json")
+    combined_file = folder/"combined_29.csv"
+    digest = hashlib.sha256(combined_file.read_bytes()).hexdigest()
+    require(digest == record["combined_sha256"] == record["combined_repeat_sha256"], "Combined Parrot repeat mismatch")
+    original = []
+    for group in record["original_group_repeat"]:
+        source = EXP/"branch_review"/group["group"]/"parrot.csv"
+        require(hashlib.sha256(source.read_bytes()).hexdigest() == group["reference_sha256"] == group["repeat_sha256"],
+                "Original Parrot group repeat mismatch")
+        original.extend(rows(source))
+    combined = rows(combined_file)
+    require(len(original) == len(combined), "Parrot group size mismatch")
+    ingredients = ("catalyst1","solvent1","solvent2","reagent1","reagent2")
+    top1 = top1_matched = top3 = top3_matched = all_matched = 0
+    for a,b in zip(original,combined):
+        require((a["rxn_smiles"],a["top-k"]) == (b["rxn_smiles"],b["top-k"]), "Parrot reaction or rank order changed")
+        same = all(a[k] == b[k] for k in ingredients)
+        all_matched += same
+        if a["top-k"] == "top-1":
+            top1 += 1
+            top1_matched += same
+        if a["top-k"] in ("top-1","top-2","top-3"):
+            top3 += 1
+            top3_matched += same
+    return {"groups":len(record["original_group_repeat"]),"alternative_reactions":top1,"top1_matched":top1_matched,
+            "top3_rows":top3,"top3_matched":top3_matched,"all_rows":len(combined),"all_matched":all_matched}
+
+
 def validate_searches(trials, finalists):
     inputs = {c["id"]:c["smiles"] for c in finalists}
     returned = {cid:0 for cid in inputs}
@@ -156,7 +186,7 @@ def main():
         batches.append(len(reactions))
     packet = dict(main_candidate=MAIN,candidates=candidates,selected_steps=steps,archived_route_counts=search_audit,
                   additional_steps_by_batch=batches,successful_searches=sum(c["solved_runs"] for c in candidates),
-                  total_searches=len(trials),top3_overlap=agreement,yield_diagnostics=yields,
+                  total_searches=len(trials),top3_overlap=agreement,yield_diagnostics=yields,parrot_batch_comparison=compare_parrot_batches(),
                   test_metrics={key:{f:data[f] for f in ("test_count","test_mae_points","test_r2")}
                                 for key,data in [("Yield-BERT",bert),("DRFP-RF",drfp)]},
                   input_sensitivity={k:read(EXP/f"input_sensitivity_{k}.json") for k in ("bert","drfp")})
