@@ -98,9 +98,8 @@ def compact_evidence(work):
         predictor = {"rf":"랜덤 포레스트"}.get(r["selected_model"],r["selected_model"])
         selections.append({"후보":r["id"],"활성 예측기":predictor,
                            "예측 pIC50":round(float(r["pred_pIC50"]),2),
-                           "GNINA 도킹 점수":round(float(r["affinity"]),2),
-                           "hERG 위험 예측 신호":"경고 있음" if r["herg_risk_flag"]=="1" else "경고 기준 미달",
-                           "훈련 화합물과의 구조 유사도":"낮은 유사도 경고 있음" if r["low_similarity_flag"]=="True" else "낮은 유사도 경고 없음"})
+                           "안전성 해석":"hERG 억제 가능성" if r["herg_risk_flag"]=="1" else "hERG 예측 경고 기준 미달",
+                           "활성 예측의 훈련 범위":"훈련 화합물과 구조 유사도가 낮음" if r["low_similarity_flag"]=="True" else "낮은 구조 유사도 경고 기준 미달"})
     conditions = []
     for r in read_csv(report/"tables/conditions_top3.csv"):
         if r["id"] == data["main_candidate"] and r["rank"]=="1":
@@ -180,6 +179,8 @@ def build(work, cache, replay):
         meta = read_json(published/"solar-run.json")
         if sha(published/"solar-text.json") != meta["narrative_sha256"]:
             raise ValueError("Published Solar narrative hash mismatch")
+        if sha(work/SKILL/"SKILL.md") != meta["skill_sha256"]:
+            raise ValueError("The published narrative was generated with a different skill")
         shutil.copyfile(published/"solar-text.json",report/"solar-text.json")
     else:
         key = os.environ.get("UPSTAGE_API_KEY") or getpass.getpass("Personal Upstage API key (hidden): ")
@@ -231,6 +232,8 @@ def verify_documents(report):
     body = " ".join(prose.values())
     if re.search(r"\b(?:true|false|null)\b|(?:herg_risk_flag|low_similarity_flag|selected_model)",body,re.I):
         raise ValueError("Internal data representation leaked into the report narrative")
+    if re.search(r"(?:결합|도킹)\s*점수[가도는]?[^.]{0,15}높",prose["선정 근거"]):
+        raise ValueError("Check the direction of the signed docking scores in the selection narrative")
     if re.search(r"CHEMBL3471843(?:을|를|은|는|의)?\s*1\s*단계\s*(?:비교|대표|경로)",body):
         raise ValueError("CHEMBL3471843 was incorrectly described as the one-step comparator")
     for sentence in re.split(r"(?<=[다요])\.|[!?]",prose["수율과 한계"]):
@@ -265,6 +268,14 @@ def main():
         work = Path(temp)
         try:
             report = build(work,cache,args.replay)
+            if not args.replay and (ROOT/"report/verification.json").is_file():
+                # The release first becomes visible after the independent narrative is complete.
+                with TemporaryDirectory(prefix="hsd1-submission-") as replay_temp:
+                    submission = build(Path(replay_temp),cache,True)
+                    live_metrics = read_json(report/"verification.json")["artifacts_sha256"]
+                    if live_metrics != read_json(submission/"verification.json")["artifacts_sha256"]:
+                        raise ValueError("Fresh experimental evidence differs from the submission")
+                    shutil.copytree(submission,report/"submission")
         except Exception:
             if (work/"report/solar-text.json").is_file():
                 diagnosis = runs/("incomplete-"+stamp)
@@ -276,6 +287,8 @@ def main():
         result = runs/stamp
         staged.replace(result)
     print(f"Report folder: {result}",flush=True)
+    if (result/"submission").is_dir():
+        print(f"Byte-identical submission: {result/'submission'/'final.pdf'}",flush=True)
 
 
 if __name__ == "__main__":
