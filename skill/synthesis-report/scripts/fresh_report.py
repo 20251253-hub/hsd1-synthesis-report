@@ -46,6 +46,11 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def skill_digest(text):
+    # read_text uses universal newlines, exactly as the text sent to Solar.
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
 def normalize_office_package(path):
     """ZIP entry timestamps describe the packager, not the submitted document."""
     staged = path.with_suffix(".normalized")
@@ -170,7 +175,7 @@ def generate(work, cache, key):
     session = next(e["sessionID"] for e in events if e.get("sessionID"))
     return {"provider":"Upstage Console","model":MODEL,"opencode_version":CLI_VERSION,
             "session":session,"finished_utc":datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            "skill_sha256":sha(work/SKILL/"SKILL.md"),"evidence_sha256":sha(evidence),
+            "skill_sha256":skill_digest(author_skill),"skill_hash_format":"UTF-8 LF","evidence_sha256":sha(evidence),
             "narrative_sha256":sha(narrative),"token_usage":usage}
 
 
@@ -187,7 +192,11 @@ def build(work, cache, replay, key=None):
         meta = read_json(published/"solar-run.json")
         if sha(published/"solar-text.json") != meta["narrative_sha256"]:
             raise ValueError("Published Solar narrative hash mismatch")
-        if sha(work/SKILL/"SKILL.md") != meta["skill_sha256"]:
+        skill_text = (work/SKILL/"SKILL.md").read_text(encoding="utf-8")
+        hashes = {skill_digest(skill_text)}
+        if "skill_hash_format" not in meta:
+            hashes.add(skill_digest(skill_text.replace("\n","\r\n")))
+        if meta["skill_sha256"] not in hashes:
             raise ValueError("The published narrative was generated with a different skill")
         shutil.copyfile(published/"solar-text.json",report/"solar-text.json")
     else:
