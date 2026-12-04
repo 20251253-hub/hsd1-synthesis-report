@@ -1,0 +1,208 @@
+"""Build in a new workspace from archived experiments; publish only verified outputs."""
+import argparse
+import base64
+import csv
+from datetime import datetime, timezone
+import getpass
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tarfile
+from tempfile import TemporaryDirectory
+import urllib.request
+from uuid import uuid4
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+
+from pypdf import PdfReader
+from docx import Document
+
+from export_portable_pdf import export
+
+
+ROOT = Path(__file__).resolve().parents[3]
+SKILL = Path("skill/synthesis-report")
+SECTIONS = ("선정 근거", "합성 경로", "반응 조건", "수율과 한계")
+MODEL = "upstage/solar-pro4"
+CLI_VERSION = "1.19.6"
+CLI_PACKAGE = f"https://registry.npmjs.org/opencode-windows-x64/-/opencode-windows-x64-{CLI_VERSION}.tgz"
+CLI_SHA512 = "qCh34hNhX4yaNmOfXZXjxbai5Y/HXgTgWKaTk/5TfDEAs+0QWr9OFiebJU/J3tvZnCLktjsEMAXJsoYwKI2mxg=="
+
+
+def dump(path, value):
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def normalize_office_package(path):
+    """ZIP entry timestamps describe the packager, not the submitted document."""
+    staged = path.with_suffix(".normalized")
+    with ZipFile(path) as source, ZipFile(staged, "w") as output:
+        for name in sorted(source.namelist()):
+            entry = ZipInfo(name, (2000,1,1,0,0,0))
+            entry.compress_type = ZIP_DEFLATED
+            output.writestr(entry, source.read(name))
+    staged.replace(path)
+
+
+def read_json(path):
+    return json.loads(path.read_bytes())
+
+
+def read_csv(path):
+    with path.open(encoding="utf-8-sig", newline="") as source:
+        return list(csv.DictReader(source))
+
+
+def prepare_opencode(cache):
+    target = cache / f"opencode-{CLI_VERSION}" / "opencode.exe"
+    if target.exists():
+        return target
+    if sys.platform != "win32":
+        raise SystemExit("This bootstrap ships OpenCode for Windows x64.")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=cache) as temp:
+        archive = Path(temp) / "opencode.tgz"
+        with urllib.request.urlopen(CLI_PACKAGE, timeout=90) as response, archive.open("wb") as out:
+            shutil.copyfileobj(response, out)
+        with archive.open("rb") as src:
+            digest = hashlib.file_digest(src, "sha512").digest()
+        if base64.b64encode(digest).decode() != CLI_SHA512:
+            raise ValueError("OpenCode package digest mismatch")
+        with tarfile.open(archive) as package:
+            binary = next(e for e in package if e.isfile() and e.name.endswith("/opencode.exe"))
+            staged = Path(temp) / "opencode.exe"
+            with package.extractfile(binary) as src, staged.open("wb") as dst:
+                shutil.copyfileobj(src, dst)
+        staged.replace(target)
+    return target
+
+
+def execute(work, script, *args):
+    subprocess.run([sys.executable, str(work / SKILL / "scripts" / script), *args], cwd=work, check=True)
+
+
+def compact_evidence(work):
+    report = work / "report"
+    data = read_json(report / "evidence.json")
+    fields = ("id","selected_model","pred_pIC50","affinity","herg_risk_flag","low_similarity_flag")
+    data["selection"] = [{k:r[k] for k in fields} for r in read_csv(work/"experiment/finalists.csv")]
+    data["top_ranked_conditions"] = [
+        r for r in read_csv(report / "tables/conditions_top3.csv")
+        if r["id"] == data["main_candidate"] and r["rank"] == "1"
+    ]
+    coverage = read_json(work/"experiment/evaluation/coverage.json")
+    data["AZ_similarity"] = {"test": coverage["test_nearest_similarity_quantiles"],
+                             "main_steps": [r["max_training_similarity"] for r in coverage["steps"]
+                                            if r["id"] == data["main_candidate"]]}
+    return data
+
+
+def generate(work, cache, key):
+    exe = prepare_opencode(cache)
+    # The model sees only the current skill and verified inputs, never a previous report or session.
+    agent = work / "author"
+    agent.mkdir()
+    evidence = agent / "verified-evidence.json"
+    dump(evidence, compact_evidence(work))
+    cfg = agent / "opencode.json"
+    dump(cfg, {
+        "model": MODEL, "enabled_providers":["upstage"], "share":"disabled",
+        "permission":{"*":"deny"},
+        "provider":{"upstage":{"npm":"@ai-sdk/openai-compatible","name":"Upstage",
+            "options":{"baseURL":"https://api.upstage.ai/v1","apiKey":"{env:UPSTAGE_API_KEY}"},
+            "models":{"solar-pro4":{"name":"Solar Pro 4","limit":{"context":131072,"output":8192}}}}}
+    })
+    env = dict(os.environ, UPSTAGE_API_KEY=key, OPENCODE_CONFIG=str(cfg), OPENCODE_DISABLE_AUTOUPDATE="1",
+               XDG_CONFIG_HOME=str(agent/"config"), XDG_DATA_HOME=str(agent/"data"),
+               XDG_STATE_HOME=str(agent/"state"), XDG_CACHE_HOME=str(cache/"opencode-cache"))
+    # Give the text directly to the provider; an attachment may require a file-reading tool.
+    prompt = (work/SKILL/"SKILL.md").read_text(encoding="utf-8") + "\n\n" + evidence.read_text(encoding="utf-8")
+    prompt += ("\n\n새 세션에서 스킬에 따라 보관된 세 후보의 최종 보고서 본문을 한국어로 작성하라. "
+               "위 JSON은 실행기에서 원본들을 미리 검산한 결과다. 네 절의 JSON 객체만 반환한다. "
+               "저장·그림·DOCX·PDF 처리는 실행기가 담당한다.")
+    result = subprocess.run([str(exe),"run","--format","json","--model",MODEL,"--",prompt],
+                            cwd=agent,env=env,capture_output=True,encoding="utf-8",timeout=360)
+    events = [json.loads(line) for line in result.stdout.splitlines() if line.strip().startswith("{")]
+    errors = [e.get("error", {}) for e in events if e.get("type")=="error"]
+    if result.returncode or errors:
+        status = [(e.get("name"), e.get("data",{}).get("statusCode")) for e in errors]
+        raise RuntimeError(f"OpenCode did not generate a report (exit {result.returncode}, {status}).")
+    text = "".join(e["part"]["text"] for e in events if e.get("type")=="text").strip()
+    if text.startswith("```") and text.endswith("```"):
+        text = text.split("\n",1)[1].rsplit("```",1)[0].strip()
+    sections = json.loads(text)
+    if set(sections)!=set(SECTIONS) or any(not isinstance(v,str) or not v.strip() for v in sections.values()):
+        raise ValueError("Solar did not return four complete narrative sections")
+    narrative = work/"report/solar-text.json"
+    narrative.write_text(text+"\n",encoding="utf-8",newline="\n")
+    usage = [e["part"]["tokens"] for e in events if e.get("type")=="step_finish"]
+    session = next(e["sessionID"] for e in events if e.get("sessionID"))
+    return {"provider":"Upstage Console","model":MODEL,"opencode_version":CLI_VERSION,
+            "session":session,"finished_utc":datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "skill_sha256":sha(work/SKILL/"SKILL.md"),"evidence_sha256":sha(evidence),
+            "narrative_sha256":sha(narrative),"token_usage":usage}
+
+
+def build(work, cache, replay):
+    shutil.copytree(ROOT/"experiment",work/"experiment")
+    shutil.copytree(ROOT/SKILL,work/SKILL,ignore=shutil.ignore_patterns("__pycache__","*.pyc"))
+    report = work/"report"
+    execute(work,"prepare.py")
+    execute(work,"route_figure.py")
+    if replay:
+        published = ROOT/"report"
+        if not (published/"solar-run.json").is_file():
+            raise ValueError("No published Solar generation record for exact replay")
+        meta = read_json(published/"solar-run.json")
+        if sha(published/"solar-text.json") != meta["narrative_sha256"]:
+            raise ValueError("Published Solar narrative hash mismatch")
+        shutil.copyfile(published/"solar-text.json",report/"solar-text.json")
+    else:
+        key = os.environ.get("UPSTAGE_API_KEY") or getpass.getpass("Personal Upstage API key (hidden): ")
+        if not key.strip():
+            raise ValueError("An Upstage key is needed to generate new prose.")
+        meta = generate(work,cache,key.strip())
+    dump(report/"solar-run.json",meta)
+    record = (f"# Solar Pro 4 작성 기록\n\n- 제공자: {meta['provider']}\n- 모델: `{meta['model']}`"
+              f"\n- OpenCode: {meta['opencode_version']}\n- 생성 시각(UTC): {meta['finished_utc']}"
+              f"\n- 세션: `{meta['session']}`\n- 본문 SHA-256: `{meta['narrative_sha256']}`\n")
+    (report/"solar-run.md").write_text(record,encoding="utf-8",newline="\n")
+    execute(work,"render.py","--solar-text",str(report/"solar-text.json"))
+    normalize_office_package(report/"final.docx")
+    export(report/"final.docx")
+    pages = PdfReader(report/"final.pdf").pages
+    if not 1 <= len(pages) <= 20 or any(not p.extract_text().strip() for p in pages):
+        raise ValueError("Invalid PDF length or empty page")
+    doc = Document(report/"final.docx")
+    if len(doc.inline_shapes) < 3 or len(doc.tables) < 3:
+        raise ValueError("Missing report structures or tables")
+    return report
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--replay", action="store_true",help="Re-render published Solar prose without an API call")
+    args = parser.parse_args()
+    cache = Path(os.environ["REPORT_TOOLS_DIR"])
+    cache.mkdir(parents=True,exist_ok=True)
+    runs = ROOT/"runs"
+    runs.mkdir(exist_ok=True)
+    stamp = datetime.now().strftime("%Y%m%d-%H%M%S") + "-" + uuid4().hex[:8]
+    with TemporaryDirectory(prefix="hsd1-fresh-") as temp, TemporaryDirectory(dir=runs) as stage:
+        report = build(Path(temp),cache,args.replay)
+        staged = Path(stage)/"report"
+        shutil.copytree(report,staged)
+        result = runs/stamp
+        staged.replace(result)
+    print(f"Report folder: {result}",flush=True)
+
+
+if __name__ == "__main__":
+    main()

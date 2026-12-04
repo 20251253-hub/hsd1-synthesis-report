@@ -4,3 +4,5 @@ report/tables/*.csv -text
 *.png binary
 *.docx binary
 *.pdf binary
+*.ttf binary
+*.cmd text eol=crlf

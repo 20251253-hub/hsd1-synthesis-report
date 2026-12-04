@@ -6,7 +6,7 @@ from pathlib import Path
 from docx import Document
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt
-from prepare import ROOT, EXP, MAIN, main as prepare, read
+from prepare import ROOT, EXP, MAIN, main as prepare, read, rows
 
 
 def grid(doc, headings, records):
@@ -82,7 +82,7 @@ def main():
     doc.add_heading("11β-HSD1 후보의 합성 경로와 반응 조건",0)
     doc.add_paragraph(label)
     heading(sections[0])
-    doc.add_paragraph("중심 후보 CHEMBL4909099의 두 단계 경로를 비교 후보 두 개와 함께 분석했다. 완결 경로는 모든 말단 구조가 사용한 ZINC 재고 파일에 등재된 경우로 정의했다.")
+    doc.add_paragraph("표 1. 모든 말단 구조가 사용한 ZINC 재고에 포함된 경로를 한 개 이상 찾으면 해당 탐색을 완결로 집계했다.")
     grid(doc,["후보","완결 탐색 / 종료 탐색","대표 경로"],
          [[r["id"],f"{r['solved_runs']} / {r['total_runs']}",f"{r['steps']}단계"] for r in evidence["candidates"]])
     doc.add_picture(str(EXP/"candidate_structures.png"),width=Cm(16.4))
@@ -91,24 +91,55 @@ def main():
     heading(sections[1])
     doc.add_picture(str(ROOT/"report/figures/main_route.png"),width=Cm(16.4))
     doc.add_paragraph("그림 2. 각 줄은 전구체에서 생성물로 향하는 정방향 반응이다. 1단계는 아마이드 형성, 2단계는 Boc 보호기 제거에 해당한다.")
-    doc.add_paragraph("기본 경로와 중간체 보완 경로의 템플릿 재적용 기록은 experiment/template_replay.json에 있다. CHEMBL3471843의 4단계 결과는 입체중심이 미지정된 입력을 기준으로 한다.")
+    doc.add_paragraph("CHEMBL3471843의 직접 4단계 경로는 입체중심 하나가 미지정된 입력에서 얻었다. 재고 밖 중간체의 탐색 결과를 이어 붙인 보완 경로는 8단계였다.")
     doc.add_page_break()
     heading(sections[2])
     overlap=[r for r in evidence["top3_overlap"] if r["id"]==MAIN]
-    grid(doc,["단계","ASKCOS 후보 수","Parrot 후보 수","상위 3개 공통 성분 수"],
-         [[r["step"],r["askcos_candidates"],r["parrot_candidates"],len(r["common_top3_components"])] for r in overlap])
-    for r in overlap:
-        doc.add_heading(f"{r['step']}단계 공통 성분",2)
-        for component in r["common_top3_components"]:
-            doc.add_paragraph(component)
-    doc.add_paragraph("각 모델에서 상위 세 조합에 한 번이라도 등장한 성분들의 교집합이다. 성분 전체의 조합과 순위는 report/tables/conditions_top3.csv에 수록했다.")
+    doc.add_paragraph("표 2. 중심 후보의 모델별 1순위 조합. 온도는 ASKCOS의 제안값이며, Parrot은 현재 설정에서 온도를 출력하지 않는다.")
+    names = {
+        "CN(C)C=O": "DMF", "ClCCl": "디클로로메탄",
+        "O=C(O)C(F)(F)F": "트리플루오로아세트산",
+        "CN(C)C(On1nnc2cccnc21)=[N+](C)C.F[P-](F)(F)(F)(F)F": "HATU",
+        "CCN(C(C)C)C(C)C": "DIPEA", "CCN=C=NCCCN(C)C": "EDC", "On1nnc2ccccc21": "HOBt",
+    }
+    top = []
+    for row in rows(ROOT/"report/tables/conditions_top3.csv"):
+        if row["id"] != MAIN or row["rank"] != "1":
+            continue
+        components = row["components"].split(" | ")
+        if row["model"] == "Parrot":
+            components = [value.split("=", 1)[1] for value in components]
+        temperature = f'{float(row["temperature_K"]):.2f} K' if row["temperature_K"] else "미출력"
+        top.append([row["step"], row["model"], " · ".join(names.get(value, value) for value in components), temperature])
+    grid(doc, ["단계", "모델", "용매와 시약", "온도"], top)
+    doc.add_paragraph("표 3. 각 모델의 상위 세 조합에 한 번이라도 등장한 공통 성분. 조합별 순위는 저장소의 conditions_top3.csv에서 확인할 수 있다.")
+    grid(doc, ["단계","ASKCOS 후보 수","Parrot 후보 수","공통 성분"],
+         [[r["step"],r["askcos_candidates"],r["parrot_candidates"],
+           " · ".join(names.get(v,v) for v in r["common_top3_components"])] for r in overlap])
     doc.add_page_break()
     heading(sections[3])
+    doc.add_paragraph("표 4. 모델별 공개 시험 분할에서 측정한 평균 절대 오차(MAE)와 결정계수.")
     grid(doc,["모델","시험 반응 수","MAE (%p)","R²"],
          [[k,v["test_count"],f"{v['test_mae_points']:.2f}",f"{v['test_r2']:.3f}"] for k,v in evidence["test_metrics"].items()])
     doc.add_picture(str(EXP/"validation_errors.png"),width=Cm(16.4))
     doc.add_paragraph("그림 3. 공개 시험 분할의 오차와 조건 성분 생략에 따른 오차 변화. 두 모델은 서로 다른 시험 데이터셋에서 평가했다.")
     doc.add_paragraph("대표 경로의 보고 수율은 모두 미확정이다. 모델 원시 출력과 보고 수율은 report/tables/yield_diagnostics.csv에 별도 열로 보존했다.")
+    if narrative:
+        doc.add_page_break()
+        doc.add_heading("분석 방법과 출처", 1)
+        doc.add_paragraph("표 5. 각 도구가 이 분석에서 실제로 수행한 계산.")
+        grid(doc, ["도구", "입력", "이 보고서에서 사용한 결과"], [
+            ["AiZynthFinder", "후보의 SMILES", "USPTO·RingBreaker 탐색 및 ZINC 말단 재고 대조"],
+            ["SynthEx", "재고 밖 중간체", "로컬 중간체 탐색. AiZynthFinder 백엔드 사용"],
+            ["ASKCOS FP", "단계별 정방향 반응", "시약·용매 조합과 온도 예측"],
+            ["Parrot", "단계별 정방향 반응", "시약·용매 조합의 순위"],
+            ["Yield-BERT", "반응 문자열", "공개 체크포인트의 수율 진단값과 시험 오차"],
+            ["DRFP + 랜덤 포레스트", "반응 지문", "AZ ELN 분할의 수율 진단값과 훈련 반응 유사도"],
+        ])
+        doc.add_heading("문헌과 재현 자료", 2)
+        doc.add_paragraph("Markey K 외. 11β-Hydroxysteroid dehydrogenase type 1 inhibition in idiopathic intracranial hypertension: a double-blind randomized controlled trial. Brain Communications (2020). https://doi.org/10.1093/braincomms/fcz050")
+        doc.add_paragraph("프로젝트 저장소: https://github.com/20251253-hub/hsd1-synthesis-report")
+        doc.add_paragraph("후보 선정은 experiment/finalists.csv, 도구별 소스·버전은 experiment/model_manifest.json, 경로와 재고 대조는 experiment/결과요약.md에 연결돼 있다. 새 실행의 작성 모델과 입력 해시는 solar-run.md에 기록한다.")
     output=ROOT/"report"/("final.docx" if args.solar_text else "evidence-preview.docx")
     doc.save(output)
     print(output)
