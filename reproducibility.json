@@ -1,63 +1,21 @@
 {
-  "verified_at": "2026-12-04T18:06:17+09:00",
-  "tested_code_commit": "d82e25515c03d07537bc304e064d3dd164bc6dc1",
-  "environment": "Windows x64, same host, new directories, empty tool cache and system-only PATH",
+  "verified_at": "2026-12-05T00:47:06+09:00",
+  "tested_code_commit": "719b860d6d8aaab513cd4462b838533b8599ee01",
+  "environment": "Windows x64, same host; source-only checkout and separate blank-cache replay, system-only PATH",
   "release": {
-    "pdf_sha256": "5231fde33acae9946b50c4a3a603820aeafde4abed6a7fc816c9e4cd36fb9923",
-    "docx_sha256": "5d6d534c3cc5a123885fce0b66feb340c47a4d523572f2b746e06d319c0896b6",
+    "pdf_sha256": "956bcd685d20be6acd025cdb91d1d1485e4bb7c3f7fecdfa0c37642219b20efd",
+    "docx_sha256": "0006b480d84bd90bc5d27751b56a1c47fd4af900f14e53ce9cf88f419391c9a9",
     "pdf_pages": 5,
     "word_pages_in_local_MS_Word": 5,
     "tables": 6,
     "figures": 3,
-    "solar_session": "ses_dbfe4562bffe350o73ZZxs2jEP"
+    "solar_session": "ses_dbe44a159ffeSbH9fLWoYCbbzX"
   },
-  "independent_solar_runs": [
-    {
-      "mode": "source_only",
-      "source_commit": "d82e25515c03d07537bc304e064d3dd164bc6dc1",
-      "solar_session": "ses_dbfe2af5effeVFa5S57cZvRe5A",
-      "matching_evidence_files": 9,
-      "pdf_pages": 5,
-      "narrative_sha256": "b7f3af65fcf51fc1d94a8e6af1022646b3235f49f0b83a1986e2c6580f974462"
-    },
-    {
-      "mode": "fresh_and_exact",
-      "source_commit": "d82e25515c03d07537bc304e064d3dd164bc6dc1",
-      "solar_session": "ses_dbfe21536ffesSOJAJ2RvMljTu",
-      "matching_evidence_files": 9,
-      "pdf_pages": 5,
-      "narrative_sha256": "eca52e8b190bf48867b73b2eb73fe3cdc53467971f7f944e2c0b947d70141a52"
-    }
-  ],
-  "no_key_reproduction": [
-    {
-      "case": "without-previous-documents",
-      "finished": "2026-12-04T17:12:47.122515+09:00",
-      "exact_renders": 1
-    },
-    {
-      "case": "without-source-images",
-      "finished": "2026-12-04T17:13:36.887995+09:00",
-      "exact_renders": 1
-    },
-    {
-      "case": "tampered-input-and-recovery",
-      "finished": "2026-12-04T17:14:11.179553+09:00",
-      "exact_renders": 1
-    },
-    {
-      "case": "cached-offline-rebuild",
-      "finished": "2026-12-04T18:05:25.280367+09:00",
-      "exact_renders": 2
-    }
-  ],
-  "concurrent_bootstrap_and_narrative_tamper_check": {
-    "commit": "d82e25515c03d07537bc304e064d3dd164bc6dc1",
-    "parallel_from_empty_shared_tool_cache": 2,
-    "matching_docx_and_pdf": true,
-    "modified_solar_text_rejected": true,
-    "unchanged_successful_results": 2
-  },
+  "source_only_new_solar_session": true,
+  "no_key_replay_matches_docx_and_pdf": true,
+  "matching_prior_evidence_files": 9,
+  "previous_verification": "https://github.com/20251253-hub/hsd1-synthesis-report/blob/9c4824b9ae123f2c9ec5611175da8ba7fddd89ca/reproducibility.json",
+  "independent_model_checks_tested_code_commit": "d82e25515c03d07537bc304e064d3dd164bc6dc1",
   "independent_model_checks": {
     "central_and_comparator_step_counts": {
       "CHEMBL4909099": 2,
