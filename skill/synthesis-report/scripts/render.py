@@ -104,7 +104,10 @@ def main():
             difference = "".join(a+(str(delta[a]) if delta[a]!=1 else "") for a in order)
             doc.add_paragraph(f'{check["step"]}단계   {precursors} → {check["product_formula"]}   (원소 조성 차이 {difference})')
         doc.add_paragraph("분자식 차이는 구조에 기록된 원자 수에서 계산했다. 부산물의 정체, 반응의 진행 또는 수율을 실험적으로 확인한 값은 아니다.")
-    doc.add_paragraph("CHEMBL3471843의 직접 4단계 경로는 입체중심 하나가 미지정된 입력에서 얻었다. 재고 밖 중간체의 탐색 결과를 이어 붙인 보완 경로는 8단계였다.")
+    comparison = next(c for c in evidence["candidates"] if c["id"]=="CHEMBL3471843")
+    incomplete = comparison["total_runs"]-comparison["solved_runs"]
+    doc.add_paragraph(f"CHEMBL3471843에서는 {comparison['total_runs']}회 중 {incomplete}회가 설정한 예산에서 완결 경로를 찾지 못했다. "
+                      "직접 4단계 경로는 입체중심 하나가 미지정된 입력에서 얻었다. 재고 밖 중간체를 이어 붙인 별도 보완 경로는 8단계였다.")
     center_search = evidence["archived_route_counts"][MAIN]
     doc.add_paragraph(f"중심 후보 탐색에서 반환한 경로 기록은 총 {center_search['returned']:,}건이다. "
                       f"완결 경로의 반응 문자열 모음을 비교해 중복을 합치면 {center_search['distinct_solved_reaction_sets']}종이다. "

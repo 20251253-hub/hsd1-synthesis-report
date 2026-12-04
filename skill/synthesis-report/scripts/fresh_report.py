@@ -113,7 +113,8 @@ def compact_evidence(work):
             "AZ 시험 분할 최근접 유사도 5백분위":round(coverage["test_nearest_similarity_quantiles"]["p05"],3),
             "중심 단계의 AZ 훈련 반응 최근접 유사도":[round(r["max_training_similarity"],3) for r in coverage["steps"]
                                                     if r["id"]==data["main_candidate"]],
-            "공개 시험 분할":[{"모델":k,"시험 반응 수":v["test_count"],"MAE (%p)":round(v["test_mae_points"],2),
+            "공개 시험 분할":[{"모델":k,"시험 데이터": {"Yield-BERT":"Buchwald–Hartwig FullCV_01",
+                         "DRFP-RF":"AstraZeneca ELN 공개 분할 1"}[k],"시험 반응 수":v["test_count"],"MAE (%p)":round(v["test_mae_points"],2),
                           "결정계수":round(v["test_r2"],3)} for k,v in data["test_metrics"].items()]}
 
 
@@ -226,6 +227,14 @@ def verify_documents(report):
         raise ValueError("Incorrect route-search attribution")
     if "Boc" not in route or not any(term in prose["수율과 한계"] for term in ("미확정", "확정할 수 없", "확정되지 않", "미정")):
         raise ValueError("Missing protecting-group interpretation or yield limitation")
+    body = " ".join(prose.values())
+    if re.search(r"CHEMBL3471843(?:을|를|은|는|의)?\s*1\s*단계\s*(?:비교|대표|경로)",body):
+        raise ValueError("CHEMBL3471843 was incorrectly described as the one-step comparator")
+    for sentence in re.split(r"(?<=[다요])\.|[!?]",prose["수율과 한계"]):
+        if "Yield-BERT" in sentence:
+            clause = sentence.split("Yield-BERT",1)[1].partition("DRFP")[0]
+            if re.search(r"(?:AZ|AstraZeneca)\s*(?:ELN\s*)?(?:시험|분할|데이터)",clause):
+                raise ValueError("Yield-BERT was attributed to the DRFP benchmark")
     for key in SECTIONS:
         for paragraph in prose[key].split("\n\n"):
             if compact(paragraph) not in full_text:
