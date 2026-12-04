@@ -1,0 +1,339 @@
+[
+  {
+    "id": "CHEMBL1326069",
+    "step": 1,
+    "smiles": "COc1cccc(O)c1.NNc1ccc(Cl)nn1>>COc1cccc(Oc2ccc(NN)nn2)c1",
+    "route_index": 1,
+    "route_file": "CHEMBL1326069-2026.json",
+    "proposals": [
+      {
+        "agents": [
+          {
+            "smi_or_name": "COc1cccc(O)c1",
+            "role": "REACTANT",
+            "amt": 1.2938432693481445
+          },
+          {
+            "smi_or_name": "NNc1ccc(Cl)nn1",
+            "role": "REACTANT",
+            "amt": 1.0
+          },
+          {
+            "smi_or_name": "O",
+            "amt": 73.44094848632812
+          },
+          {
+            "smi_or_name": "Cl",
+            "amt": 1.6855032444000244
+          }
+        ],
+        "temperature": 364.39818329215046,
+        "score": 0.007530853199484132
+      },
+      {
+        "agents": [
+          {
+            "smi_or_name": "COc1cccc(O)c1",
+            "role": "REACTANT",
+            "amt": 1.34636390209198
+          },
+          {
+            "smi_or_name": "NNc1ccc(Cl)nn1",
+            "role": "REACTANT",
+            "amt": 1.0
+          },
+          {
+            "smi_or_name": "Cl",
+            "amt": 1.7836872339248657
+          }
+        ],
+        "temperature": 376.51636601686477,
+        "score": 0.0053941329882936095
+      },
+      {
+        "agents": [
+          {
+            "smi_or_name": "COc1cccc(O)c1",
+            "role": "REACTANT",
+            "amt": 1.133893609046936
+          },
+          {
+            "smi_or_name": "NNc1ccc(Cl)nn1",
+            "role": "REACTANT",
+            "amt": 1.0
+          },
+          {
+            "smi_or_name": "O",
+            "amt": 82.9813461303711
+          },
+          {
+            "smi_or_name": "Cl",
+            "amt": 1.688712239265442
+          },
+          {
+            "smi_or_name": "O=C(O[K])O[K]",
+            "amt": 1.689127802848816
+          }
+        ],
+        "temperature": 354.33085411190984,
+        "score": 0.0019968096154699463
+      }
+    ]
+  },
+  {
+    "id": "CHEMBL1326069",
+    "step": 2,
+    "smiles": "O=C(OC(=O)C(F)(F)F)C(F)(F)F.COc1cccc(Oc2ccc(NN)nn2)c1>>COc1cccc(Oc2ccc3nnc(C(F)(F)F)n3n2)c1",
+    "route_index": 1,
+    "route_file": "CHEMBL1326069-2026.json",
+    "proposals": [
+      {
+        "agents": [
+          {
+            "smi_or_name": "O=C(OC(=O)C(F)(F)F)C(F)(F)F",
+            "role": "REACTANT",
+            "amt": 1.5200966596603394
+          },
+          {
+            "smi_or_name": "COc1cccc(Oc2ccc(NN)nn2)c1",
+            "role": "REACTANT",
+            "amt": 1.0
+          },
+          {
+            "smi_or_name": "C1CCOC1",
+            "amt": 99.2056655883789
+          },
+          {
+            "smi_or_name": "CCN(CC)CC",
+            "amt": 2.1287589073181152
+          }
+        ],
+        "temperature": 286.24530374407766,
+        "score": 0.0412496682095309
+      },
+      {
+        "agents": [
+          {
+            "smi_or_name": "O=C(OC(=O)C(F)(F)F)C(F)(F)F",
+            "role": "REACTANT",
+            "amt": 1.5374531745910645
+          },
+          {
+            "smi_or_name": "COc1cccc(Oc2ccc(NN)nn2)c1",
+            "role": "REACTANT",
+            "amt": 1.0
+          },
+          {
+            "smi_or_name": "O",
+            "amt": 341.4762878417969
+          },
+          {
+            "smi_or_name": "C1CCOC1",
+            "amt": 88.56510162353516
+          },
+          {
+            "smi_or_name": "CCN(CC)CC",
+            "amt": 2.2624480724334717
+          }
+        ],
+        "temperature": 281.16191695332526,
+        "score": 0.03446647175928229
+      },
+      {
+        "agents": [
+          {
+            "smi_or_name": "O=C(OC(=O)C(F)(F)F)C(F)(F)F",
+            "role": "REACTANT",
+            "amt": 1.804352045059204
+          },
+          {
+            "smi_or_name": "COc1cccc(Oc2ccc(NN)nn2)c1",
+            "role": "REACTANT",
+            "amt": 1.0
+          },
+          {
+            "smi_or_name": "C1CCOC1",
+            "amt": 93.32605743408203
+          }
+        ],
+        "temperature": 287.9756167888641,
+        "score": 0.019337404959666626
+      }
+    ]
+  },
+  {
+    "id": "CHEMBL4909099",
+    "step": 1,
+    "smiles": "N[C@H]1CNC(=O)C12CCC2>>N[C@H]1CNCC12CCC2",
+    "route_index": 1,
+    "route_file": "CHEMBL4909099-2026.json",
+    "proposals": [
+      {
+        "agents": [
+          {
+            "smi_or_name": "N[C@H]1CNC(=O)C12CCC2",
+            "role": "REACTANT",
+            "amt": 1.0
+          },
+          {
+            "smi_or_name": "C1CCOC1",
+            "amt": 81.5135498046875
+          },
+          {
+            "smi_or_name": "[Li][AlH4]",
+            "amt": 6.323949337005615
+          }
+        ],
+        "temperature": 295.3071829497814,
+        "score": 0.1461809894531027
+      },
+      {
+        "agents": [
+          {
+            "smi_or_name": "N[C@H]1CNC(=O)C12CCC2",
+            "role": "REACTANT",
+            "amt": 1.0
+          },
+          {
+            "smi_or_name": "O",
+            "amt": 12.863014221191406
+          },
+          {
+            "smi_or_name": "C1CCOC1",
+            "amt": 75.24415588378906
+          },
+          {
+            "smi_or_name": "[Li][AlH4]",
+            "amt": 5.274322509765625
+          },
+          {
+            "smi_or_name": "O=S(=O)(O[Na])O[Na]",
+            "amt": 7.3828935623168945
+          }
+        ],
+        "temperature": 297.1784895300865,
+        "score": 0.026900264304542412
+      },
+      {
+        "agents": [
+          {
+            "smi_or_name": "N[C@H]1CNC(=O)C12CCC2",
+            "role": "REACTANT",
+            "amt": 1.0
+          },
+          {
+            "smi_or_name": "C1CCOC1",
+            "amt": 102.44189453125
+          },
+          {
+            "smi_or_name": "[Li][AlH4]",
+            "amt": 5.647926330566406
+          },
+          {
+            "smi_or_name": "O=S(=O)(O[Na])O[Na]",
+            "amt": 7.5991716384887695
+          }
+        ],
+        "temperature": 297.25683374404906,
+        "score": 0.026409401959227877
+      }
+    ]
+  },
+  {
+    "id": "CHEMBL4909099",
+    "step": 2,
+    "smiles": "N[C@H]1CNCC12CCC2.O=C(O)Cc1ccc2cccnc2c1>>N[C@H]1CN(C(=O)Cc2ccc3cccnc3c2)CC12CCC2",
+    "route_index": 1,
+    "route_file": "CHEMBL4909099-2026.json",
+    "proposals": [
+      {
+        "agents": [
+          {
+            "smi_or_name": "N[C@H]1CNCC12CCC2",
+            "role": "REACTANT",
+            "amt": 1.0527150630950928
+          },
+          {
+            "smi_or_name": "O=C(O)Cc1ccc2cccnc2c1",
+            "role": "REACTANT",
+            "amt": 1.0
+          },
+          {
+            "smi_or_name": "CN(C)C=O",
+            "amt": 22.18768882751465
+          },
+          {
+            "smi_or_name": "CN(C)C(On1nnc2cccnc21)=[N+](C)C.F[P-](F)(F)(F)(F)F",
+            "amt": 1.1848583221435547
+          },
+          {
+            "smi_or_name": "CCN(C(C)C)C(C)C",
+            "amt": 2.4585609436035156
+          }
+        ],
+        "temperature": 306.65615313649175,
+        "score": 0.0292514690230624
+      },
+      {
+        "agents": [
+          {
+            "smi_or_name": "N[C@H]1CNCC12CCC2",
+            "role": "REACTANT",
+            "amt": 1.0565348863601685
+          },
+          {
+            "smi_or_name": "O=C(O)Cc1ccc2cccnc2c1",
+            "role": "REACTANT",
+            "amt": 1.0
+          },
+          {
+            "smi_or_name": "CN(C)C(On1nnc2cccnc21)=[N+](C)C.F[P-](F)(F)(F)(F)F",
+            "amt": 1.192086935043335
+          },
+          {
+            "smi_or_name": "ClCCl",
+            "amt": 182.6441192626953
+          },
+          {
+            "smi_or_name": "CCN(C(C)C)C(C)C",
+            "amt": 2.548191785812378
+          }
+        ],
+        "temperature": 301.6677497506141,
+        "score": 0.009047473715088548
+      },
+      {
+        "agents": [
+          {
+            "smi_or_name": "N[C@H]1CNCC12CCC2",
+            "role": "REACTANT",
+            "amt": 1.0598340034484863
+          },
+          {
+            "smi_or_name": "O=C(O)Cc1ccc2cccnc2c1",
+            "role": "REACTANT",
+            "amt": 1.0
+          },
+          {
+            "smi_or_name": "CN(C)C=O",
+            "amt": 24.91141700744629
+          },
+          {
+            "smi_or_name": "Cl",
+            "amt": 2.360708475112915
+          },
+          {
+            "smi_or_name": "CN(C)C(On1nnc2cccnc21)=[N+](C)C.F[P-](F)(F)(F)(F)F",
+            "amt": 1.2062262296676636
+          },
+          {
+            "smi_or_name": "CCN(C(C)C)C(C)C",
+            "amt": 2.4167327880859375
+          }
+        ],
+        "temperature": 306.31646617054935,
+        "score": 0.005273799825889929
+      }
+    ]
+  }
+]

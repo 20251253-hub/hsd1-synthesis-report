@@ -1,0 +1,18 @@
+{
+  "mode": "drfp",
+  "complete_inputs": {
+    "n_test": 225,
+    "mae_points": 20.794093515920157,
+    "rmse_points": 25.612282700690493,
+    "r2": 0.23302959905358
+  },
+  "reactants_only": {
+    "n_test": 225,
+    "mae_points": 21.861523066198497,
+    "rmse_points": 26.07908206993726,
+    "r2": 0.20481783197620929
+  },
+  "mean_absolute_prediction_change_points": 4.829845065503602,
+  "paired_rows": 225,
+  "rebuilt_full_fingerprints_matching_stored": 135
+}

@@ -1,0 +1,1061 @@
+{
+  "settings": {
+    "id": "CHEMBL3471843",
+    "smiles": "CN(Cc1ccccn1)C1COC2(CCN(Cc3cccnc3)CC2)C1",
+    "depth": 9,
+    "policy": "uspto",
+    "seed": 5000,
+    "seconds": 90,
+    "iterations": 500
+  },
+  "statistics": {
+    "target": "CN(Cc1ccccn1)C1COC2(CCN(Cc3cccnc3)CC2)C1",
+    "search_time": 49.143699645996094,
+    "first_solution_time": 0,
+    "first_solution_iteration": 0,
+    "number_of_nodes": 3897,
+    "max_transforms": 9,
+    "max_children": 23,
+    "number_of_routes": 713,
+    "number_of_solved_routes": 0,
+    "top_score": 0.7925659771647712,
+    "is_solved": false,
+    "number_of_steps": 8,
+    "number_of_precursors": 6,
+    "number_of_precursors_in_stock": 5,
+    "precursors_in_stock": "BrCc1ccccn1, CCOC(=O)Cl, ClCc1cccnc1, CC(=O)Cl, O=Cc1ccccc1",
+    "precursors_not_in_stock": "NC1COC2(CCN(Cc3ccccc3)CC2)C1",
+    "precursors_availability": "zinc;zinc;zinc;zinc;zinc;Not in stock",
+    "policy_used_counts": {
+      "uspto": 3896
+    },
+    "profiling": {
+      "expansion_calls": 3191,
+      "reactants_generations": 9341,
+      "iterations": 500
+    }
+  },
+  "routes": [
+    {
+      "solved": false,
+      "forward_reactions": [
+        "O=Cc1ccccc1.NC1COC2(CCN(Cc3ccccc3)CC2)C1>>c1ccc(CNC2COC3(CCN(Cc4ccccc4)CC3)C2)cc1",
+        "CC(=O)Cl.c1ccc(CNC2COC3(CCN(Cc4ccccc4)CC3)C2)cc1>>CC(=O)N(Cc1ccccc1)C1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "CC(=O)N(Cc1ccccc1)C1COC2(CCN(Cc3ccccc3)CC2)C1>>CC(=O)N(Cc1ccccc1)C1COC2(CCNCC2)C1",
+        "CC(=O)N(Cc1ccccc1)C1COC2(CCNCC2)C1>>CC(=O)NC1COC2(CCNCC2)C1",
+        "ClCc1cccnc1.CC(=O)NC1COC2(CCNCC2)C1>>CC(=O)NC1COC2(CCN(Cc3cccnc3)CC2)C1",
+        "CC(=O)NC1COC2(CCN(Cc3cccnc3)CC2)C1>>NC1COC2(CCN(Cc3cccnc3)CC2)C1",
+        "CCOC(=O)Cl.NC1COC2(CCN(Cc3cccnc3)CC2)C1>>CNC1COC2(CCN(Cc3cccnc3)CC2)C1",
+        "BrCc1ccccn1.CNC1COC2(CCN(Cc3cccnc3)CC2)C1>>CN(Cc1ccccn1)C1COC2(CCN(Cc3cccnc3)CC2)C1"
+      ],
+      "leaves": [
+        {
+          "smiles": "BrCc1ccccn1",
+          "in_stock": true
+        },
+        {
+          "smiles": "CCOC(=O)Cl",
+          "in_stock": true
+        },
+        {
+          "smiles": "ClCc1cccnc1",
+          "in_stock": true
+        },
+        {
+          "smiles": "CC(=O)Cl",
+          "in_stock": true
+        },
+        {
+          "smiles": "O=Cc1ccccc1",
+          "in_stock": true
+        },
+        {
+          "smiles": "NC1COC2(CCN(Cc3ccccc3)CC2)C1",
+          "in_stock": false
+        }
+      ],
+      "signature": "cb1bbfaca3b32cf3be0d69ec52f8417f45ad08c73b55e491d58e6b2ccc1704ec"
+    },
+    {
+      "solved": false,
+      "forward_reactions": [
+        "O=Cc1ccccc1.NC1COC2(CCN(Cc3ccccc3)CC2)C1>>c1ccc(CNC2COC3(CCN(Cc4ccccc4)CC3)C2)cc1",
+        "CC(=O)Cl.c1ccc(CNC2COC3(CCN(Cc4ccccc4)CC3)C2)cc1>>CC(=O)N(Cc1ccccc1)C1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "CC(=O)N(Cc1ccccc1)C1COC2(CCN(Cc3ccccc3)CC2)C1>>CC(=O)N(Cc1ccccc1)C1COC2(CCNCC2)C1",
+        "CC(=O)N(Cc1ccccc1)C1COC2(CCNCC2)C1>>CC(=O)NC1COC2(CCNCC2)C1",
+        "ClCc1cccnc1.CC(=O)NC1COC2(CCNCC2)C1>>CC(=O)NC1COC2(CCN(Cc3cccnc3)CC2)C1",
+        "CC(=O)NC1COC2(CCN(Cc3cccnc3)CC2)C1>>NC1COC2(CCN(Cc3cccnc3)CC2)C1",
+        "CCOC(=O)Cl.NC1COC2(CCN(Cc3cccnc3)CC2)C1>>CNC1COC2(CCN(Cc3cccnc3)CC2)C1",
+        "ClCc1ccccn1.CNC1COC2(CCN(Cc3cccnc3)CC2)C1>>CN(Cc1ccccn1)C1COC2(CCN(Cc3cccnc3)CC2)C1"
+      ],
+      "leaves": [
+        {
+          "smiles": "ClCc1ccccn1",
+          "in_stock": true
+        },
+        {
+          "smiles": "CCOC(=O)Cl",
+          "in_stock": true
+        },
+        {
+          "smiles": "ClCc1cccnc1",
+          "in_stock": true
+        },
+        {
+          "smiles": "CC(=O)Cl",
+          "in_stock": true
+        },
+        {
+          "smiles": "O=Cc1ccccc1",
+          "in_stock": true
+        },
+        {
+          "smiles": "NC1COC2(CCN(Cc3ccccc3)CC2)C1",
+          "in_stock": false
+        }
+      ],
+      "signature": "4a836c7dde3813a5c653e542ff5150c50fd004248b7faca3da687d62fb596f0a"
+    },
+    {
+      "solved": false,
+      "forward_reactions": [
+        "O=Cc1ccccc1.NC1COC2(CCN(Cc3ccccc3)CC2)C1>>c1ccc(CNC2COC3(CCN(Cc4ccccc4)CC3)C2)cc1",
+        "CC(=O)Cl.c1ccc(CNC2COC3(CCN(Cc4ccccc4)CC3)C2)cc1>>CC(=O)N(Cc1ccccc1)C1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "CC(=O)N(Cc1ccccc1)C1COC2(CCN(Cc3ccccc3)CC2)C1>>CC(=O)N(Cc1ccccc1)C1COC2(CCNCC2)C1",
+        "CC(=O)N(Cc1ccccc1)C1COC2(CCNCC2)C1>>CC(=O)NC1COC2(CCNCC2)C1",
+        "ClCc1cccnc1.CC(=O)NC1COC2(CCNCC2)C1>>CC(=O)NC1COC2(CCN(Cc3cccnc3)CC2)C1",
+        "CC(=O)NC1COC2(CCN(Cc3cccnc3)CC2)C1>>NC1COC2(CCN(Cc3cccnc3)CC2)C1",
+        "CCOC(=O)Cl.NC1COC2(CCN(Cc3cccnc3)CC2)C1>>CNC1COC2(CCN(Cc3cccnc3)CC2)C1",
+        "OCc1ccccn1.CNC1COC2(CCN(Cc3cccnc3)CC2)C1>>CN(Cc1ccccn1)C1COC2(CCN(Cc3cccnc3)CC2)C1"
+      ],
+      "leaves": [
+        {
+          "smiles": "OCc1ccccn1",
+          "in_stock": true
+        },
+        {
+          "smiles": "CCOC(=O)Cl",
+          "in_stock": true
+        },
+        {
+          "smiles": "ClCc1cccnc1",
+          "in_stock": true
+        },
+        {
+          "smiles": "CC(=O)Cl",
+          "in_stock": true
+        },
+        {
+          "smiles": "O=Cc1ccccc1",
+          "in_stock": true
+        },
+        {
+          "smiles": "NC1COC2(CCN(Cc3ccccc3)CC2)C1",
+          "in_stock": false
+        }
+      ],
+      "signature": "08d6454e6b2244e55045954a99f4130195e7b1d338bf5fbfc9db326dcc59ef14"
+    },
+    {
+      "solved": false,
+      "forward_reactions": [
+        "O=Cc1ccccn1.CNC1COC(CCO)(CCBr)C1>>CN(Cc1ccccn1)C1COC(CCO)(CCBr)C1",
+        "O=C1NC(=O)c2ccccc21.CN(Cc1ccccn1)C1COC(CCO)(CCBr)C1>>CN(Cc1ccccn1)C1COC(CCO)(CCN2C(=O)c3ccccc3C2=O)C1",
+        "CN(Cc1ccccn1)C1COC(CCO)(CCN2C(=O)c3ccccc3C2=O)C1>>CN(Cc1ccccn1)C1COC(CCN)(CCO)C1",
+        "O=Cc1cccnc1.CN(Cc1ccccn1)C1COC(CCN)(CCO)C1>>CN(Cc1ccccn1)C1COC(CCO)(CCNCc2cccnc2)C1",
+        "O=C(OC(=O)C(F)(F)F)C(F)(F)F.CN(Cc1ccccn1)C1COC(CCO)(CCNCc2cccnc2)C1>>CN(Cc1ccccn1)C1COC(CCO)(CCN(Cc2cccnc2)C(=O)C(F)(F)F)C1",
+        "O=S(Cl)Cl.CN(Cc1ccccn1)C1COC(CCO)(CCN(Cc2cccnc2)C(=O)C(F)(F)F)C1>>CN(Cc1ccccn1)C1COC(CCCl)(CCN(Cc2cccnc2)C(=O)C(F)(F)F)C1",
+        "CN(Cc1ccccn1)C1COC(CCCl)(CCN(Cc2cccnc2)C(=O)C(F)(F)F)C1>>CN(Cc1ccccn1)C1COC(CCCl)(CCNCc2cccnc2)C1",
+        "CN(Cc1ccccn1)C1COC(CCCl)(CCNCc2cccnc2)C1>>CN(Cc1ccccn1)C1COC2(CCN(Cc3cccnc3)CC2)C1"
+      ],
+      "leaves": [
+        {
+          "smiles": "O=S(Cl)Cl",
+          "in_stock": true
+        },
+        {
+          "smiles": "O=C(OC(=O)C(F)(F)F)C(F)(F)F",
+          "in_stock": true
+        },
+        {
+          "smiles": "O=Cc1cccnc1",
+          "in_stock": true
+        },
+        {
+          "smiles": "O=C1NC(=O)c2ccccc21",
+          "in_stock": true
+        },
+        {
+          "smiles": "CNC1COC(CCO)(CCBr)C1",
+          "in_stock": false
+        },
+        {
+          "smiles": "O=Cc1ccccn1",
+          "in_stock": true
+        }
+      ],
+      "signature": "f963c21aa429b734807de2b4a43812a0e4bca3d935f96506f527e40677df26c5"
+    },
+    {
+      "solved": false,
+      "forward_reactions": [
+        "COC(=O)Cl.NC1COC2(CCN(Cc3ccccc3)CC2)C1>>COC(=O)NC1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "COC(=O)NC1COC2(CCN(Cc3ccccc3)CC2)C1>>CNC1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "CC(C)(C)OC(=O)OC(=O)OC(C)(C)C.CNC1COC2(CCN(Cc3ccccc3)CC2)C1>>CN(C(=O)OC(C)(C)C)C1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "CN(C(=O)OC(C)(C)C)C1COC2(CCN(Cc3ccccc3)CC2)C1>>CN(C(=O)OC(C)(C)C)C1COC2(CCNCC2)C1",
+        "O=C(Cl)OCc1ccccc1.CN(C(=O)OC(C)(C)C)C1COC2(CCNCC2)C1>>CN(C(=O)OC(C)(C)C)C1COC2(CCN(C(=O)OCc3ccccc3)CC2)C1",
+        "CN(C(=O)OC(C)(C)C)C1COC2(CCN(C(=O)OCc3ccccc3)CC2)C1>>CNC1COC2(CCN(C(=O)OCc3ccccc3)CC2)C1",
+        "O=Cc1ccccn1.CNC1COC2(CCN(C(=O)OCc3ccccc3)CC2)C1>>CN(Cc1ccccn1)C1COC2(CCN(C(=O)OCc3ccccc3)CC2)C1",
+        "CN(Cc1ccccn1)C1COC2(CCN(C(=O)OCc3ccccc3)CC2)C1>>CN(Cc1ccccn1)C1COC2(CCNCC2)C1",
+        "ClCc1cccnc1.CN(Cc1ccccn1)C1COC2(CCNCC2)C1>>CN(Cc1ccccn1)C1COC2(CCN(Cc3cccnc3)CC2)C1"
+      ],
+      "leaves": [
+        {
+          "smiles": "ClCc1cccnc1",
+          "in_stock": true
+        },
+        {
+          "smiles": "O=Cc1ccccn1",
+          "in_stock": true
+        },
+        {
+          "smiles": "O=C(Cl)OCc1ccccc1",
+          "in_stock": true
+        },
+        {
+          "smiles": "CC(C)(C)OC(=O)OC(=O)OC(C)(C)C",
+          "in_stock": true
+        },
+        {
+          "smiles": "COC(=O)Cl",
+          "in_stock": true
+        },
+        {
+          "smiles": "NC1COC2(CCN(Cc3ccccc3)CC2)C1",
+          "in_stock": false
+        }
+      ],
+      "signature": "1ed99ebbfaab1c5b942df56e885ae8eec7f17aca4b689b50710e88ab3e8320d7"
+    },
+    {
+      "solved": false,
+      "forward_reactions": [
+        "COC(=O)Cl.NC1COC2(CCN(Cc3ccccc3)CC2)C1>>COC(=O)NC1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "COC(=O)NC1COC2(CCN(Cc3ccccc3)CC2)C1>>CNC1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "CC(C)(C)OC(=O)OC(=O)OC(C)(C)C.CNC1COC2(CCN(Cc3ccccc3)CC2)C1>>CN(C(=O)OC(C)(C)C)C1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "CN(C(=O)OC(C)(C)C)C1COC2(CCN(Cc3ccccc3)CC2)C1>>CN(C(=O)OC(C)(C)C)C1COC2(CCNCC2)C1",
+        "CN(C(=O)OC(C)(C)C)C1COC2(CCNCC2)C1>>CNC1COC2(CCNCC2)C1",
+        "CNC1COC2(CCNCC2)C1.O=C(OC(=O)C(F)(F)F)C(F)(F)F>>CNC1COC2(CCN(C(=O)C(F)(F)F)CC2)C1",
+        "O=Cc1ccccn1.CNC1COC2(CCN(C(=O)C(F)(F)F)CC2)C1>>CN(Cc1ccccn1)C1COC2(CCN(C(=O)C(F)(F)F)CC2)C1",
+        "CN(Cc1ccccn1)C1COC2(CCN(C(=O)C(F)(F)F)CC2)C1>>CN(Cc1ccccn1)C1COC2(CCNCC2)C1",
+        "ClCc1cccnc1.CN(Cc1ccccn1)C1COC2(CCNCC2)C1>>CN(Cc1ccccn1)C1COC2(CCN(Cc3cccnc3)CC2)C1"
+      ],
+      "leaves": [
+        {
+          "smiles": "ClCc1cccnc1",
+          "in_stock": true
+        },
+        {
+          "smiles": "O=Cc1ccccn1",
+          "in_stock": true
+        },
+        {
+          "smiles": "O=C(OC(=O)C(F)(F)F)C(F)(F)F",
+          "in_stock": true
+        },
+        {
+          "smiles": "CC(C)(C)OC(=O)OC(=O)OC(C)(C)C",
+          "in_stock": true
+        },
+        {
+          "smiles": "COC(=O)Cl",
+          "in_stock": true
+        },
+        {
+          "smiles": "NC1COC2(CCN(Cc3ccccc3)CC2)C1",
+          "in_stock": false
+        }
+      ],
+      "signature": "407dfd9559f949659e4e18004d35c087650cbdefba81082e8878e79b89745bf0"
+    },
+    {
+      "solved": false,
+      "forward_reactions": [
+        "COC(=O)Cl.NC1COC2(CCN(Cc3ccccc3)CC2)C1>>COC(=O)NC1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "COC(=O)NC1COC2(CCN(Cc3ccccc3)CC2)C1>>CNC1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "CC(C)(C)OC(=O)OC(=O)OC(C)(C)C.CNC1COC2(CCN(Cc3ccccc3)CC2)C1>>CN(C(=O)OC(C)(C)C)C1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "CN(C(=O)OC(C)(C)C)C1COC2(CCN(Cc3ccccc3)CC2)C1>>CN(C(=O)OC(C)(C)C)C1COC2(CCNCC2)C1",
+        "CN(C(=O)OC(C)(C)C)C1COC2(CCNCC2)C1>>CNC1COC2(CCNCC2)C1",
+        "CNC1COC2(CCNCC2)C1.O=C(OC(=O)C(F)(F)F)C(F)(F)F>>CNC1COC2(CCN(C(=O)C(F)(F)F)CC2)C1",
+        "BrCc1ccccn1.CNC1COC2(CCN(C(=O)C(F)(F)F)CC2)C1>>CN(Cc1ccccn1)C1COC2(CCN(C(=O)C(F)(F)F)CC2)C1",
+        "CN(Cc1ccccn1)C1COC2(CCN(C(=O)C(F)(F)F)CC2)C1>>CN(Cc1ccccn1)C1COC2(CCNCC2)C1",
+        "ClCc1cccnc1.CN(Cc1ccccn1)C1COC2(CCNCC2)C1>>CN(Cc1ccccn1)C1COC2(CCN(Cc3cccnc3)CC2)C1"
+      ],
+      "leaves": [
+        {
+          "smiles": "ClCc1cccnc1",
+          "in_stock": true
+        },
+        {
+          "smiles": "BrCc1ccccn1",
+          "in_stock": true
+        },
+        {
+          "smiles": "O=C(OC(=O)C(F)(F)F)C(F)(F)F",
+          "in_stock": true
+        },
+        {
+          "smiles": "CC(C)(C)OC(=O)OC(=O)OC(C)(C)C",
+          "in_stock": true
+        },
+        {
+          "smiles": "COC(=O)Cl",
+          "in_stock": true
+        },
+        {
+          "smiles": "NC1COC2(CCN(Cc3ccccc3)CC2)C1",
+          "in_stock": false
+        }
+      ],
+      "signature": "f536106a1c9edcdc39d9d1362c99aaf8e24338c0a93768bd71ae9bcebf70b3f9"
+    },
+    {
+      "solved": false,
+      "forward_reactions": [
+        "COC(=O)Cl.NC1COC2(CCN(Cc3ccccc3)CC2)C1>>COC(=O)NC1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "COC(=O)NC1COC2(CCN(Cc3ccccc3)CC2)C1>>CNC1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "CC(C)(C)OC(=O)OC(=O)OC(C)(C)C.CNC1COC2(CCN(Cc3ccccc3)CC2)C1>>CN(C(=O)OC(C)(C)C)C1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "CN(C(=O)OC(C)(C)C)C1COC2(CCN(Cc3ccccc3)CC2)C1>>CN(C(=O)OC(C)(C)C)C1COC2(CCNCC2)C1",
+        "CN(C(=O)OC(C)(C)C)C1COC2(CCNCC2)C1>>CNC1COC2(CCNCC2)C1",
+        "CNC1COC2(CCNCC2)C1.O=C(OC(=O)C(F)(F)F)C(F)(F)F>>CNC1COC2(CCN(C(=O)C(F)(F)F)CC2)C1",
+        "ClCc1ccccn1.CNC1COC2(CCN(C(=O)C(F)(F)F)CC2)C1>>CN(Cc1ccccn1)C1COC2(CCN(C(=O)C(F)(F)F)CC2)C1",
+        "CN(Cc1ccccn1)C1COC2(CCN(C(=O)C(F)(F)F)CC2)C1>>CN(Cc1ccccn1)C1COC2(CCNCC2)C1",
+        "ClCc1cccnc1.CN(Cc1ccccn1)C1COC2(CCNCC2)C1>>CN(Cc1ccccn1)C1COC2(CCN(Cc3cccnc3)CC2)C1"
+      ],
+      "leaves": [
+        {
+          "smiles": "ClCc1cccnc1",
+          "in_stock": true
+        },
+        {
+          "smiles": "ClCc1ccccn1",
+          "in_stock": true
+        },
+        {
+          "smiles": "O=C(OC(=O)C(F)(F)F)C(F)(F)F",
+          "in_stock": true
+        },
+        {
+          "smiles": "CC(C)(C)OC(=O)OC(=O)OC(C)(C)C",
+          "in_stock": true
+        },
+        {
+          "smiles": "COC(=O)Cl",
+          "in_stock": true
+        },
+        {
+          "smiles": "NC1COC2(CCN(Cc3ccccc3)CC2)C1",
+          "in_stock": false
+        }
+      ],
+      "signature": "c2c1d2cbd94cdfd0748ff375147f00ba6fea3addf6cb8879855c1319dc1f17d7"
+    },
+    {
+      "solved": false,
+      "forward_reactions": [
+        "O=Cc1ccccc1.CC(C)(C)OC(=O)NC1COC(CCN)(CCBr)C1>>CC(C)(C)OC(=O)NC1COC(CCBr)(CCNCc2ccccc2)C1",
+        "CC(C)(C)OC(=O)NC1COC(CCBr)(CCNCc2ccccc2)C1>>CC(C)(C)OC(=O)NC1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "CC(C)(C)OC(=O)NC1COC2(CCN(Cc3ccccc3)CC2)C1>>NC1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "COC(=O)Cl.NC1COC2(CCN(Cc3ccccc3)CC2)C1>>COC(=O)NC1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "COC(=O)NC1COC2(CCN(Cc3ccccc3)CC2)C1>>CNC1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "BrCc1ccccn1.CNC1COC2(CCN(Cc3ccccc3)CC2)C1>>CN(Cc1ccccn1)C1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "CCOC(=O)Cl.CN(Cc1ccccn1)C1COC2(CCN(Cc3ccccc3)CC2)C1>>CCOC(=O)N1CCC2(CC1)CC(N(C)Cc1ccccn1)CO2",
+        "CCOC(=O)N1CCC2(CC1)CC(N(C)Cc1ccccn1)CO2>>CN(Cc1ccccn1)C1COC2(CCNCC2)C1",
+        "ClCc1cccnc1.CN(Cc1ccccn1)C1COC2(CCNCC2)C1>>CN(Cc1ccccn1)C1COC2(CCN(Cc3cccnc3)CC2)C1"
+      ],
+      "leaves": [
+        {
+          "smiles": "ClCc1cccnc1",
+          "in_stock": true
+        },
+        {
+          "smiles": "CCOC(=O)Cl",
+          "in_stock": true
+        },
+        {
+          "smiles": "BrCc1ccccn1",
+          "in_stock": true
+        },
+        {
+          "smiles": "COC(=O)Cl",
+          "in_stock": true
+        },
+        {
+          "smiles": "O=Cc1ccccc1",
+          "in_stock": true
+        },
+        {
+          "smiles": "CC(C)(C)OC(=O)NC1COC(CCN)(CCBr)C1",
+          "in_stock": false
+        }
+      ],
+      "signature": "ca48eeb27e8f075ab418581c662311293ff2c45e75c330f391807d36cdaa69c3"
+    },
+    {
+      "solved": false,
+      "forward_reactions": [
+        "COC(=O)Cl.NC1COC2(CCN(Cc3ccccc3)CC2)C1>>COC(=O)NC1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "COC(=O)NC1COC2(CCN(Cc3ccccc3)CC2)C1>>CNC1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "CC(C)(C)OC(=O)OC(=O)OC(C)(C)C.CNC1COC2(CCN(Cc3ccccc3)CC2)C1>>CN(C(=O)OC(C)(C)C)C1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "CN(C(=O)OC(C)(C)C)C1COC2(CCN(Cc3ccccc3)CC2)C1>>CN(C(=O)OC(C)(C)C)C1COC2(CCNCC2)C1",
+        "O=C(Cl)c1ccccc1.CN(C(=O)OC(C)(C)C)C1COC2(CCNCC2)C1>>CN(C(=O)OC(C)(C)C)C1COC2(CCN(C(=O)c3ccccc3)CC2)C1",
+        "CN(C(=O)OC(C)(C)C)C1COC2(CCN(C(=O)c3ccccc3)CC2)C1>>CNC1COC2(CCN(C(=O)c3ccccc3)CC2)C1",
+        "BrCc1ccccn1.CNC1COC2(CCN(C(=O)c3ccccc3)CC2)C1>>CN(Cc1ccccn1)C1COC2(CCN(C(=O)c3ccccc3)CC2)C1",
+        "CN(Cc1ccccn1)C1COC2(CCN(C(=O)c3ccccc3)CC2)C1>>CN(Cc1ccccn1)C1COC2(CCNCC2)C1",
+        "ClCc1cccnc1.CN(Cc1ccccn1)C1COC2(CCNCC2)C1>>CN(Cc1ccccn1)C1COC2(CCN(Cc3cccnc3)CC2)C1"
+      ],
+      "leaves": [
+        {
+          "smiles": "ClCc1cccnc1",
+          "in_stock": true
+        },
+        {
+          "smiles": "BrCc1ccccn1",
+          "in_stock": true
+        },
+        {
+          "smiles": "O=C(Cl)c1ccccc1",
+          "in_stock": true
+        },
+        {
+          "smiles": "CC(C)(C)OC(=O)OC(=O)OC(C)(C)C",
+          "in_stock": true
+        },
+        {
+          "smiles": "COC(=O)Cl",
+          "in_stock": true
+        },
+        {
+          "smiles": "NC1COC2(CCN(Cc3ccccc3)CC2)C1",
+          "in_stock": false
+        }
+      ],
+      "signature": "094b67ca8079440681e8acbb994547c1179513e55738683ce2aac15336462b4b"
+    },
+    {
+      "solved": false,
+      "forward_reactions": [
+        "COC(=O)Cl.NC1COC2(CCN(Cc3ccccc3)CC2)C1>>COC(=O)NC1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "COC(=O)NC1COC2(CCN(Cc3ccccc3)CC2)C1>>CNC1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "CC(C)(C)OC(=O)OC(=O)OC(C)(C)C.CNC1COC2(CCN(Cc3ccccc3)CC2)C1>>CN(C(=O)OC(C)(C)C)C1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "CN(C(=O)OC(C)(C)C)C1COC2(CCN(Cc3ccccc3)CC2)C1>>CN(C(=O)OC(C)(C)C)C1COC2(CCNCC2)C1",
+        "O=C(Cl)c1ccccc1.CN(C(=O)OC(C)(C)C)C1COC2(CCNCC2)C1>>CN(C(=O)OC(C)(C)C)C1COC2(CCN(C(=O)c3ccccc3)CC2)C1",
+        "CN(C(=O)OC(C)(C)C)C1COC2(CCN(C(=O)c3ccccc3)CC2)C1>>CNC1COC2(CCN(C(=O)c3ccccc3)CC2)C1",
+        "ClCc1ccccn1.CNC1COC2(CCN(C(=O)c3ccccc3)CC2)C1>>CN(Cc1ccccn1)C1COC2(CCN(C(=O)c3ccccc3)CC2)C1",
+        "CN(Cc1ccccn1)C1COC2(CCN(C(=O)c3ccccc3)CC2)C1>>CN(Cc1ccccn1)C1COC2(CCNCC2)C1",
+        "ClCc1cccnc1.CN(Cc1ccccn1)C1COC2(CCNCC2)C1>>CN(Cc1ccccn1)C1COC2(CCN(Cc3cccnc3)CC2)C1"
+      ],
+      "leaves": [
+        {
+          "smiles": "ClCc1cccnc1",
+          "in_stock": true
+        },
+        {
+          "smiles": "ClCc1ccccn1",
+          "in_stock": true
+        },
+        {
+          "smiles": "O=C(Cl)c1ccccc1",
+          "in_stock": true
+        },
+        {
+          "smiles": "CC(C)(C)OC(=O)OC(=O)OC(C)(C)C",
+          "in_stock": true
+        },
+        {
+          "smiles": "COC(=O)Cl",
+          "in_stock": true
+        },
+        {
+          "smiles": "NC1COC2(CCN(Cc3ccccc3)CC2)C1",
+          "in_stock": false
+        }
+      ],
+      "signature": "594ad2ae6350389032a11fdbecf856b40a20c23661bd790b57993ecac098e572"
+    },
+    {
+      "solved": false,
+      "forward_reactions": [
+        "O=Cc1ccccc1.NC1COC2(CCN(Cc3ccccc3)CC2)C1>>c1ccc(CNC2COC3(CCN(Cc4ccccc4)CC3)C2)cc1",
+        "CC(=O)Cl.c1ccc(CNC2COC3(CCN(Cc4ccccc4)CC3)C2)cc1>>CC(=O)N(Cc1ccccc1)C1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "CC(=O)N(Cc1ccccc1)C1COC2(CCN(Cc3ccccc3)CC2)C1>>CC(=O)N(Cc1ccccc1)C1COC2(CCNCC2)C1",
+        "CC(=O)N(Cc1ccccc1)C1COC2(CCNCC2)C1>>CC(=O)NC1COC2(CCNCC2)C1",
+        "ClCc1cccnc1.CC(=O)NC1COC2(CCNCC2)C1>>CC(=O)NC1COC2(CCN(Cc3cccnc3)CC2)C1",
+        "CC(=O)NC1COC2(CCN(Cc3cccnc3)CC2)C1>>NC1COC2(CCN(Cc3cccnc3)CC2)C1",
+        "COC(=O)Cl.NC1COC2(CCN(Cc3cccnc3)CC2)C1>>COC(=O)NC1COC2(CCN(Cc3cccnc3)CC2)C1",
+        "COC(=O)NC1COC2(CCN(Cc3cccnc3)CC2)C1>>CNC1COC2(CCN(Cc3cccnc3)CC2)C1",
+        "BrCc1ccccn1.CNC1COC2(CCN(Cc3cccnc3)CC2)C1>>CN(Cc1ccccn1)C1COC2(CCN(Cc3cccnc3)CC2)C1"
+      ],
+      "leaves": [
+        {
+          "smiles": "BrCc1ccccn1",
+          "in_stock": true
+        },
+        {
+          "smiles": "COC(=O)Cl",
+          "in_stock": true
+        },
+        {
+          "smiles": "ClCc1cccnc1",
+          "in_stock": true
+        },
+        {
+          "smiles": "CC(=O)Cl",
+          "in_stock": true
+        },
+        {
+          "smiles": "O=Cc1ccccc1",
+          "in_stock": true
+        },
+        {
+          "smiles": "NC1COC2(CCN(Cc3ccccc3)CC2)C1",
+          "in_stock": false
+        }
+      ],
+      "signature": "155891810a5d99fe1a4e973de5dda417d38cf87f33465c235e85f750bbdf7b61"
+    },
+    {
+      "solved": false,
+      "forward_reactions": [
+        "CC(C)(C)OC(=O)NC1COC2(CCN(Cc3ccccc3)CC2)C1>>NC1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "O=Cc1ccccc1.NC1COC2(CCN(Cc3ccccc3)CC2)C1>>c1ccc(CNC2COC3(CCN(Cc4ccccc4)CC3)C2)cc1",
+        "CC(=O)Cl.c1ccc(CNC2COC3(CCN(Cc4ccccc4)CC3)C2)cc1>>CC(=O)N(Cc1ccccc1)C1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "CC(=O)N(Cc1ccccc1)C1COC2(CCN(Cc3ccccc3)CC2)C1>>CC(=O)N(Cc1ccccc1)C1COC2(CCNCC2)C1",
+        "CC(=O)N(Cc1ccccc1)C1COC2(CCNCC2)C1>>CC(=O)NC1COC2(CCNCC2)C1",
+        "ClCc1cccnc1.CC(=O)NC1COC2(CCNCC2)C1>>CC(=O)NC1COC2(CCN(Cc3cccnc3)CC2)C1",
+        "CC(=O)NC1COC2(CCN(Cc3cccnc3)CC2)C1>>NC1COC2(CCN(Cc3cccnc3)CC2)C1",
+        "CCOC(=O)Cl.NC1COC2(CCN(Cc3cccnc3)CC2)C1>>CNC1COC2(CCN(Cc3cccnc3)CC2)C1",
+        "BrCc1ccccn1.CNC1COC2(CCN(Cc3cccnc3)CC2)C1>>CN(Cc1ccccn1)C1COC2(CCN(Cc3cccnc3)CC2)C1"
+      ],
+      "leaves": [
+        {
+          "smiles": "BrCc1ccccn1",
+          "in_stock": true
+        },
+        {
+          "smiles": "CCOC(=O)Cl",
+          "in_stock": true
+        },
+        {
+          "smiles": "ClCc1cccnc1",
+          "in_stock": true
+        },
+        {
+          "smiles": "CC(=O)Cl",
+          "in_stock": true
+        },
+        {
+          "smiles": "O=Cc1ccccc1",
+          "in_stock": true
+        },
+        {
+          "smiles": "CC(C)(C)OC(=O)NC1COC2(CCN(Cc3ccccc3)CC2)C1",
+          "in_stock": false
+        }
+      ],
+      "signature": "a9ac486ffda24c80772006f05f4c12bc7aa19f422a8331acf7344a37c60cf8ab"
+    },
+    {
+      "solved": false,
+      "forward_reactions": [
+        "O=Cc1ccccc1.NCCC1(CCBr)CC([N+](=O)[O-])CO1>>O=[N+]([O-])C1COC(CCBr)(CCNCc2ccccc2)C1",
+        "O=[N+]([O-])C1COC(CCBr)(CCNCc2ccccc2)C1>>O=[N+]([O-])C1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "O=[N+]([O-])C1COC2(CCN(Cc3ccccc3)CC2)C1>>NC1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "CC(C)(C)OC(=O)OC(=O)OC(C)(C)C.NC1COC2(CCN(Cc3ccccc3)CC2)C1>>CC(C)(C)OC(=O)NC1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "CC(C)(C)OC(=O)NC1COC2(CCN(Cc3ccccc3)CC2)C1>>CC(C)(C)OC(=O)NC1COC2(CCNCC2)C1",
+        "ClCc1cccnc1.CC(C)(C)OC(=O)NC1COC2(CCNCC2)C1>>CC(C)(C)OC(=O)NC1COC2(CCN(Cc3cccnc3)CC2)C1",
+        "CC(C)(C)OC(=O)NC1COC2(CCN(Cc3cccnc3)CC2)C1>>NC1COC2(CCN(Cc3cccnc3)CC2)C1",
+        "CCOC(=O)Cl.NC1COC2(CCN(Cc3cccnc3)CC2)C1>>CNC1COC2(CCN(Cc3cccnc3)CC2)C1",
+        "BrCc1ccccn1.CNC1COC2(CCN(Cc3cccnc3)CC2)C1>>CN(Cc1ccccn1)C1COC2(CCN(Cc3cccnc3)CC2)C1"
+      ],
+      "leaves": [
+        {
+          "smiles": "BrCc1ccccn1",
+          "in_stock": true
+        },
+        {
+          "smiles": "CCOC(=O)Cl",
+          "in_stock": true
+        },
+        {
+          "smiles": "ClCc1cccnc1",
+          "in_stock": true
+        },
+        {
+          "smiles": "CC(C)(C)OC(=O)OC(=O)OC(C)(C)C",
+          "in_stock": true
+        },
+        {
+          "smiles": "O=Cc1ccccc1",
+          "in_stock": true
+        },
+        {
+          "smiles": "NCCC1(CCBr)CC([N+](=O)[O-])CO1",
+          "in_stock": false
+        }
+      ],
+      "signature": "bd77b8cb5bfdb7eee9585ae36bd51a489dae777a7c9e3a1215c19cc08ee7d432"
+    },
+    {
+      "solved": false,
+      "forward_reactions": [
+        "O=Cc1ccccc1.NC1COC2(CCN(Cc3ccccc3)CC2)C1>>c1ccc(CNC2COC3(CCN(Cc4ccccc4)CC3)C2)cc1",
+        "CC(=O)Cl.c1ccc(CNC2COC3(CCN(Cc4ccccc4)CC3)C2)cc1>>CC(=O)N(Cc1ccccc1)C1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "CC(=O)N(Cc1ccccc1)C1COC2(CCN(Cc3ccccc3)CC2)C1>>CC(=O)N(Cc1ccccc1)C1COC2(CCNCC2)C1",
+        "CC(=O)N(Cc1ccccc1)C1COC2(CCNCC2)C1>>CC(=O)NC1COC2(CCNCC2)C1",
+        "ClCc1cccnc1.CC(=O)NC1COC2(CCNCC2)C1>>CC(=O)NC1COC2(CCN(Cc3cccnc3)CC2)C1",
+        "CC(=O)NC1COC2(CCN(Cc3cccnc3)CC2)C1>>NC1COC2(CCN(Cc3cccnc3)CC2)C1",
+        "CCOC=O.NC1COC2(CCN(Cc3cccnc3)CC2)C1>>O=CNC1COC2(CCN(Cc3cccnc3)CC2)C1",
+        "O=CNC1COC2(CCN(Cc3cccnc3)CC2)C1>>CNC1COC2(CCN(Cc3cccnc3)CC2)C1",
+        "O=Cc1ccccn1.CNC1COC2(CCN(Cc3cccnc3)CC2)C1>>CN(Cc1ccccn1)C1COC2(CCN(Cc3cccnc3)CC2)C1"
+      ],
+      "leaves": [
+        {
+          "smiles": "O=Cc1ccccn1",
+          "in_stock": true
+        },
+        {
+          "smiles": "CCOC=O",
+          "in_stock": true
+        },
+        {
+          "smiles": "ClCc1cccnc1",
+          "in_stock": true
+        },
+        {
+          "smiles": "CC(=O)Cl",
+          "in_stock": true
+        },
+        {
+          "smiles": "O=Cc1ccccc1",
+          "in_stock": true
+        },
+        {
+          "smiles": "NC1COC2(CCN(Cc3ccccc3)CC2)C1",
+          "in_stock": false
+        }
+      ],
+      "signature": "bfb1b07f5c8cbdc52c01b4e1167c3dc3d63dfae24cd80c822abf48a904843ede"
+    },
+    {
+      "solved": false,
+      "forward_reactions": [
+        "O=Cc1ccccc1.CC(C)(C)OC(=O)NC1COC(CCN)(CCBr)C1>>CC(C)(C)OC(=O)NC1COC(CCBr)(CCNCc2ccccc2)C1",
+        "CC(C)(C)OC(=O)NC1COC(CCBr)(CCNCc2ccccc2)C1>>CC(C)(C)OC(=O)NC1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "CC(C)(C)OC(=O)NC1COC2(CCN(Cc3ccccc3)CC2)C1>>NC1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "CC(=O)OC(C)=O.NC1COC2(CCN(Cc3ccccc3)CC2)C1>>CC(=O)NC1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "CC(=O)NC1COC2(CCN(Cc3ccccc3)CC2)C1>>CC(=O)NC1COC2(CCNCC2)C1",
+        "ClCc1cccnc1.CC(=O)NC1COC2(CCNCC2)C1>>CC(=O)NC1COC2(CCN(Cc3cccnc3)CC2)C1",
+        "CC(=O)NC1COC2(CCN(Cc3cccnc3)CC2)C1>>NC1COC2(CCN(Cc3cccnc3)CC2)C1",
+        "CCOC(=O)Cl.NC1COC2(CCN(Cc3cccnc3)CC2)C1>>CNC1COC2(CCN(Cc3cccnc3)CC2)C1",
+        "O=Cc1ccccn1.CNC1COC2(CCN(Cc3cccnc3)CC2)C1>>CN(Cc1ccccn1)C1COC2(CCN(Cc3cccnc3)CC2)C1"
+      ],
+      "leaves": [
+        {
+          "smiles": "O=Cc1ccccn1",
+          "in_stock": true
+        },
+        {
+          "smiles": "CCOC(=O)Cl",
+          "in_stock": true
+        },
+        {
+          "smiles": "ClCc1cccnc1",
+          "in_stock": true
+        },
+        {
+          "smiles": "CC(=O)OC(C)=O",
+          "in_stock": true
+        },
+        {
+          "smiles": "O=Cc1ccccc1",
+          "in_stock": true
+        },
+        {
+          "smiles": "CC(C)(C)OC(=O)NC1COC(CCN)(CCBr)C1",
+          "in_stock": false
+        }
+      ],
+      "signature": "05be80450938f2eb0a28377651c3d72baf3c9bd9c4bc7f79d41f43b740f7026d"
+    },
+    {
+      "solved": false,
+      "forward_reactions": [
+        "O=Cc1ccccc1.NCCC1(CCBr)CC([N+](=O)[O-])CO1>>O=[N+]([O-])C1COC(CCBr)(CCNCc2ccccc2)C1",
+        "O=[N+]([O-])C1COC(CCBr)(CCNCc2ccccc2)C1>>O=[N+]([O-])C1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "O=[N+]([O-])C1COC2(CCN(Cc3ccccc3)CC2)C1>>NC1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "CC(C)(C)OC(=O)OC(=O)OC(C)(C)C.NC1COC2(CCN(Cc3ccccc3)CC2)C1>>CC(C)(C)OC(=O)NC1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "CC(C)(C)OC(=O)NC1COC2(CCN(Cc3ccccc3)CC2)C1>>CC(C)(C)OC(=O)NC1COC2(CCNCC2)C1",
+        "ClCc1cccnc1.CC(C)(C)OC(=O)NC1COC2(CCNCC2)C1>>CC(C)(C)OC(=O)NC1COC2(CCN(Cc3cccnc3)CC2)C1",
+        "CC(C)(C)OC(=O)NC1COC2(CCN(Cc3cccnc3)CC2)C1>>NC1COC2(CCN(Cc3cccnc3)CC2)C1",
+        "CCOC(=O)Cl.NC1COC2(CCN(Cc3cccnc3)CC2)C1>>CNC1COC2(CCN(Cc3cccnc3)CC2)C1",
+        "O=Cc1ccccn1.CNC1COC2(CCN(Cc3cccnc3)CC2)C1>>CN(Cc1ccccn1)C1COC2(CCN(Cc3cccnc3)CC2)C1"
+      ],
+      "leaves": [
+        {
+          "smiles": "O=Cc1ccccn1",
+          "in_stock": true
+        },
+        {
+          "smiles": "CCOC(=O)Cl",
+          "in_stock": true
+        },
+        {
+          "smiles": "ClCc1cccnc1",
+          "in_stock": true
+        },
+        {
+          "smiles": "CC(C)(C)OC(=O)OC(=O)OC(C)(C)C",
+          "in_stock": true
+        },
+        {
+          "smiles": "O=Cc1ccccc1",
+          "in_stock": true
+        },
+        {
+          "smiles": "NCCC1(CCBr)CC([N+](=O)[O-])CO1",
+          "in_stock": false
+        }
+      ],
+      "signature": "e6cebbd47fe47d43e172c0598c0bc3af30ab62bcb8f1f7e7510d54e3dcbb2713"
+    },
+    {
+      "solved": false,
+      "forward_reactions": [
+        "O=Cc1ccccc1.NC1COC2(CCN(Cc3ccccc3)CC2)C1>>c1ccc(CNC2COC3(CCN(Cc4ccccc4)CC3)C2)cc1",
+        "CC(=O)Cl.c1ccc(CNC2COC3(CCN(Cc4ccccc4)CC3)C2)cc1>>CC(=O)N(Cc1ccccc1)C1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "CC(=O)N(Cc1ccccc1)C1COC2(CCN(Cc3ccccc3)CC2)C1>>CC(=O)N(Cc1ccccc1)C1COC2(CCNCC2)C1",
+        "CC(=O)N(Cc1ccccc1)C1COC2(CCNCC2)C1>>CC(=O)NC1COC2(CCNCC2)C1",
+        "ClCc1cccnc1.CC(=O)NC1COC2(CCNCC2)C1>>CC(=O)NC1COC2(CCN(Cc3cccnc3)CC2)C1",
+        "CC(=O)NC1COC2(CCN(Cc3cccnc3)CC2)C1>>NC1COC2(CCN(Cc3cccnc3)CC2)C1",
+        "CCOC=O.NC1COC2(CCN(Cc3cccnc3)CC2)C1>>O=CNC1COC2(CCN(Cc3cccnc3)CC2)C1",
+        "O=CNC1COC2(CCN(Cc3cccnc3)CC2)C1>>CNC1COC2(CCN(Cc3cccnc3)CC2)C1",
+        "BrCc1ccccn1.CNC1COC2(CCN(Cc3cccnc3)CC2)C1>>CN(Cc1ccccn1)C1COC2(CCN(Cc3cccnc3)CC2)C1"
+      ],
+      "leaves": [
+        {
+          "smiles": "BrCc1ccccn1",
+          "in_stock": true
+        },
+        {
+          "smiles": "CCOC=O",
+          "in_stock": true
+        },
+        {
+          "smiles": "ClCc1cccnc1",
+          "in_stock": true
+        },
+        {
+          "smiles": "CC(=O)Cl",
+          "in_stock": true
+        },
+        {
+          "smiles": "O=Cc1ccccc1",
+          "in_stock": true
+        },
+        {
+          "smiles": "NC1COC2(CCN(Cc3ccccc3)CC2)C1",
+          "in_stock": false
+        }
+      ],
+      "signature": "a9909706cc21e7fdecaf5a3ca4b0d14da3b3f5541e04643ee990805bcfa1d7c8"
+    },
+    {
+      "solved": false,
+      "forward_reactions": [
+        "COC(=O)Cl.NC1COC2(CCN(Cc3ccccc3)CC2)C1>>COC(=O)NC1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "COC(=O)NC1COC2(CCN(Cc3ccccc3)CC2)C1>>CNC1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "CC(C)(C)OC(=O)OC(=O)OC(C)(C)C.CNC1COC2(CCN(Cc3ccccc3)CC2)C1>>CN(C(=O)OC(C)(C)C)C1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "CN(C(=O)OC(C)(C)C)C1COC2(CCN(Cc3ccccc3)CC2)C1>>CN(C(=O)OC(C)(C)C)C1COC2(CCNCC2)C1",
+        "O=C(Cl)OCc1ccccc1.CN(C(=O)OC(C)(C)C)C1COC2(CCNCC2)C1>>CN(C(=O)OC(C)(C)C)C1COC2(CCN(C(=O)OCc3ccccc3)CC2)C1",
+        "CN(C(=O)OC(C)(C)C)C1COC2(CCN(C(=O)OCc3ccccc3)CC2)C1>>CNC1COC2(CCN(C(=O)OCc3ccccc3)CC2)C1",
+        "O=Cc1ccccn1.CNC1COC2(CCN(C(=O)OCc3ccccc3)CC2)C1>>CN(Cc1ccccn1)C1COC2(CCN(C(=O)OCc3ccccc3)CC2)C1",
+        "CN(Cc1ccccn1)C1COC2(CCN(C(=O)OCc3ccccc3)CC2)C1>>CN(Cc1ccccn1)C1COC2(CCNCC2)C1",
+        "BrCc1cccnc1.CN(Cc1ccccn1)C1COC2(CCNCC2)C1>>CN(Cc1ccccn1)C1COC2(CCN(Cc3cccnc3)CC2)C1"
+      ],
+      "leaves": [
+        {
+          "smiles": "BrCc1cccnc1",
+          "in_stock": true
+        },
+        {
+          "smiles": "O=Cc1ccccn1",
+          "in_stock": true
+        },
+        {
+          "smiles": "O=C(Cl)OCc1ccccc1",
+          "in_stock": true
+        },
+        {
+          "smiles": "CC(C)(C)OC(=O)OC(=O)OC(C)(C)C",
+          "in_stock": true
+        },
+        {
+          "smiles": "COC(=O)Cl",
+          "in_stock": true
+        },
+        {
+          "smiles": "NC1COC2(CCN(Cc3ccccc3)CC2)C1",
+          "in_stock": false
+        }
+      ],
+      "signature": "a804e80678aad2b582b612dcb9cc4de7bee658dbae02d9a480bf0544a3c8d50d"
+    },
+    {
+      "solved": false,
+      "forward_reactions": [
+        "COC(=O)Cl.NC1COC2(CCN(Cc3ccccc3)CC2)C1>>COC(=O)NC1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "COC(=O)NC1COC2(CCN(Cc3ccccc3)CC2)C1>>CNC1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "CC(C)(C)OC(=O)OC(=O)OC(C)(C)C.CNC1COC2(CCN(Cc3ccccc3)CC2)C1>>CN(C(=O)OC(C)(C)C)C1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "CN(C(=O)OC(C)(C)C)C1COC2(CCN(Cc3ccccc3)CC2)C1>>CN(C(=O)OC(C)(C)C)C1COC2(CCNCC2)C1",
+        "CN(C(=O)OC(C)(C)C)C1COC2(CCNCC2)C1>>CNC1COC2(CCNCC2)C1",
+        "CNC1COC2(CCNCC2)C1.O=C(OC(=O)C(F)(F)F)C(F)(F)F>>CNC1COC2(CCN(C(=O)C(F)(F)F)CC2)C1",
+        "O=Cc1ccccn1.CNC1COC2(CCN(C(=O)C(F)(F)F)CC2)C1>>CN(Cc1ccccn1)C1COC2(CCN(C(=O)C(F)(F)F)CC2)C1",
+        "CN(Cc1ccccn1)C1COC2(CCN(C(=O)C(F)(F)F)CC2)C1>>CN(Cc1ccccn1)C1COC2(CCNCC2)C1",
+        "BrCc1cccnc1.CN(Cc1ccccn1)C1COC2(CCNCC2)C1>>CN(Cc1ccccn1)C1COC2(CCN(Cc3cccnc3)CC2)C1"
+      ],
+      "leaves": [
+        {
+          "smiles": "BrCc1cccnc1",
+          "in_stock": true
+        },
+        {
+          "smiles": "O=Cc1ccccn1",
+          "in_stock": true
+        },
+        {
+          "smiles": "O=C(OC(=O)C(F)(F)F)C(F)(F)F",
+          "in_stock": true
+        },
+        {
+          "smiles": "CC(C)(C)OC(=O)OC(=O)OC(C)(C)C",
+          "in_stock": true
+        },
+        {
+          "smiles": "COC(=O)Cl",
+          "in_stock": true
+        },
+        {
+          "smiles": "NC1COC2(CCN(Cc3ccccc3)CC2)C1",
+          "in_stock": false
+        }
+      ],
+      "signature": "059954ffa47805b3fb40da902e3923aaea0b38d022ee0a4ab7c1cf593a222bd2"
+    },
+    {
+      "solved": false,
+      "forward_reactions": [
+        "COC(=O)Cl.NC1COC2(CCN(Cc3ccccc3)CC2)C1>>COC(=O)NC1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "COC(=O)NC1COC2(CCN(Cc3ccccc3)CC2)C1>>CNC1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "CC(C)(C)OC(=O)OC(=O)OC(C)(C)C.CNC1COC2(CCN(Cc3ccccc3)CC2)C1>>CN(C(=O)OC(C)(C)C)C1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "CN(C(=O)OC(C)(C)C)C1COC2(CCN(Cc3ccccc3)CC2)C1>>CN(C(=O)OC(C)(C)C)C1COC2(CCNCC2)C1",
+        "CN(C(=O)OC(C)(C)C)C1COC2(CCNCC2)C1>>CNC1COC2(CCNCC2)C1",
+        "CNC1COC2(CCNCC2)C1.O=C(OC(=O)C(F)(F)F)C(F)(F)F>>CNC1COC2(CCN(C(=O)C(F)(F)F)CC2)C1",
+        "BrCc1ccccn1.CNC1COC2(CCN(C(=O)C(F)(F)F)CC2)C1>>CN(Cc1ccccn1)C1COC2(CCN(C(=O)C(F)(F)F)CC2)C1",
+        "CN(Cc1ccccn1)C1COC2(CCN(C(=O)C(F)(F)F)CC2)C1>>CN(Cc1ccccn1)C1COC2(CCNCC2)C1",
+        "BrCc1cccnc1.CN(Cc1ccccn1)C1COC2(CCNCC2)C1>>CN(Cc1ccccn1)C1COC2(CCN(Cc3cccnc3)CC2)C1"
+      ],
+      "leaves": [
+        {
+          "smiles": "BrCc1cccnc1",
+          "in_stock": true
+        },
+        {
+          "smiles": "BrCc1ccccn1",
+          "in_stock": true
+        },
+        {
+          "smiles": "O=C(OC(=O)C(F)(F)F)C(F)(F)F",
+          "in_stock": true
+        },
+        {
+          "smiles": "CC(C)(C)OC(=O)OC(=O)OC(C)(C)C",
+          "in_stock": true
+        },
+        {
+          "smiles": "COC(=O)Cl",
+          "in_stock": true
+        },
+        {
+          "smiles": "NC1COC2(CCN(Cc3ccccc3)CC2)C1",
+          "in_stock": false
+        }
+      ],
+      "signature": "fb9036a220462d3f9bad6b8fbccea32162f064d75e12061d95522375880c5dab"
+    },
+    {
+      "solved": false,
+      "forward_reactions": [
+        "COC(=O)Cl.NC1COC2(CCN(Cc3ccccc3)CC2)C1>>COC(=O)NC1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "COC(=O)NC1COC2(CCN(Cc3ccccc3)CC2)C1>>CNC1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "CC(C)(C)OC(=O)OC(=O)OC(C)(C)C.CNC1COC2(CCN(Cc3ccccc3)CC2)C1>>CN(C(=O)OC(C)(C)C)C1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "CN(C(=O)OC(C)(C)C)C1COC2(CCN(Cc3ccccc3)CC2)C1>>CN(C(=O)OC(C)(C)C)C1COC2(CCNCC2)C1",
+        "CN(C(=O)OC(C)(C)C)C1COC2(CCNCC2)C1>>CNC1COC2(CCNCC2)C1",
+        "CNC1COC2(CCNCC2)C1.O=C(OC(=O)C(F)(F)F)C(F)(F)F>>CNC1COC2(CCN(C(=O)C(F)(F)F)CC2)C1",
+        "ClCc1ccccn1.CNC1COC2(CCN(C(=O)C(F)(F)F)CC2)C1>>CN(Cc1ccccn1)C1COC2(CCN(C(=O)C(F)(F)F)CC2)C1",
+        "CN(Cc1ccccn1)C1COC2(CCN(C(=O)C(F)(F)F)CC2)C1>>CN(Cc1ccccn1)C1COC2(CCNCC2)C1",
+        "BrCc1cccnc1.CN(Cc1ccccn1)C1COC2(CCNCC2)C1>>CN(Cc1ccccn1)C1COC2(CCN(Cc3cccnc3)CC2)C1"
+      ],
+      "leaves": [
+        {
+          "smiles": "BrCc1cccnc1",
+          "in_stock": true
+        },
+        {
+          "smiles": "ClCc1ccccn1",
+          "in_stock": true
+        },
+        {
+          "smiles": "O=C(OC(=O)C(F)(F)F)C(F)(F)F",
+          "in_stock": true
+        },
+        {
+          "smiles": "CC(C)(C)OC(=O)OC(=O)OC(C)(C)C",
+          "in_stock": true
+        },
+        {
+          "smiles": "COC(=O)Cl",
+          "in_stock": true
+        },
+        {
+          "smiles": "NC1COC2(CCN(Cc3ccccc3)CC2)C1",
+          "in_stock": false
+        }
+      ],
+      "signature": "0c9559cdc190605ffd6db266dcbb2a10f623d1a7dec56d40dd3882c87c6f0725"
+    },
+    {
+      "solved": false,
+      "forward_reactions": [
+        "O=Cc1ccccc1.CC(C)(C)OC(=O)NC1COC(CCN)(CCBr)C1>>CC(C)(C)OC(=O)NC1COC(CCBr)(CCNCc2ccccc2)C1",
+        "CC(C)(C)OC(=O)NC1COC(CCBr)(CCNCc2ccccc2)C1>>CC(C)(C)OC(=O)NC1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "CC(C)(C)OC(=O)NC1COC2(CCN(Cc3ccccc3)CC2)C1>>NC1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "COC(=O)Cl.NC1COC2(CCN(Cc3ccccc3)CC2)C1>>COC(=O)NC1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "COC(=O)NC1COC2(CCN(Cc3ccccc3)CC2)C1>>CNC1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "BrCc1ccccn1.CNC1COC2(CCN(Cc3ccccc3)CC2)C1>>CN(Cc1ccccn1)C1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "CCOC(=O)Cl.CN(Cc1ccccn1)C1COC2(CCN(Cc3ccccc3)CC2)C1>>CCOC(=O)N1CCC2(CC1)CC(N(C)Cc1ccccn1)CO2",
+        "CCOC(=O)N1CCC2(CC1)CC(N(C)Cc1ccccn1)CO2>>CN(Cc1ccccn1)C1COC2(CCNCC2)C1",
+        "BrCc1cccnc1.CN(Cc1ccccn1)C1COC2(CCNCC2)C1>>CN(Cc1ccccn1)C1COC2(CCN(Cc3cccnc3)CC2)C1"
+      ],
+      "leaves": [
+        {
+          "smiles": "BrCc1cccnc1",
+          "in_stock": true
+        },
+        {
+          "smiles": "CCOC(=O)Cl",
+          "in_stock": true
+        },
+        {
+          "smiles": "BrCc1ccccn1",
+          "in_stock": true
+        },
+        {
+          "smiles": "COC(=O)Cl",
+          "in_stock": true
+        },
+        {
+          "smiles": "O=Cc1ccccc1",
+          "in_stock": true
+        },
+        {
+          "smiles": "CC(C)(C)OC(=O)NC1COC(CCN)(CCBr)C1",
+          "in_stock": false
+        }
+      ],
+      "signature": "58b9b51f92f8a1017c57c378c6c709850a1a1cc8e0f73acc576a49fd8033a847"
+    },
+    {
+      "solved": false,
+      "forward_reactions": [
+        "COC(=O)Cl.NC1COC2(CCN(Cc3ccccc3)CC2)C1>>COC(=O)NC1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "COC(=O)NC1COC2(CCN(Cc3ccccc3)CC2)C1>>CNC1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "CC(C)(C)OC(=O)OC(=O)OC(C)(C)C.CNC1COC2(CCN(Cc3ccccc3)CC2)C1>>CN(C(=O)OC(C)(C)C)C1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "CN(C(=O)OC(C)(C)C)C1COC2(CCN(Cc3ccccc3)CC2)C1>>CN(C(=O)OC(C)(C)C)C1COC2(CCNCC2)C1",
+        "O=C(Cl)c1ccccc1.CN(C(=O)OC(C)(C)C)C1COC2(CCNCC2)C1>>CN(C(=O)OC(C)(C)C)C1COC2(CCN(C(=O)c3ccccc3)CC2)C1",
+        "CN(C(=O)OC(C)(C)C)C1COC2(CCN(C(=O)c3ccccc3)CC2)C1>>CNC1COC2(CCN(C(=O)c3ccccc3)CC2)C1",
+        "BrCc1ccccn1.CNC1COC2(CCN(C(=O)c3ccccc3)CC2)C1>>CN(Cc1ccccn1)C1COC2(CCN(C(=O)c3ccccc3)CC2)C1",
+        "CN(Cc1ccccn1)C1COC2(CCN(C(=O)c3ccccc3)CC2)C1>>CN(Cc1ccccn1)C1COC2(CCNCC2)C1",
+        "BrCc1cccnc1.CN(Cc1ccccn1)C1COC2(CCNCC2)C1>>CN(Cc1ccccn1)C1COC2(CCN(Cc3cccnc3)CC2)C1"
+      ],
+      "leaves": [
+        {
+          "smiles": "BrCc1cccnc1",
+          "in_stock": true
+        },
+        {
+          "smiles": "BrCc1ccccn1",
+          "in_stock": true
+        },
+        {
+          "smiles": "O=C(Cl)c1ccccc1",
+          "in_stock": true
+        },
+        {
+          "smiles": "CC(C)(C)OC(=O)OC(=O)OC(C)(C)C",
+          "in_stock": true
+        },
+        {
+          "smiles": "COC(=O)Cl",
+          "in_stock": true
+        },
+        {
+          "smiles": "NC1COC2(CCN(Cc3ccccc3)CC2)C1",
+          "in_stock": false
+        }
+      ],
+      "signature": "86377ecb61b03090088d6957e51912023765f3672a36bf41167dcb794d92f442"
+    },
+    {
+      "solved": false,
+      "forward_reactions": [
+        "COC(=O)Cl.NC1COC2(CCN(Cc3ccccc3)CC2)C1>>COC(=O)NC1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "COC(=O)NC1COC2(CCN(Cc3ccccc3)CC2)C1>>CNC1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "CC(C)(C)OC(=O)OC(=O)OC(C)(C)C.CNC1COC2(CCN(Cc3ccccc3)CC2)C1>>CN(C(=O)OC(C)(C)C)C1COC2(CCN(Cc3ccccc3)CC2)C1",
+        "CN(C(=O)OC(C)(C)C)C1COC2(CCN(Cc3ccccc3)CC2)C1>>CN(C(=O)OC(C)(C)C)C1COC2(CCNCC2)C1",
+        "O=C(Cl)c1ccccc1.CN(C(=O)OC(C)(C)C)C1COC2(CCNCC2)C1>>CN(C(=O)OC(C)(C)C)C1COC2(CCN(C(=O)c3ccccc3)CC2)C1",
+        "CN(C(=O)OC(C)(C)C)C1COC2(CCN(C(=O)c3ccccc3)CC2)C1>>CNC1COC2(CCN(C(=O)c3ccccc3)CC2)C1",
+        "ClCc1ccccn1.CNC1COC2(CCN(C(=O)c3ccccc3)CC2)C1>>CN(Cc1ccccn1)C1COC2(CCN(C(=O)c3ccccc3)CC2)C1",
+        "CN(Cc1ccccn1)C1COC2(CCN(C(=O)c3ccccc3)CC2)C1>>CN(Cc1ccccn1)C1COC2(CCNCC2)C1",
+        "BrCc1cccnc1.CN(Cc1ccccn1)C1COC2(CCNCC2)C1>>CN(Cc1ccccn1)C1COC2(CCN(Cc3cccnc3)CC2)C1"
+      ],
+      "leaves": [
+        {
+          "smiles": "BrCc1cccnc1",
+          "in_stock": true
+        },
+        {
+          "smiles": "ClCc1ccccn1",
+          "in_stock": true
+        },
+        {
+          "smiles": "O=C(Cl)c1ccccc1",
+          "in_stock": true
+        },
+        {
+          "smiles": "CC(C)(C)OC(=O)OC(=O)OC(C)(C)C",
+          "in_stock": true
+        },
+        {
+          "smiles": "COC(=O)Cl",
+          "in_stock": true
+        },
+        {
+          "smiles": "NC1COC2(CCN(Cc3ccccc3)CC2)C1",
+          "in_stock": false
+        }
+      ],
+      "signature": "eb4f7ac99bd3d3ce3f1110d9c032548485c30985078328e8be839e1dd279900e"
+    }
+  ]
+}

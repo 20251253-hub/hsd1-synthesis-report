@@ -1,0 +1,18 @@
+{
+  "source": "finalists.csv",
+  "sha256": "8c77f515ba968bc741262d4e0d9ffecfc7128ba525624278875711a5f79f3265",
+  "candidates": [
+    {
+      "id": "CHEMBL4909099",
+      "smiles": "N[C@H]1CN(C(=O)Cc2ccc3cccnc3c2)CC12CCC2"
+    },
+    {
+      "id": "CHEMBL1326069",
+      "smiles": "COc1cccc(Oc2ccc3nnc(C(F)(F)F)n3n2)c1"
+    },
+    {
+      "id": "CHEMBL3471843",
+      "smiles": "CN(Cc1ccccn1)C1COC2(CCN(Cc3cccnc3)CC2)C1"
+    }
+  ]
+}

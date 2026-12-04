@@ -1,0 +1,17 @@
+{
+  "mode": "bert",
+  "complete_inputs": {
+    "n_test": 192,
+    "mae_points": 4.7221202575822705,
+    "rmse_points": 6.646285777344453,
+    "r2": 0.9386059661774859
+  },
+  "reactants_only": {
+    "n_test": 192,
+    "mae_points": 21.613940293495713,
+    "rmse_points": 30.14156374561742,
+    "r2": -0.2626986215467393
+  },
+  "mean_absolute_prediction_change_points": 20.253053665161133,
+  "paired_rows": 192
+}

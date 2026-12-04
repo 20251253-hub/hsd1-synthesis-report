@@ -1,0 +1,93 @@
+[
+  {
+    "repository": "https://github.com/MolecularAI/aizynthfinder",
+    "path": "합성경로/aizynthfinder",
+    "download": "source archive",
+    "python": "3.11.18",
+    "packages": {
+      "aizynthfinder": "4.4.1",
+      "rdkit": "2023.9.6",
+      "onnxruntime": "1.29.0"
+    },
+    "files": {
+      "public-data/config.yml": "bccb2d59c5773a15e2017f5599e0ce689af34ea67c830a25a9ba64f688c9b5b4",
+      "public-data/synthex-assets.json": "8434b4210774a07baad942b8e2312d1fa21bbb08e59bb2293296ae76d6b9a0ee",
+      "README.md": "eb323570d90c23c7c1707487b45aca7e9fae5d08267d5b48f78ff9b1f6494c96"
+    }
+  },
+  {
+    "repository": "https://github.com/schwallergroup/synthex/tree/submission",
+    "path": "합성경로/synthex",
+    "download": "source archive",
+    "python": "3.11.18",
+    "packages": {
+      "synthex": "0.1.0"
+    },
+    "files": {
+      "src/synthex/artifacts.py": "6a5a91e4747e567bc5963e8bd6fa6d94083fa03770c6ad0ae880e23abcab7823",
+      "README.md": "0b2fd9330a252ead7eb4c43a3e864d95a489db6f026c1531f60cada5c6eeeb26"
+    }
+  },
+  {
+    "repository": "https://gitlab.com/mlpds_mit/askcosv2/context_recommender",
+    "path": "합성조건/context_recommender",
+    "download": "source archive",
+    "python": "3.8.20",
+    "packages": {
+      "tensorflow": "2.7.4",
+      "rdkit-pypi": "2022.9.5"
+    },
+    "files": {
+      "app/v2/api/deps.py": "1f2263b89db38470a29bf91e496a187e60ae782df85366c93fa9625f0e4816c1",
+      "README.md": "848975137f712f9ae3ed2b35f3a369318356325b376ce86a746109ff85700d8d"
+    }
+  },
+  {
+    "repository": "https://github.com/wangxr0526/Parrot",
+    "path": "합성조건/Parrot",
+    "download": "source archive",
+    "python": "3.8.20",
+    "packages": {
+      "torch": "1.12.1",
+      "transformers": "4.18.0",
+      "simpletransformers": "0.63.6"
+    },
+    "files": {
+      "inference.py": "1e25d199e7343c9b25df0fb7375d8a1d5499b91a6a947a37e9ba07dad587eca4",
+      "configs/config_inference_use_uspto.yaml": "2657d47b3452c83c7093a9eee65a1952757e5f37d2baa50685965330b0f6edd6",
+      "outputs/Parrot_train_in_USPTO_Condition_enhance/pytorch_model.bin": "f226fcea2f9bbb510e9a2053991f50374fd3a2427391bdc0b4c7e0b59974f816",
+      "README.md": "4eb14ae4715f8e7068c9f42847d16918859781a40fd77d1ba82168c3abddcd70"
+    }
+  },
+  {
+    "repository": "https://github.com/rxn4chemistry/rxn_yields",
+    "path": "산출율/rxn_yields",
+    "download": "source archive",
+    "python": "3.8.20",
+    "packages": {
+      "rxn-yields": "0.0.1",
+      "rxnfp": "0.0.7",
+      "torch": "1.5.1+cpu"
+    },
+    "files": {
+      "data/Buchwald-Hartwig/Dreher_and_Doyle_input_data.xlsx": "d7f318abfbb42eaadca482b1e9aa54540eeed60e0089b6a0eb4e75366c31ee2e",
+      "trained_models/buchwald_hartwig/FullCV_01_split_2768/checkpoint-1730-epoch-10/pytorch_model.bin": "3e03bdaaff4b50c38bcdba966447562ebc6db71e747391afaeaa1f58320b4210",
+      "README.md": "a5d0ea23bce6bcd91dc68ea6ee2e6931b24d7cdfd8d1157e47424c521884df7c"
+    }
+  },
+  {
+    "repository": "https://github.com/reymond-group/drfp",
+    "path": "산출율/drfp",
+    "download": "source archive",
+    "python": "3.11.18",
+    "packages": {
+      "drfp": "0.0.0+snapshot",
+      "scikit-learn": "1.9.1",
+      "rdkit": "2026.9.3"
+    },
+    "files": {
+      "data/az/az-2048-3-true.pkl.gz": "478a89e504dabe78cc4bc862a1efddb38b47d9bc51fb2f0b5ad342ba02552e50",
+      "README.md": "be99bd3df4f867773b923cae532ef97cef9d7c43410b59338c1dc693d745e659"
+    }
+  }
+]

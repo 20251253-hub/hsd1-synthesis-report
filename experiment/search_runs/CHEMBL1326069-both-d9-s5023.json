@@ -1,0 +1,586 @@
+{
+  "settings": {
+    "id": "CHEMBL1326069",
+    "smiles": "COc1cccc(Oc2ccc3nnc(C(F)(F)F)n3n2)c1",
+    "depth": 9,
+    "policy": "both",
+    "seed": 5023,
+    "seconds": 120,
+    "iterations": 1200
+  },
+  "statistics": {
+    "target": "COc1cccc(Oc2ccc3nnc(C(F)(F)F)n3n2)c1",
+    "search_time": 94.72894501686096,
+    "first_solution_time": 0.4454061985015869,
+    "first_solution_iteration": 1,
+    "number_of_nodes": 4733,
+    "max_transforms": 9,
+    "max_children": 44,
+    "number_of_routes": 1686,
+    "number_of_solved_routes": 735,
+    "top_score": 0.9976287063411217,
+    "is_solved": true,
+    "number_of_steps": 1,
+    "number_of_precursors": 2,
+    "number_of_precursors_in_stock": 2,
+    "precursors_in_stock": "COc1cccc(O)c1, FC(F)(F)c1nnc2ccc(Cl)nn12",
+    "precursors_not_in_stock": "",
+    "precursors_availability": "zinc;zinc",
+    "policy_used_counts": {
+      "uspto": 4545,
+      "ringbreaker": 187
+    },
+    "profiling": {
+      "expansion_calls": 3189,
+      "reactants_generations": 58354,
+      "iterations": 1200
+    }
+  },
+  "routes": [
+    {
+      "solved": true,
+      "forward_reactions": [
+        "COc1cccc(O)c1.FC(F)(F)c1nnc2ccc(Cl)nn12>>COc1cccc(Oc2ccc3nnc(C(F)(F)F)n3n2)c1"
+      ],
+      "leaves": [
+        {
+          "smiles": "COc1cccc(O)c1",
+          "in_stock": true
+        },
+        {
+          "smiles": "FC(F)(F)c1nnc2ccc(Cl)nn12",
+          "in_stock": true
+        }
+      ],
+      "signature": "19d7a15a50be3b966840d594fc98e1d1e9d1a37507f74fedc553a015a12c20b4"
+    },
+    {
+      "solved": true,
+      "forward_reactions": [
+        "COc1cccc(O)c1.NNc1ccc(Cl)nn1>>COc1cccc(Oc2ccc(NN)nn2)c1",
+        "O=C(OC(=O)C(F)(F)F)C(F)(F)F.COc1cccc(Oc2ccc(NN)nn2)c1>>COc1cccc(Oc2ccc3nnc(C(F)(F)F)n3n2)c1"
+      ],
+      "leaves": [
+        {
+          "smiles": "O=C(OC(=O)C(F)(F)F)C(F)(F)F",
+          "in_stock": true
+        },
+        {
+          "smiles": "COc1cccc(O)c1",
+          "in_stock": true
+        },
+        {
+          "smiles": "NNc1ccc(Cl)nn1",
+          "in_stock": true
+        }
+      ],
+      "signature": "e89d8504269340a972bf18e7f4c05e6caf02b013d599dbf73b00613afc180cda"
+    },
+    {
+      "solved": true,
+      "forward_reactions": [
+        "COc1cccc(O)c1.Clc1ccc(Cl)nn1>>COc1cccc(Oc2ccc(Cl)nn2)c1",
+        "NNC(=O)C(F)(F)F.COc1cccc(Oc2ccc(Cl)nn2)c1>>COc1cccc(Oc2ccc3nnc(C(F)(F)F)n3n2)c1"
+      ],
+      "leaves": [
+        {
+          "smiles": "NNC(=O)C(F)(F)F",
+          "in_stock": true
+        },
+        {
+          "smiles": "COc1cccc(O)c1",
+          "in_stock": true
+        },
+        {
+          "smiles": "Clc1ccc(Cl)nn1",
+          "in_stock": true
+        }
+      ],
+      "signature": "694ff269c43831f90983cb8d738d8534dded3f21f8ee9bcbfec0c504e81ac6d0"
+    },
+    {
+      "solved": true,
+      "forward_reactions": [
+        "COc1cccc(O)c1.Clc1ccc(Br)nn1>>COc1cccc(Oc2ccc(Cl)nn2)c1",
+        "NNC(=O)C(F)(F)F.COc1cccc(Oc2ccc(Cl)nn2)c1>>COc1cccc(Oc2ccc3nnc(C(F)(F)F)n3n2)c1"
+      ],
+      "leaves": [
+        {
+          "smiles": "NNC(=O)C(F)(F)F",
+          "in_stock": true
+        },
+        {
+          "smiles": "COc1cccc(O)c1",
+          "in_stock": true
+        },
+        {
+          "smiles": "Clc1ccc(Br)nn1",
+          "in_stock": true
+        }
+      ],
+      "signature": "62a9d2174251a2894614ce4375b37121162621b7a8c9580ae4d6354a0a3e2d27"
+    },
+    {
+      "solved": true,
+      "forward_reactions": [
+        "Oc1ccc(Cl)nn1.COc1cccc(B(O)O)c1>>COc1cccc(Oc2ccc(Cl)nn2)c1",
+        "NNC(=O)C(F)(F)F.COc1cccc(Oc2ccc(Cl)nn2)c1>>COc1cccc(Oc2ccc3nnc(C(F)(F)F)n3n2)c1"
+      ],
+      "leaves": [
+        {
+          "smiles": "NNC(=O)C(F)(F)F",
+          "in_stock": true
+        },
+        {
+          "smiles": "COc1cccc(B(O)O)c1",
+          "in_stock": true
+        },
+        {
+          "smiles": "Oc1ccc(Cl)nn1",
+          "in_stock": true
+        }
+      ],
+      "signature": "62863d95d5176e3ec0812d96a90dcc3d7c09c37bde46e645e7d0f3495c8c1e96"
+    },
+    {
+      "solved": true,
+      "forward_reactions": [
+        "COc1cccc(O)c1.Clc1ccc(I)nn1>>COc1cccc(Oc2ccc(Cl)nn2)c1",
+        "NNC(=O)C(F)(F)F.COc1cccc(Oc2ccc(Cl)nn2)c1>>COc1cccc(Oc2ccc3nnc(C(F)(F)F)n3n2)c1"
+      ],
+      "leaves": [
+        {
+          "smiles": "NNC(=O)C(F)(F)F",
+          "in_stock": true
+        },
+        {
+          "smiles": "COc1cccc(O)c1",
+          "in_stock": true
+        },
+        {
+          "smiles": "Clc1ccc(I)nn1",
+          "in_stock": true
+        }
+      ],
+      "signature": "49795b9f3dfaeefe78a24aa8154ff523084aca4027840c4af8719b06e3f0e644"
+    },
+    {
+      "solved": true,
+      "forward_reactions": [
+        "Oc1ccc(Cl)nn1.COc1cccc(Br)c1>>COc1cccc(Oc2ccc(Cl)nn2)c1",
+        "NNC(=O)C(F)(F)F.COc1cccc(Oc2ccc(Cl)nn2)c1>>COc1cccc(Oc2ccc3nnc(C(F)(F)F)n3n2)c1"
+      ],
+      "leaves": [
+        {
+          "smiles": "NNC(=O)C(F)(F)F",
+          "in_stock": true
+        },
+        {
+          "smiles": "COc1cccc(Br)c1",
+          "in_stock": true
+        },
+        {
+          "smiles": "Oc1ccc(Cl)nn1",
+          "in_stock": true
+        }
+      ],
+      "signature": "9edd7aad220ccb5bc28469c38988dd9e000a09f8116341f2532e74c423fdb3b5"
+    },
+    {
+      "solved": true,
+      "forward_reactions": [
+        "Oc1ccc(Cl)nn1.COc1cccc(I)c1>>COc1cccc(Oc2ccc(Cl)nn2)c1",
+        "NNC(=O)C(F)(F)F.COc1cccc(Oc2ccc(Cl)nn2)c1>>COc1cccc(Oc2ccc3nnc(C(F)(F)F)n3n2)c1"
+      ],
+      "leaves": [
+        {
+          "smiles": "NNC(=O)C(F)(F)F",
+          "in_stock": true
+        },
+        {
+          "smiles": "COc1cccc(I)c1",
+          "in_stock": true
+        },
+        {
+          "smiles": "Oc1ccc(Cl)nn1",
+          "in_stock": true
+        }
+      ],
+      "signature": "a57c9d9d343602d4094ffd87d8d49a7d64c72eb2ce6a30d5b0cfa59dcb4b1633"
+    },
+    {
+      "solved": true,
+      "forward_reactions": [
+        "COc1cccc(O)c1.Fc1ccc(Cl)nn1>>COc1cccc(Oc2ccc(Cl)nn2)c1",
+        "NNC(=O)C(F)(F)F.COc1cccc(Oc2ccc(Cl)nn2)c1>>COc1cccc(Oc2ccc3nnc(C(F)(F)F)n3n2)c1"
+      ],
+      "leaves": [
+        {
+          "smiles": "NNC(=O)C(F)(F)F",
+          "in_stock": true
+        },
+        {
+          "smiles": "COc1cccc(O)c1",
+          "in_stock": true
+        },
+        {
+          "smiles": "Fc1ccc(Cl)nn1",
+          "in_stock": true
+        }
+      ],
+      "signature": "95be237d3a4047548810fe829e59e637faae26f64e924861b9e2c244e269367f"
+    },
+    {
+      "solved": true,
+      "forward_reactions": [
+        "NNC(=O)C(F)(F)F.Clc1ccc(I)nn1>>FC(F)(F)c1nnc2ccc(I)nn12",
+        "COc1cccc(O)c1.FC(F)(F)c1nnc2ccc(I)nn12>>COc1cccc(Oc2ccc3nnc(C(F)(F)F)n3n2)c1"
+      ],
+      "leaves": [
+        {
+          "smiles": "COc1cccc(O)c1",
+          "in_stock": true
+        },
+        {
+          "smiles": "NNC(=O)C(F)(F)F",
+          "in_stock": true
+        },
+        {
+          "smiles": "Clc1ccc(I)nn1",
+          "in_stock": true
+        }
+      ],
+      "signature": "5fbe40808144c4da0cf87c8e211758fd8664b1c59b84d7815003ad76064ac927"
+    },
+    {
+      "solved": true,
+      "forward_reactions": [
+        "COc1cccc(O)c1.NNc1ccc(Cl)nn1>>COc1cccc(Oc2ccc(NN)nn2)c1",
+        "O=C(O)C(F)(F)F.COc1cccc(Oc2ccc(NN)nn2)c1>>COc1cccc(Oc2ccc3nnc(C(F)(F)F)n3n2)c1"
+      ],
+      "leaves": [
+        {
+          "smiles": "O=C(O)C(F)(F)F",
+          "in_stock": true
+        },
+        {
+          "smiles": "COc1cccc(O)c1",
+          "in_stock": true
+        },
+        {
+          "smiles": "NNc1ccc(Cl)nn1",
+          "in_stock": true
+        }
+      ],
+      "signature": "5947556229952782477218b544faacce4afbfd09f05e2d67d2b5517249fdb37a"
+    },
+    {
+      "solved": true,
+      "forward_reactions": [
+        "CC(=O)O.FC(F)(F)c1nnc2ccc(Cl)nn12>>Oc1ccc2nnc(C(F)(F)F)n2n1",
+        "COc1cccc(B(O)O)c1.Oc1ccc2nnc(C(F)(F)F)n2n1>>COc1cccc(Oc2ccc3nnc(C(F)(F)F)n3n2)c1"
+      ],
+      "leaves": [
+        {
+          "smiles": "COc1cccc(B(O)O)c1",
+          "in_stock": true
+        },
+        {
+          "smiles": "CC(=O)O",
+          "in_stock": true
+        },
+        {
+          "smiles": "FC(F)(F)c1nnc2ccc(Cl)nn12",
+          "in_stock": true
+        }
+      ],
+      "signature": "8800c299309300f9be07bcc0efef40b4599031bdb262dc1c895ecbe51b0b61a1"
+    },
+    {
+      "solved": true,
+      "forward_reactions": [
+        "NNC(=O)C(F)(F)F.Oc1ccc(Cl)nn1>>Oc1ccc2nnc(C(F)(F)F)n2n1",
+        "COc1cccc(B(O)O)c1.Oc1ccc2nnc(C(F)(F)F)n2n1>>COc1cccc(Oc2ccc3nnc(C(F)(F)F)n3n2)c1"
+      ],
+      "leaves": [
+        {
+          "smiles": "COc1cccc(B(O)O)c1",
+          "in_stock": true
+        },
+        {
+          "smiles": "NNC(=O)C(F)(F)F",
+          "in_stock": true
+        },
+        {
+          "smiles": "Oc1ccc(Cl)nn1",
+          "in_stock": true
+        }
+      ],
+      "signature": "eafd926e3a3fffcf574267ca1e270ad1dd0896de24c053d3421da6f020507722"
+    },
+    {
+      "solved": true,
+      "forward_reactions": [
+        "CC(=O)O.FC(F)(F)c1nnc2ccc(Cl)nn12>>Oc1ccc2nnc(C(F)(F)F)n2n1",
+        "COc1cccc(Br)c1.Oc1ccc2nnc(C(F)(F)F)n2n1>>COc1cccc(Oc2ccc3nnc(C(F)(F)F)n3n2)c1"
+      ],
+      "leaves": [
+        {
+          "smiles": "COc1cccc(Br)c1",
+          "in_stock": true
+        },
+        {
+          "smiles": "CC(=O)O",
+          "in_stock": true
+        },
+        {
+          "smiles": "FC(F)(F)c1nnc2ccc(Cl)nn12",
+          "in_stock": true
+        }
+      ],
+      "signature": "1b04bc599187c6ddc751e31d02926c46b31be87c0edba5401e606d46f6e601f7"
+    },
+    {
+      "solved": true,
+      "forward_reactions": [
+        "NNC(=O)C(F)(F)F.Oc1ccc(Cl)nn1>>Oc1ccc2nnc(C(F)(F)F)n2n1",
+        "COc1cccc(Br)c1.Oc1ccc2nnc(C(F)(F)F)n2n1>>COc1cccc(Oc2ccc3nnc(C(F)(F)F)n3n2)c1"
+      ],
+      "leaves": [
+        {
+          "smiles": "COc1cccc(Br)c1",
+          "in_stock": true
+        },
+        {
+          "smiles": "NNC(=O)C(F)(F)F",
+          "in_stock": true
+        },
+        {
+          "smiles": "Oc1ccc(Cl)nn1",
+          "in_stock": true
+        }
+      ],
+      "signature": "76aa68484e30a67ce1835b0631d363f9b5c6ec8288b059292395c658b76a70d8"
+    },
+    {
+      "solved": true,
+      "forward_reactions": [
+        "NNc1ccc(Br)nn1.O=C(OC(=O)C(F)(F)F)C(F)(F)F>>FC(F)(F)c1nnc2ccc(Br)nn12",
+        "COc1cccc(O)c1.FC(F)(F)c1nnc2ccc(Br)nn12>>COc1cccc(Oc2ccc3nnc(C(F)(F)F)n3n2)c1"
+      ],
+      "leaves": [
+        {
+          "smiles": "COc1cccc(O)c1",
+          "in_stock": true
+        },
+        {
+          "smiles": "O=C(OC(=O)C(F)(F)F)C(F)(F)F",
+          "in_stock": true
+        },
+        {
+          "smiles": "NNc1ccc(Br)nn1",
+          "in_stock": true
+        }
+      ],
+      "signature": "76ff40b771f0c57e75bd685bd2f1ed6d35d25ea19bc94e0e1d93be85626725b8"
+    },
+    {
+      "solved": true,
+      "forward_reactions": [
+        "NNC(=O)C(F)(F)F.Clc1ccc(Br)nn1>>FC(F)(F)c1nnc2ccc(Br)nn12",
+        "COc1cccc(O)c1.FC(F)(F)c1nnc2ccc(Br)nn12>>COc1cccc(Oc2ccc3nnc(C(F)(F)F)n3n2)c1"
+      ],
+      "leaves": [
+        {
+          "smiles": "COc1cccc(O)c1",
+          "in_stock": true
+        },
+        {
+          "smiles": "NNC(=O)C(F)(F)F",
+          "in_stock": true
+        },
+        {
+          "smiles": "Clc1ccc(Br)nn1",
+          "in_stock": true
+        }
+      ],
+      "signature": "b2e38c30b1865686e8260a2aff4567ed9e3c126ac42ca865bd2349b4a9d60f4d"
+    },
+    {
+      "solved": true,
+      "forward_reactions": [
+        "O=C(O)C(F)(F)F.NNc1ccc(Br)nn1>>FC(F)(F)c1nnc2ccc(Br)nn12",
+        "COc1cccc(O)c1.FC(F)(F)c1nnc2ccc(Br)nn12>>COc1cccc(Oc2ccc3nnc(C(F)(F)F)n3n2)c1"
+      ],
+      "leaves": [
+        {
+          "smiles": "COc1cccc(O)c1",
+          "in_stock": true
+        },
+        {
+          "smiles": "O=C(O)C(F)(F)F",
+          "in_stock": true
+        },
+        {
+          "smiles": "NNc1ccc(Br)nn1",
+          "in_stock": true
+        }
+      ],
+      "signature": "b3700f4adb8b63be0cf39f1974c62abd1dff7803b1f256a6e52285fd7b640642"
+    },
+    {
+      "solved": true,
+      "forward_reactions": [
+        "CCOC(=O)C(F)(F)F.NNc1ccc(Br)nn1>>FC(F)(F)c1nnc2ccc(Br)nn12",
+        "COc1cccc(O)c1.FC(F)(F)c1nnc2ccc(Br)nn12>>COc1cccc(Oc2ccc3nnc(C(F)(F)F)n3n2)c1"
+      ],
+      "leaves": [
+        {
+          "smiles": "COc1cccc(O)c1",
+          "in_stock": true
+        },
+        {
+          "smiles": "CCOC(=O)C(F)(F)F",
+          "in_stock": true
+        },
+        {
+          "smiles": "NNc1ccc(Br)nn1",
+          "in_stock": true
+        }
+      ],
+      "signature": "069b47beb837ca3d2113dbdc32c054775f55edd95d4847432dffb194a64a8fdc"
+    },
+    {
+      "solved": true,
+      "forward_reactions": [
+        "O=CC(F)(F)F.NNc1ccc(Br)nn1>>FC(F)(F)c1nnc2ccc(Br)nn12",
+        "COc1cccc(O)c1.FC(F)(F)c1nnc2ccc(Br)nn12>>COc1cccc(Oc2ccc3nnc(C(F)(F)F)n3n2)c1"
+      ],
+      "leaves": [
+        {
+          "smiles": "COc1cccc(O)c1",
+          "in_stock": true
+        },
+        {
+          "smiles": "O=CC(F)(F)F",
+          "in_stock": true
+        },
+        {
+          "smiles": "NNc1ccc(Br)nn1",
+          "in_stock": true
+        }
+      ],
+      "signature": "ab6f4ec4852121bf14253ddd7445fb416be4259fdfcae81d4d0d946176fd08fc"
+    },
+    {
+      "solved": true,
+      "forward_reactions": [
+        "COC(=O)C(F)(F)F.NNc1ccc(Br)nn1>>FC(F)(F)c1nnc2ccc(Br)nn12",
+        "COc1cccc(O)c1.FC(F)(F)c1nnc2ccc(Br)nn12>>COc1cccc(Oc2ccc3nnc(C(F)(F)F)n3n2)c1"
+      ],
+      "leaves": [
+        {
+          "smiles": "COc1cccc(O)c1",
+          "in_stock": true
+        },
+        {
+          "smiles": "COC(=O)C(F)(F)F",
+          "in_stock": true
+        },
+        {
+          "smiles": "NNc1ccc(Br)nn1",
+          "in_stock": true
+        }
+      ],
+      "signature": "9fecd8106c918d43b8e6c787ce39265e8620e0479da1bfffbc24ba32a8d583c1"
+    },
+    {
+      "solved": true,
+      "forward_reactions": [
+        "O=C(Cl)C(F)(F)F.NNc1ccc(Br)nn1>>FC(F)(F)c1nnc2ccc(Br)nn12",
+        "COc1cccc(O)c1.FC(F)(F)c1nnc2ccc(Br)nn12>>COc1cccc(Oc2ccc3nnc(C(F)(F)F)n3n2)c1"
+      ],
+      "leaves": [
+        {
+          "smiles": "COc1cccc(O)c1",
+          "in_stock": true
+        },
+        {
+          "smiles": "O=C(Cl)C(F)(F)F",
+          "in_stock": true
+        },
+        {
+          "smiles": "NNc1ccc(Br)nn1",
+          "in_stock": true
+        }
+      ],
+      "signature": "e227cb3817ab1ca979b481a84006d81a96dc28810a34854b4c5cd092d5f37b86"
+    },
+    {
+      "solved": true,
+      "forward_reactions": [
+        "Oc1cccc(O)c1.FC(F)(F)c1nnc2ccc(Cl)nn12>>Oc1cccc(Oc2ccc3nnc(C(F)(F)F)n3n2)c1",
+        "COS(C)(=O)=O.Oc1cccc(Oc2ccc3nnc(C(F)(F)F)n3n2)c1>>COc1cccc(Oc2ccc3nnc(C(F)(F)F)n3n2)c1"
+      ],
+      "leaves": [
+        {
+          "smiles": "COS(C)(=O)=O",
+          "in_stock": true
+        },
+        {
+          "smiles": "Oc1cccc(O)c1",
+          "in_stock": true
+        },
+        {
+          "smiles": "FC(F)(F)c1nnc2ccc(Cl)nn12",
+          "in_stock": true
+        }
+      ],
+      "signature": "4009d2e4106cf7381e6ee0c293cf80abed1db20f081d55406bceaf674b33fb39"
+    },
+    {
+      "solved": true,
+      "forward_reactions": [
+        "CC(=O)O.FC(F)(F)c1nnc2ccc(Cl)nn12>>Oc1ccc2nnc(C(F)(F)F)n2n1",
+        "Oc1ccc2nnc(C(F)(F)F)n2n1.COc1cccc(I)c1>>COc1cccc(Oc2ccc3nnc(C(F)(F)F)n3n2)c1"
+      ],
+      "leaves": [
+        {
+          "smiles": "COc1cccc(I)c1",
+          "in_stock": true
+        },
+        {
+          "smiles": "CC(=O)O",
+          "in_stock": true
+        },
+        {
+          "smiles": "FC(F)(F)c1nnc2ccc(Cl)nn12",
+          "in_stock": true
+        }
+      ],
+      "signature": "601654335f00e02765d8e8ac1cecf552b5e624c68726e92de900449b1e269404"
+    },
+    {
+      "solved": true,
+      "forward_reactions": [
+        "NNC(=O)C(F)(F)F.Oc1ccc(Cl)nn1>>Oc1ccc2nnc(C(F)(F)F)n2n1",
+        "Oc1ccc2nnc(C(F)(F)F)n2n1.COc1cccc(I)c1>>COc1cccc(Oc2ccc3nnc(C(F)(F)F)n3n2)c1"
+      ],
+      "leaves": [
+        {
+          "smiles": "COc1cccc(I)c1",
+          "in_stock": true
+        },
+        {
+          "smiles": "NNC(=O)C(F)(F)F",
+          "in_stock": true
+        },
+        {
+          "smiles": "Oc1ccc(Cl)nn1",
+          "in_stock": true
+        }
+      ],
+      "signature": "f5428da422003d8d865769e9c705fade6f8d86c5551472c263354f4497dfa6c3"
+    }
+  ]
+}

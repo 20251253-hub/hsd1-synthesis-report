@@ -1,0 +1,79 @@
+[
+  {
+    "id": "CHEMBL4909099",
+    "step": 1,
+    "smiles": "O=C(O)Cc1ccc2cccnc2c1.CC(C)(C)OC(=O)N[C@H]1CNCC12CCC2>>CC(C)(C)OC(=O)N[C@H]1CN(C(=O)Cc2ccc3cccnc3c2)CC12CCC2",
+    "route_file": "CHEMBL4909099-2026.json",
+    "route_index": 0
+  },
+  {
+    "id": "CHEMBL4909099",
+    "step": 2,
+    "smiles": "CC(C)(C)OC(=O)N[C@H]1CN(C(=O)Cc2ccc3cccnc3c2)CC12CCC2>>N[C@H]1CN(C(=O)Cc2ccc3cccnc3c2)CC12CCC2",
+    "route_file": "CHEMBL4909099-2026.json",
+    "route_index": 0
+  },
+  {
+    "id": "CHEMBL1326069",
+    "step": 1,
+    "smiles": "COc1cccc(O)c1.FC(F)(F)c1nnc2ccc(Cl)nn12>>COc1cccc(Oc2ccc3nnc(C(F)(F)F)n3n2)c1",
+    "route_file": "CHEMBL1326069-2026.json",
+    "route_index": 0
+  },
+  {
+    "id": "CHEMBL3471843",
+    "step": 1,
+    "smiles": "O=C1CCOC1.CNCc1ccccc1>>CN(Cc1ccccc1)C1CCOC1",
+    "route_file": "frontier/closed_tree.json",
+    "route_index": 0
+  },
+  {
+    "id": "CHEMBL3471843",
+    "step": 2,
+    "smiles": "CN(Cc1ccccc1)C1CCOC1>>CNC1CCOC1",
+    "route_file": "frontier/closed_tree.json",
+    "route_index": 0
+  },
+  {
+    "id": "CHEMBL3471843",
+    "step": 3,
+    "smiles": "CNC1CCOC1.CCOC(=O)Cl>>CCOC(=O)N(C)C1CCOC1",
+    "route_file": "frontier/closed_tree.json",
+    "route_index": 0
+  },
+  {
+    "id": "CHEMBL3471843",
+    "step": 4,
+    "smiles": "O=S(Cl)Cl.OCCN(CCO)Cc1cccnc1>>OCCN(CCCl)Cc1cccnc1",
+    "route_file": "frontier/closed_tree.json",
+    "route_index": 0
+  },
+  {
+    "id": "CHEMBL3471843",
+    "step": 5,
+    "smiles": "O=S(Cl)Cl.OCCN(CCCl)Cc1cccnc1>>ClCCN(CCCl)Cc1cccnc1",
+    "route_file": "frontier/closed_tree.json",
+    "route_index": 0
+  },
+  {
+    "id": "CHEMBL3471843",
+    "step": 6,
+    "smiles": "CCOC(=O)N(C)C1CCOC1.ClCCN(CCCl)Cc1cccnc1>>CCOC(=O)N(C)C1COC2(CCN(Cc3cccnc3)CC2)C1",
+    "route_file": "frontier/closed_tree.json",
+    "route_index": 0
+  },
+  {
+    "id": "CHEMBL3471843",
+    "step": 7,
+    "smiles": "CCOC(=O)N(C)C1COC2(CCN(Cc3cccnc3)CC2)C1>>CNC1COC2(CCN(Cc3cccnc3)CC2)C1",
+    "route_file": "frontier/closed_tree.json",
+    "route_index": 0
+  },
+  {
+    "id": "CHEMBL3471843",
+    "step": 8,
+    "smiles": "BrCc1ccccn1.CNC1COC2(CCN(Cc3cccnc3)CC2)C1>>CN(Cc1ccccn1)C1COC2(CCN(Cc3cccnc3)CC2)C1",
+    "route_file": "frontier/closed_tree.json",
+    "route_index": 0
+  }
+]

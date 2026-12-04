@@ -1,0 +1,58 @@
+[
+  {
+    "id": "CHEMBL4909099",
+    "step": 3,
+    "askcos_candidates": 3,
+    "parrot_candidates": 15,
+    "common_top3_components": [
+      "CCN(C(C)C)C(C)C",
+      "CN(C)C(On1nnc2cccnc21)=[N+](C)C.F[P-](F)(F)(F)(F)F",
+      "CN(C)C=O",
+      "ClCCl"
+    ]
+  },
+  {
+    "id": "CHEMBL4909099",
+    "step": 3,
+    "askcos_candidates": 3,
+    "parrot_candidates": 15,
+    "common_top3_components": []
+  },
+  {
+    "id": "CHEMBL1326069",
+    "step": 2,
+    "askcos_candidates": 3,
+    "parrot_candidates": 15,
+    "common_top3_components": []
+  },
+  {
+    "id": "CHEMBL1326069",
+    "step": 1,
+    "askcos_candidates": 3,
+    "parrot_candidates": 15,
+    "common_top3_components": [
+      "O"
+    ]
+  },
+  {
+    "id": "CHEMBL3471843",
+    "step": 3,
+    "askcos_candidates": 3,
+    "parrot_candidates": 15,
+    "common_top3_components": [
+      "CCN(CC)CC",
+      "ClCCl"
+    ]
+  },
+  {
+    "id": "CHEMBL3471843",
+    "step": 1,
+    "askcos_candidates": 3,
+    "parrot_candidates": 15,
+    "common_top3_components": [
+      "CC(=O)O",
+      "CC(=O)O[BH-](OC(C)=O)OC(C)=O.[Na+]",
+      "ClCCl"
+    ]
+  }
+]

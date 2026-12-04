@@ -1,0 +1,60 @@
+{
+  "checkpoint": "trained_models\\buchwald_hartwig\\FullCV_01_split_2768\\checkpoint-1730-epoch-10",
+  "split": "FullCV_01",
+  "train_count": 2767,
+  "test_count": 1188,
+  "test_mae_points": 4.227186524764824,
+  "test_r2": 0.9485352379666595,
+  "steps": [
+    {
+      "id": "CHEMBL4909099",
+      "smiles": "BrCCCBr.CC(=O)N[C@@H]1CCN(C(=O)Cc2ccc3cccnc3c2)C1>>CC(=O)N[C@H]1CN(C(=O)Cc2ccc3cccnc3c2)CC12CCC2",
+      "step": 2,
+      "route_file": "search_runs/CHEMBL4909099-both-d6-s5000.json",
+      "route_index": 17,
+      "distinct_supporting_routes": 2,
+      "diagnostic_output_percent": 51.92692184448242,
+      "reportable_yield_percent": null
+    },
+    {
+      "id": "CHEMBL4909099",
+      "smiles": "BrCCCBr.CC(=O)N[C@@H]1CCN(C(=O)OC(C)(C)C)C1>>CC(=O)N[C@H]1CN(C(=O)OC(C)(C)C)CC12CCC2",
+      "step": 1,
+      "route_file": "search_runs/CHEMBL4909099-both-d6-s5000.json",
+      "route_index": 11,
+      "distinct_supporting_routes": 2,
+      "diagnostic_output_percent": 48.53564453125,
+      "reportable_yield_percent": null
+    },
+    {
+      "id": "CHEMBL1326069",
+      "smiles": "COc1cccc(B(O)O)c1.Oc1ccc2nnc(C(F)(F)F)n2n1>>COc1cccc(Oc2ccc3nnc(C(F)(F)F)n3n2)c1",
+      "step": 2,
+      "route_file": "search_runs/CHEMBL1326069-both-d6-s5000.json",
+      "route_index": 10,
+      "distinct_supporting_routes": 2,
+      "diagnostic_output_percent": 21.501543045043945,
+      "reportable_yield_percent": null
+    },
+    {
+      "id": "CHEMBL1326069",
+      "smiles": "COc1cccc(Br)c1.Oc1ccc2nnc(C(F)(F)F)n2n1>>COc1cccc(Oc2ccc3nnc(C(F)(F)F)n3n2)c1",
+      "step": 2,
+      "route_file": "search_runs/CHEMBL1326069-both-d6-s5000.json",
+      "route_index": 12,
+      "distinct_supporting_routes": 2,
+      "diagnostic_output_percent": 24.067760467529297,
+      "reportable_yield_percent": null
+    },
+    {
+      "id": "CHEMBL3471843",
+      "smiles": "OCc1ccccn1.CNC1COC2(CCN(Cc3cccnc3)CC2)C1>>CN(Cc1ccccn1)C1COC2(CCN(Cc3cccnc3)CC2)C1",
+      "step": 4,
+      "route_file": "search_runs/CHEMBL3471843-both-d6-s5001.json",
+      "route_index": 3,
+      "distinct_supporting_routes": 1,
+      "diagnostic_output_percent": 48.32772445678711,
+      "reportable_yield_percent": null
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "docking_identity": [
+    {
+      "id": "CHEMBL4909099",
+      "input": {
+        "raw_inchikey": "DMGNYDUVZBXGBS-INIZCTEOSA-N",
+        "neutral_parent_inchikey": "DMGNYDUVZBXGBS-INIZCTEOSA-N",
+        "stereocenters": [
+          [
+            1,
+            "R"
+          ]
+        ]
+      },
+      "sdf_sha256": "61af16089585148d3612c1727f26c63ebbae961420797bea2a3b7a9d74848f40",
+      "poses": [
+        {
+          "raw_inchikey": "DMGNYDUVZBXGBS-INIZCTEOSA-N",
+          "neutral_parent_inchikey": "DMGNYDUVZBXGBS-INIZCTEOSA-N",
+          "stereocenters": [
+            [
+              1,
+              "R"
+            ]
+          ]
+        },
+        {
+          "raw_inchikey": "DMGNYDUVZBXGBS-INIZCTEOSA-N",
+          "neutral_parent_inchikey": "DMGNYDUVZBXGBS-INIZCTEOSA-N",
+          "stereocenters": [
+            [
+              1,
+              "R"
+            ]
+          ]
+        },
+        {
+          "raw_inchikey": "DMGNYDUVZBXGBS-INIZCTEOSA-N",
+          "neutral_parent_inchikey": "DMGNYDUVZBXGBS-INIZCTEOSA-N",
+          "stereocenters": [
+            [
+              1,
+              "R"
+            ]
+          ]
+        },
+        {
+          "raw_inchikey": "DMGNYDUVZBXGBS-INIZCTEOSA-N",
+          "neutral_parent_inchikey": "DMGNYDUVZBXGBS-INIZCTEOSA-N",
+          "stereocenters": [
+            [
+              1,
+              "R"
+            ]
+          ]
+        },
+        {
+          "raw_inchikey": "DMGNYDUVZBXGBS-INIZCTEOSA-N",
+          "neutral_parent_inchikey": "DMGNYDUVZBXGBS-INIZCTEOSA-N",
+          "stereocenters": [
+            [
+              1,
+              "R"
+            ]
+          ]
+        }
+      ],
+      "all_pose_neutral_keys_match": true,
+      "all_pose_connectivities_match": true
+    },
+    {
+      "id": "CHEMBL1326069",
+      "input": {
+        "raw_inchikey": "ZNOVUYOGXVHRCK-UHFFFAOYSA-N",
+        "neutral_parent_inchikey": "ZNOVUYOGXVHRCK-UHFFFAOYSA-N",
+        "stereocenters": []
+      },
+      "sdf_sha256": "3a2da0d557e04fd642ca44d69ecc82025964c14c8c716b5f5bbc98994cd419e9",
+      "poses": [
+        {
+          "raw_inchikey": "ZNOVUYOGXVHRCK-UHFFFAOYSA-N",
+          "neutral_parent_inchikey": "ZNOVUYOGXVHRCK-UHFFFAOYSA-N",
+          "stereocenters": []
+        },
+        {
+          "raw_inchikey": "ZNOVUYOGXVHRCK-UHFFFAOYSA-N",
+          "neutral_parent_inchikey": "ZNOVUYOGXVHRCK-UHFFFAOYSA-N",
+          "stereocenters": []
+        },
+        {
+          "raw_inchikey": "ZNOVUYOGXVHRCK-UHFFFAOYSA-N",
+          "neutral_parent_inchikey": "ZNOVUYOGXVHRCK-UHFFFAOYSA-N",
+          "stereocenters": []
+        },
+        {
+          "raw_inchikey": "ZNOVUYOGXVHRCK-UHFFFAOYSA-N",
+          "neutral_parent_inchikey": "ZNOVUYOGXVHRCK-UHFFFAOYSA-N",
+          "stereocenters": []
+        },
+        {
+          "raw_inchikey": "ZNOVUYOGXVHRCK-UHFFFAOYSA-N",
+          "neutral_parent_inchikey": "ZNOVUYOGXVHRCK-UHFFFAOYSA-N",
+          "stereocenters": []
+        }
+      ],
+      "all_pose_neutral_keys_match": true,
+      "all_pose_connectivities_match": true
+    },
+    {
+      "id": "CHEMBL3471843",
+      "input": {
+        "raw_inchikey": "WLWGRUJLCQGPOD-UHFFFAOYSA-N",
+        "neutral_parent_inchikey": "WLWGRUJLCQGPOD-UHFFFAOYSA-N",
+        "stereocenters": [
+          [
+            9,
+            "?"
+          ]
+        ]
+      },
+      "sdf_sha256": "eacce81b900cc7129318ab5ffa9291f4728dfe7b873a66b258ba596baae28fa6",
+      "poses": [
+        {
+          "raw_inchikey": "WLWGRUJLCQGPOD-HXUWFJFHSA-N",
+          "neutral_parent_inchikey": "WLWGRUJLCQGPOD-HXUWFJFHSA-N",
+          "stereocenters": [
+            [
+              0,
+              "R"
+            ]
+          ]
+        },
+        {
+          "raw_inchikey": "WLWGRUJLCQGPOD-HXUWFJFHSA-N",
+          "neutral_parent_inchikey": "WLWGRUJLCQGPOD-HXUWFJFHSA-N",
+          "stereocenters": [
+            [
+              0,
+              "R"
+            ]
+          ]
+        },
+        {
+          "raw_inchikey": "WLWGRUJLCQGPOD-HXUWFJFHSA-N",
+          "neutral_parent_inchikey": "WLWGRUJLCQGPOD-HXUWFJFHSA-N",
+          "stereocenters": [
+            [
+              0,
+              "R"
+            ]
+          ]
+        },
+        {
+          "raw_inchikey": "WLWGRUJLCQGPOD-HXUWFJFHSA-N",
+          "neutral_parent_inchikey": "WLWGRUJLCQGPOD-HXUWFJFHSA-N",
+          "stereocenters": [
+            [
+              0,
+              "R"
+            ]
+          ]
+        },
+        {
+          "raw_inchikey": "WLWGRUJLCQGPOD-HXUWFJFHSA-N",
+          "neutral_parent_inchikey": "WLWGRUJLCQGPOD-HXUWFJFHSA-N",
+          "stereocenters": [
+            [
+              0,
+              "R"
+            ]
+          ]
+        }
+      ],
+      "all_pose_neutral_keys_match": false,
+      "all_pose_connectivities_match": true
+    }
+  ],
+  "initial_route_identity_and_stock": [
+    {
+      "id": "CHEMBL1326069",
+      "file": "CHEMBL1326069-2026.json",
+      "root_inchikey": "ZNOVUYOGXVHRCK-UHFFFAOYSA-N",
+      "leaves": [
+        {
+          "smiles": "FC(F)(F)c1nnc2ccc(Cl)nn12",
+          "zinc_key_present": true
+        },
+        {
+          "smiles": "COc1cccc(O)c1",
+          "zinc_key_present": true
+        }
+      ],
+      "figure": "CHEMBL1326069-structures.png"
+    },
+    {
+      "id": "CHEMBL4909099",
+      "file": "CHEMBL4909099-2026.json",
+      "root_inchikey": "DMGNYDUVZBXGBS-INIZCTEOSA-N",
+      "leaves": [
+        {
+          "smiles": "CC(C)(C)OC(=O)N[C@H]1CNCC12CCC2",
+          "zinc_key_present": true
+        },
+        {
+          "smiles": "O=C(O)Cc1ccc2cccnc2c1",
+          "zinc_key_present": true
+        }
+      ],
+      "figure": "CHEMBL4909099-structures.png"
+    }
+  ]
+}

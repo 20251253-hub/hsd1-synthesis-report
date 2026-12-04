@@ -1,0 +1,107 @@
+[
+  {
+    "id": "CHEMBL4909099",
+    "step": 1,
+    "askcos_candidates": 3,
+    "parrot_candidates": 15,
+    "common_top3_components": [
+      "CCN(C(C)C)C(C)C",
+      "CN(C)C(On1nnc2cccnc21)=[N+](C)C.F[P-](F)(F)(F)(F)F",
+      "ClCCl"
+    ]
+  },
+  {
+    "id": "CHEMBL4909099",
+    "step": 2,
+    "askcos_candidates": 3,
+    "parrot_candidates": 15,
+    "common_top3_components": [
+      "ClCCl",
+      "O=C(O)C(F)(F)F"
+    ]
+  },
+  {
+    "id": "CHEMBL1326069",
+    "step": 1,
+    "askcos_candidates": 3,
+    "parrot_candidates": 15,
+    "common_top3_components": [
+      "CN(C)C=O",
+      "O"
+    ]
+  },
+  {
+    "id": "CHEMBL3471843",
+    "step": 1,
+    "askcos_candidates": 3,
+    "parrot_candidates": 15,
+    "common_top3_components": [
+      "CC(=O)O"
+    ]
+  },
+  {
+    "id": "CHEMBL3471843",
+    "step": 2,
+    "askcos_candidates": 3,
+    "parrot_candidates": 15,
+    "common_top3_components": [
+      "CCO",
+      "CO",
+      "[Pd]"
+    ]
+  },
+  {
+    "id": "CHEMBL3471843",
+    "step": 3,
+    "askcos_candidates": 3,
+    "parrot_candidates": 15,
+    "common_top3_components": [
+      "CCN(CC)CC",
+      "ClCCl"
+    ]
+  },
+  {
+    "id": "CHEMBL3471843",
+    "step": 4,
+    "askcos_candidates": 3,
+    "parrot_candidates": 15,
+    "common_top3_components": [
+      "ClCCl"
+    ]
+  },
+  {
+    "id": "CHEMBL3471843",
+    "step": 5,
+    "askcos_candidates": 3,
+    "parrot_candidates": 15,
+    "common_top3_components": [
+      "ClCCl"
+    ]
+  },
+  {
+    "id": "CHEMBL3471843",
+    "step": 6,
+    "askcos_candidates": 3,
+    "parrot_candidates": 15,
+    "common_top3_components": [
+      "CN(C)C=O"
+    ]
+  },
+  {
+    "id": "CHEMBL3471843",
+    "step": 7,
+    "askcos_candidates": 3,
+    "parrot_candidates": 15,
+    "common_top3_components": []
+  },
+  {
+    "id": "CHEMBL3471843",
+    "step": 8,
+    "askcos_candidates": 3,
+    "parrot_candidates": 15,
+    "common_top3_components": [
+      "CC#N",
+      "CN(C)C=O"
+    ]
+  }
+]

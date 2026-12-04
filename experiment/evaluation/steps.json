@@ -1,0 +1,23 @@
+[
+  {
+    "id": "CHEMBL4909099",
+    "step": 1,
+    "smiles": "O=C(O)Cc1ccc2cccnc2c1.CC(C)(C)OC(=O)N[C@H]1CNCC12CCC2>>CC(C)(C)OC(=O)N[C@H]1CN(C(=O)Cc2ccc3cccnc3c2)CC12CCC2",
+    "route_file": "CHEMBL4909099-2026.json",
+    "route_index": 0
+  },
+  {
+    "id": "CHEMBL4909099",
+    "step": 2,
+    "smiles": "CC(C)(C)OC(=O)N[C@H]1CN(C(=O)Cc2ccc3cccnc3c2)CC12CCC2>>N[C@H]1CN(C(=O)Cc2ccc3cccnc3c2)CC12CCC2",
+    "route_file": "CHEMBL4909099-2026.json",
+    "route_index": 0
+  },
+  {
+    "id": "CHEMBL1326069",
+    "step": 1,
+    "smiles": "COc1cccc(O)c1.FC(F)(F)c1nnc2ccc(Cl)nn12>>COc1cccc(Oc2ccc3nnc(C(F)(F)F)n3n2)c1",
+    "route_file": "CHEMBL1326069-2026.json",
+    "route_index": 0
+  }
+]

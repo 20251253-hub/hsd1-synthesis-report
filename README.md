@@ -1,0 +1,41 @@
+# 11β-HSD1 후보의 합성 경로와 조건
+
+AI 유기합성학 기말 프로젝트. 중심 후보 CHEMBL4909099에서 아마이드 형성과 Boc 제거로 이어지는 2단계 경로를 검토하고 두 비교 후보의 결과를 함께 제시한다. 공간을 많이 차지하는 모델 환경은 외부 저장소로 참조한다.
+
+- [Solar Pro 4 보고서 스킬](skill/synthesis-report/SKILL.md)
+- [실행 결과와 근거 색인](experiment/결과요약.md)
+- [검산 자료집 PDF](report/evidence-preview.pdf) · [Word 파일](report/evidence-preview.docx)
+- [단계별 반응](report/tables/route_steps.csv) · [조건 모델 상위 3개](report/tables/conditions_top3.csv) · [수율 진단표](report/tables/yield_diagnostics.csv)
+- [모델별 저장소 URL·버전·체크포인트 해시](experiment/model_manifest.json)
+- [야간 탐색·입체화학·검증 계산에 사용한 원본 스크립트](methods)
+
+## 새 복제본에서 보고서 재현
+
+아래 명령은 저장소 루트에서 실행한다. 검산은 Python 3.8 이상과 표준 라이브러리를 사용한다. Word 문서 생성에는 python-docx 1.2.0이 필요하다.
+
+```powershell
+python skill/synthesis-report/scripts/prepare.py
+python -m pip install python-docx==1.2.0
+python skill/synthesis-report/scripts/render.py
+```
+
+이 명령은 저장된 실험에서 표와 검토용 DOCX를 재생성한다. 최종 보고서는 OpenCode 등 수업 환경에서 Solar Pro 4를 선택한 뒤 다음처럼 요청한다.
+
+> skill/synthesis-report/SKILL.md를 읽고 원본을 검산해 줘. CHEMBL4909099의 합성 경로를 중심으로 보고서를 작성하고 final.docx와 final.pdf를 만들어 줘.
+
+실험 폴더에는 351회의 탐색 원본과 모델 출력이 있다. 계산 시 사용한 공개 재고에서 완결된 경로와 실험적 수율 확보는 별개다. 보고 수율은 미확정이다.
+
+## 새 물질 계산
+
+모델을 다시 돌릴 때는 `--tools-root` 아래에 모델별 가상환경과 데이터를 준비한다. 정확한 패키지 버전과 모델 파일은 모델 목록에 기록돼 있다. AiZynthFinder·SynthEx·DRFP에는 Python 3.11, 나머지 모델에는 Python 3.8을 사용했다. 하위 폴더 이름은 `합성경로/aizynthfinder`, `합성경로/synthex`, `합성조건/context_recommender`, `합성조건/Parrot`, `산출율/rxn_yields`, `산출율/drfp`이다.
+
+아래 PowerShell 예시는 저장소가 기존 도구 폴더 바로 아래 있을 때 중심 후보를 새 폴더에 다시 계산한다. AiZynthFinder의 ONNX 정책·재고·필터 파일과 `public-data/config.yml`, ASKCOS와 Parrot의 학습된 모델과 조회 데이터가 필요하다. 새 물질은 ID와 SMILES를 바꾼다.
+
+```powershell
+$models = (Resolve-Path ..).Path
+& "$models\합성경로\aizynthfinder\.venv\Scripts\python.exe" skill/synthesis-report/scripts/run_candidate.py --tools-root $models --id CHEMBL4909099 --smiles "N[C@H]1CN(C(=O)Cc2ccc3cccnc3c2)CC12CCC2" --output runs/check-01
+```
+
+새 입력 드라이버는 기본 경로 탐색 후 완결 경로가 있으면 ASKCOS·Parrot·Yield-BERT·DRFP를 실행한다. 완결 경로가 없으면 탐색 결과를 저장하고 종료한다. 351회 야간 비교와 SynthEx 로컬 중간체 탐색은 별도 실험이었다. 보고서는 보관된 원본에서 재현한다.
+
+새 입력의 자료집은 `python skill/synthesis-report/scripts/render.py --case runs/check-01`로 만든다. `methods/`에는 야간 계산 당시 사용한 스크립트를 그대로 보관했다. 이 스크립트의 상대경로는 당시 도구와 입력 파일의 배치를 따른다.

@@ -1,0 +1,138 @@
+[
+  {
+    "id": "CHEMBL1326069",
+    "source": "CHEMBL1326069-2026.json",
+    "steps": [
+      {
+        "target": "COc1cccc(Oc2ccc3nnc(C(F)(F)F)n3n2)c1",
+        "expected_precursors": [
+          "COc1cccc(O)c1",
+          "FC(F)(F)c1nnc2ccc(Cl)nn12"
+        ],
+        "template_hash": "09c11781a3b49e04ac72d73333c1025d01347e1041cd4db1c12c5f8db3f513ba",
+        "policy": "uspto",
+        "application_count": 1,
+        "precursors_reproduced": true
+      }
+    ]
+  },
+  {
+    "id": "CHEMBL4909099",
+    "source": "CHEMBL4909099-2026.json",
+    "steps": [
+      {
+        "target": "CC(C)(C)OC(=O)N[C@H]1CN(C(=O)Cc2ccc3cccnc3c2)CC12CCC2",
+        "expected_precursors": [
+          "CC(C)(C)OC(=O)N[C@H]1CNCC12CCC2",
+          "O=C(O)Cc1ccc2cccnc2c1"
+        ],
+        "template_hash": "46395a26b4b93170d8898450d8ec58e43080e87af1ad5c1330db3a944d0d57ac",
+        "policy": "uspto",
+        "application_count": 1,
+        "precursors_reproduced": true
+      },
+      {
+        "target": "N[C@H]1CN(C(=O)Cc2ccc3cccnc3c2)CC12CCC2",
+        "expected_precursors": [
+          "CC(C)(C)OC(=O)N[C@H]1CN(C(=O)Cc2ccc3cccnc3c2)CC12CCC2"
+        ],
+        "template_hash": "b883d4425d6daa76b98d429b998b1a6ca9aa33cb964e8a98b8b7708b2a9601a3",
+        "policy": "uspto",
+        "application_count": 1,
+        "precursors_reproduced": true
+      }
+    ]
+  },
+  {
+    "id": "CHEMBL3471843",
+    "source": "frontier/closed_tree.json",
+    "steps": [
+      {
+        "target": "CN(Cc1ccccc1)C1CCOC1",
+        "expected_precursors": [
+          "CNCc1ccccc1",
+          "O=C1CCOC1"
+        ],
+        "template_hash": "89cb84dae31bed508a88fa72266d3f5bdbebd504136e457f8524e7317f00e0a6",
+        "policy": "uspto",
+        "application_count": 1,
+        "precursors_reproduced": true
+      },
+      {
+        "target": "CNC1CCOC1",
+        "expected_precursors": [
+          "CN(Cc1ccccc1)C1CCOC1"
+        ],
+        "template_hash": "e51db5c1dc755e5f151b40f485812594edcde18be92792e91cb0e522842b6a19",
+        "policy": "uspto",
+        "application_count": 1,
+        "precursors_reproduced": true
+      },
+      {
+        "target": "CCOC(=O)N(C)C1CCOC1",
+        "expected_precursors": [
+          "CCOC(=O)Cl",
+          "CNC1CCOC1"
+        ],
+        "template_hash": "7593158aec31c6d03c7d1100aa23ebc4faab9591ad6d3645e1ba4ee0cf607112",
+        "policy": "uspto",
+        "application_count": 1,
+        "precursors_reproduced": true
+      },
+      {
+        "target": "OCCN(CCCl)Cc1cccnc1",
+        "expected_precursors": [
+          "O=S(Cl)Cl",
+          "OCCN(CCO)Cc1cccnc1"
+        ],
+        "template_hash": "ea7fc218397bbeb4b66b7eb944606c91a6c52eb5a04e7fede2e75d121d75c07e",
+        "policy": "uspto",
+        "application_count": 1,
+        "precursors_reproduced": true
+      },
+      {
+        "target": "ClCCN(CCCl)Cc1cccnc1",
+        "expected_precursors": [
+          "O=S(Cl)Cl",
+          "OCCN(CCCl)Cc1cccnc1"
+        ],
+        "template_hash": "ea7fc218397bbeb4b66b7eb944606c91a6c52eb5a04e7fede2e75d121d75c07e",
+        "policy": "uspto",
+        "application_count": 2,
+        "precursors_reproduced": true
+      },
+      {
+        "target": "CCOC(=O)N(C)C1COC2(CCN(Cc3cccnc3)CC2)C1",
+        "expected_precursors": [
+          "CCOC(=O)N(C)C1CCOC1",
+          "ClCCN(CCCl)Cc1cccnc1"
+        ],
+        "template_hash": "8e8c0576c214d0be24f3a5972efc0292ac9d02a0cb76ad270b5bd012e2c096aa",
+        "policy": "ringbreaker",
+        "application_count": 2,
+        "precursors_reproduced": true
+      },
+      {
+        "target": "CNC1COC2(CCN(Cc3cccnc3)CC2)C1",
+        "expected_precursors": [
+          "CCOC(=O)N(C)C1COC2(CCN(Cc3cccnc3)CC2)C1"
+        ],
+        "template_hash": "ec28b16a3590f12c45f44a70aa432e03a3e98f045ef15e460251793bcc864812",
+        "policy": "uspto",
+        "application_count": 1,
+        "precursors_reproduced": true
+      },
+      {
+        "target": "CN(Cc1ccccn1)C1COC2(CCN(Cc3cccnc3)CC2)C1",
+        "expected_precursors": [
+          "BrCc1ccccn1",
+          "CNC1COC2(CCN(Cc3cccnc3)CC2)C1"
+        ],
+        "template_hash": "eab64b7db542121d03a57f60e97fc96a48924c9d766fe5a9f760e6710135c186",
+        "policy": "uspto",
+        "application_count": 1,
+        "precursors_reproduced": true
+      }
+    ]
+  }
+]

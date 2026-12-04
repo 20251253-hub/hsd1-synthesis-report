@@ -1,0 +1,15 @@
+﻿split,checkpoint,training_rows,n_test,mae_points,rmse_points,r2
+FullCV_01,trained_models\buchwald_hartwig\FullCV_01_split_2768\checkpoint-1730-epoch-10,2767,1188,4.227186524764824,6.254193750461887,0.9485352379666595
+FullCV_02,trained_models\buchwald_hartwig\FullCV_02_split_2768\checkpoint-1730-epoch-10,2767,1188,4.193669549759457,6.453940960749157,0.9417840773962287
+FullCV_03,trained_models\buchwald_hartwig\FullCV_03_split_2768\checkpoint-1730-epoch-10,2767,1188,4.226328119559787,6.472704541156098,0.942893531078741
+FullCV_04,trained_models\buchwald_hartwig\FullCV_04_split_2768\checkpoint-1730-epoch-10,2767,1188,3.796747250275309,5.766098932278238,0.9548797625284834
+FullCV_05,trained_models\buchwald_hartwig\FullCV_05_split_2768\checkpoint-1730-epoch-10,2767,1188,4.013479421216171,5.957952375229823,0.95392212644407
+FullCV_06,trained_models\buchwald_hartwig\FullCV_06_split_2768\checkpoint-1730-epoch-10,2767,1188,3.8016213558213434,5.729842805661188,0.9554215306573821
+FullCV_07,trained_models\buchwald_hartwig\FullCV_07_split_2768\checkpoint-1730-epoch-10,2767,1188,4.008403511892329,5.760439574651225,0.9552696209644326
+FullCV_08,trained_models\buchwald_hartwig\FullCV_08_split_2768\checkpoint-1730-epoch-10,2767,1188,4.055393382915088,6.095895326058079,0.948923032896375
+FullCV_09,trained_models\buchwald_hartwig\FullCV_09_split_2768\checkpoint-1730-epoch-10,2767,1188,3.9926701856147258,5.789426155413729,0.9554918366304139
+FullCV_10,trained_models\buchwald_hartwig\FullCV_10_split_2768\checkpoint-1730-epoch-10,2767,1188,3.905003606722645,5.919290424799936,0.9538046519692633
+Test1,trained_models\buchwald_hartwig\Test1_split_3058\checkpoint-1920-epoch-10,3057,898,7.077838883477609,10.966819828095014,0.8381869728996629
+Test2,trained_models\buchwald_hartwig\Test2_split_3056\checkpoint-1910-epoch-10,3055,900,7.174457517330856,10.980743396095814,0.8357083545259227
+Test3,trained_models\buchwald_hartwig\Test3_split_3059\checkpoint-1920-epoch-10,3058,897,9.222116525479334,14.383541852895904,0.7379083914625376
+Test4,trained_models\buchwald_hartwig\Test4_split_3056\checkpoint-1910-epoch-10,3055,900,12.702164652279938,17.979886103110683,0.5378645076218799

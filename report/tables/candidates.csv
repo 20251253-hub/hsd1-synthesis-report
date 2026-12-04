@@ -1,0 +1,4 @@
+﻿id,smiles,steps,solved_runs,total_runs,source,route_index
+CHEMBL4909099,N[C@H]1CN(C(=O)Cc2ccc3cccnc3c2)CC12CCC2,2,116,116,CHEMBL4909099-2026.json,0
+CHEMBL1326069,COc1cccc(Oc2ccc3nnc(C(F)(F)F)n3n2)c1,1,116,116,CHEMBL1326069-2026.json,0
+CHEMBL3471843,CN(Cc1ccccn1)C1COC2(CCN(Cc3cccnc3)CC2)C1,4,87,119,search_runs/CHEMBL3471843-both-d6-s5001.json,0

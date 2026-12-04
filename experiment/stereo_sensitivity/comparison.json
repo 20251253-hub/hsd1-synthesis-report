@@ -1,0 +1,90 @@
+[
+  {
+    "id": "CHEMBL3471843",
+    "isomer": "CN(Cc1ccccn1)[C@@H]1COC2(CCN(Cc3cccnc3)CC2)C1",
+    "key": "WLWGRUJLCQGPOD-FQEVSTJZSA-N",
+    "matching_docked_poses": 0,
+    "total_poses": 5,
+    "depth": 6,
+    "seed": 5000,
+    "returned_solved_count": 0,
+    "file": "WLWGRUJLCQGPOD-FQEVSTJZSA-N-d6-s5000.json"
+  },
+  {
+    "id": "CHEMBL3471843",
+    "isomer": "CN(Cc1ccccn1)[C@@H]1COC2(CCN(Cc3cccnc3)CC2)C1",
+    "key": "WLWGRUJLCQGPOD-FQEVSTJZSA-N",
+    "matching_docked_poses": 0,
+    "total_poses": 5,
+    "depth": 6,
+    "seed": 5001,
+    "returned_solved_count": 0,
+    "file": "WLWGRUJLCQGPOD-FQEVSTJZSA-N-d6-s5001.json"
+  },
+  {
+    "id": "CHEMBL3471843",
+    "isomer": "CN(Cc1ccccn1)[C@@H]1COC2(CCN(Cc3cccnc3)CC2)C1",
+    "key": "WLWGRUJLCQGPOD-FQEVSTJZSA-N",
+    "matching_docked_poses": 0,
+    "total_poses": 5,
+    "depth": 9,
+    "seed": 5000,
+    "returned_solved_count": 0,
+    "file": "WLWGRUJLCQGPOD-FQEVSTJZSA-N-d9-s5000.json"
+  },
+  {
+    "id": "CHEMBL3471843",
+    "isomer": "CN(Cc1ccccn1)[C@@H]1COC2(CCN(Cc3cccnc3)CC2)C1",
+    "key": "WLWGRUJLCQGPOD-FQEVSTJZSA-N",
+    "matching_docked_poses": 0,
+    "total_poses": 5,
+    "depth": 9,
+    "seed": 5001,
+    "returned_solved_count": 0,
+    "file": "WLWGRUJLCQGPOD-FQEVSTJZSA-N-d9-s5001.json"
+  },
+  {
+    "id": "CHEMBL3471843",
+    "isomer": "CN(Cc1ccccn1)[C@H]1COC2(CCN(Cc3cccnc3)CC2)C1",
+    "key": "WLWGRUJLCQGPOD-HXUWFJFHSA-N",
+    "matching_docked_poses": 5,
+    "total_poses": 5,
+    "depth": 6,
+    "seed": 5000,
+    "returned_solved_count": 0,
+    "file": "WLWGRUJLCQGPOD-HXUWFJFHSA-N-d6-s5000.json"
+  },
+  {
+    "id": "CHEMBL3471843",
+    "isomer": "CN(Cc1ccccn1)[C@H]1COC2(CCN(Cc3cccnc3)CC2)C1",
+    "key": "WLWGRUJLCQGPOD-HXUWFJFHSA-N",
+    "matching_docked_poses": 5,
+    "total_poses": 5,
+    "depth": 6,
+    "seed": 5001,
+    "returned_solved_count": 0,
+    "file": "WLWGRUJLCQGPOD-HXUWFJFHSA-N-d6-s5001.json"
+  },
+  {
+    "id": "CHEMBL3471843",
+    "isomer": "CN(Cc1ccccn1)[C@H]1COC2(CCN(Cc3cccnc3)CC2)C1",
+    "key": "WLWGRUJLCQGPOD-HXUWFJFHSA-N",
+    "matching_docked_poses": 5,
+    "total_poses": 5,
+    "depth": 9,
+    "seed": 5000,
+    "returned_solved_count": 0,
+    "file": "WLWGRUJLCQGPOD-HXUWFJFHSA-N-d9-s5000.json"
+  },
+  {
+    "id": "CHEMBL3471843",
+    "isomer": "CN(Cc1ccccn1)[C@H]1COC2(CCN(Cc3cccnc3)CC2)C1",
+    "key": "WLWGRUJLCQGPOD-HXUWFJFHSA-N",
+    "matching_docked_poses": 5,
+    "total_poses": 5,
+    "depth": 9,
+    "seed": 5001,
+    "returned_solved_count": 0,
+    "file": "WLWGRUJLCQGPOD-HXUWFJFHSA-N-d9-s5001.json"
+  }
+]

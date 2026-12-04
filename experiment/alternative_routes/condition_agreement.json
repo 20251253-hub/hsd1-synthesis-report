@@ -1,0 +1,37 @@
+[
+  {
+    "id": "CHEMBL1326069",
+    "step": 1,
+    "askcos_candidates": 3,
+    "parrot_candidates": 15,
+    "common_top3_components": []
+  },
+  {
+    "id": "CHEMBL1326069",
+    "step": 2,
+    "askcos_candidates": 3,
+    "parrot_candidates": 15,
+    "common_top3_components": [
+      "C1CCOC1"
+    ]
+  },
+  {
+    "id": "CHEMBL4909099",
+    "step": 1,
+    "askcos_candidates": 3,
+    "parrot_candidates": 15,
+    "common_top3_components": [
+      "C1CCOC1"
+    ]
+  },
+  {
+    "id": "CHEMBL4909099",
+    "step": 2,
+    "askcos_candidates": 3,
+    "parrot_candidates": 15,
+    "common_top3_components": [
+      "CN(C)C(On1nnc2cccnc21)=[N+](C)C.F[P-](F)(F)(F)(F)F",
+      "ClCCl"
+    ]
+  }
+]

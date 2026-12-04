@@ -1,0 +1,66 @@
+[
+  {
+    "id": "CHEMBL4909099",
+    "reference_signature": "41e584a405e7dd9c57556c57996faae098fe917b1aa416cf589e357efb9278d5",
+    "stock_leaf": "CC(C)(C)OC(=O)N[C@H]1CNCC12CCC2",
+    "distinct_solved_routes": 29,
+    "routes_avoiding_leaf": 22,
+    "min_steps_avoiding_leaf": 2
+  },
+  {
+    "id": "CHEMBL4909099",
+    "reference_signature": "41e584a405e7dd9c57556c57996faae098fe917b1aa416cf589e357efb9278d5",
+    "stock_leaf": "O=C(O)Cc1ccc2cccnc2c1",
+    "distinct_solved_routes": 29,
+    "routes_avoiding_leaf": 0,
+    "min_steps_avoiding_leaf": null
+  },
+  {
+    "id": "CHEMBL1326069",
+    "reference_signature": "19d7a15a50be3b966840d594fc98e1d1e9d1a37507f74fedc553a015a12c20b4",
+    "stock_leaf": "COc1cccc(O)c1",
+    "distinct_solved_routes": 30,
+    "routes_avoiding_leaf": 13,
+    "min_steps_avoiding_leaf": 2
+  },
+  {
+    "id": "CHEMBL1326069",
+    "reference_signature": "19d7a15a50be3b966840d594fc98e1d1e9d1a37507f74fedc553a015a12c20b4",
+    "stock_leaf": "FC(F)(F)c1nnc2ccc(Cl)nn12",
+    "distinct_solved_routes": 30,
+    "routes_avoiding_leaf": 23,
+    "min_steps_avoiding_leaf": 2
+  },
+  {
+    "id": "CHEMBL3471843",
+    "reference_signature": "0456542d764b61325f5f5ff86dfef22222969355ffd09044489ef80f1457d0ef",
+    "stock_leaf": "BrCc1ccccn1",
+    "distinct_solved_routes": 4,
+    "routes_avoiding_leaf": 3,
+    "min_steps_avoiding_leaf": 4
+  },
+  {
+    "id": "CHEMBL3471843",
+    "reference_signature": "0456542d764b61325f5f5ff86dfef22222969355ffd09044489ef80f1457d0ef",
+    "stock_leaf": "CCOC(=O)Cl",
+    "distinct_solved_routes": 4,
+    "routes_avoiding_leaf": 0,
+    "min_steps_avoiding_leaf": null
+  },
+  {
+    "id": "CHEMBL3471843",
+    "reference_signature": "0456542d764b61325f5f5ff86dfef22222969355ffd09044489ef80f1457d0ef",
+    "stock_leaf": "NCc1ccccc1",
+    "distinct_solved_routes": 4,
+    "routes_avoiding_leaf": 0,
+    "min_steps_avoiding_leaf": null
+  },
+  {
+    "id": "CHEMBL3471843",
+    "reference_signature": "0456542d764b61325f5f5ff86dfef22222969355ffd09044489ef80f1457d0ef",
+    "stock_leaf": "O=C1COC2(CCN(Cc3cccnc3)CC2)C1",
+    "distinct_solved_routes": 4,
+    "routes_avoiding_leaf": 0,
+    "min_steps_avoiding_leaf": null
+  }
+]

@@ -1,0 +1,73 @@
+{
+  "checkpoint": "trained_models\\buchwald_hartwig\\FullCV_01_split_2768\\checkpoint-1730-epoch-10",
+  "split": "FullCV_01",
+  "train_count": 2767,
+  "test_count": 1188,
+  "test_mae_points": 4.227186524764824,
+  "test_r2": 0.9485352379666595,
+  "steps": [
+    {
+      "id": "CHEMBL4909099",
+      "step": 1,
+      "smiles": "O=C(O)Cc1ccc2cccnc2c1.CC(C)(C)OC(=O)N[C@H]1CNCC12CCC2>>CC(C)(C)OC(=O)N[C@H]1CN(C(=O)Cc2ccc3cccnc3c2)CC12CCC2",
+      "route_file": "CHEMBL4909099-2026.json",
+      "route_index": 0,
+      "diagnostic_output_percent": 33.095367431640625,
+      "reportable_yield_percent": null
+    },
+    {
+      "id": "CHEMBL4909099",
+      "step": 2,
+      "smiles": "CC(C)(C)OC(=O)N[C@H]1CN(C(=O)Cc2ccc3cccnc3c2)CC12CCC2>>N[C@H]1CN(C(=O)Cc2ccc3cccnc3c2)CC12CCC2",
+      "route_file": "CHEMBL4909099-2026.json",
+      "route_index": 0,
+      "diagnostic_output_percent": 33.85747528076172,
+      "reportable_yield_percent": null
+    },
+    {
+      "id": "CHEMBL1326069",
+      "step": 1,
+      "smiles": "COc1cccc(O)c1.FC(F)(F)c1nnc2ccc(Cl)nn12>>COc1cccc(Oc2ccc3nnc(C(F)(F)F)n3n2)c1",
+      "route_file": "CHEMBL1326069-2026.json",
+      "route_index": 0,
+      "diagnostic_output_percent": 9.978279113769531,
+      "reportable_yield_percent": null
+    },
+    {
+      "id": "CHEMBL3471843",
+      "step": 1,
+      "smiles": "NCc1ccccc1.O=C1COC2(CCN(Cc3cccnc3)CC2)C1>>c1ccc(CNC2COC3(CCN(Cc4cccnc4)CC3)C2)cc1",
+      "route_file": "search_runs/CHEMBL3471843-both-d6-s5001.json",
+      "route_index": 0,
+      "diagnostic_output_percent": 37.63853073120117,
+      "reportable_yield_percent": null
+    },
+    {
+      "id": "CHEMBL3471843",
+      "step": 2,
+      "smiles": "c1ccc(CNC2COC3(CCN(Cc4cccnc4)CC3)C2)cc1>>NC1COC2(CCN(Cc3cccnc3)CC2)C1",
+      "route_file": "search_runs/CHEMBL3471843-both-d6-s5001.json",
+      "route_index": 0,
+      "diagnostic_output_percent": 41.5430908203125,
+      "reportable_yield_percent": null
+    },
+    {
+      "id": "CHEMBL3471843",
+      "step": 3,
+      "smiles": "CCOC(=O)Cl.NC1COC2(CCN(Cc3cccnc3)CC2)C1>>CNC1COC2(CCN(Cc3cccnc3)CC2)C1",
+      "route_file": "search_runs/CHEMBL3471843-both-d6-s5001.json",
+      "route_index": 0,
+      "diagnostic_output_percent": 19.162723541259766,
+      "reportable_yield_percent": null
+    },
+    {
+      "id": "CHEMBL3471843",
+      "step": 4,
+      "smiles": "BrCc1ccccn1.CNC1COC2(CCN(Cc3cccnc3)CC2)C1>>CN(Cc1ccccn1)C1COC2(CCN(Cc3cccnc3)CC2)C1",
+      "route_file": "search_runs/CHEMBL3471843-both-d6-s5001.json",
+      "route_index": 0,
+      "diagnostic_output_percent": 64.03829956054688,
+      "reportable_yield_percent": null
+    }
+  ]
+}

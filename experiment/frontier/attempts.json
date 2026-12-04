@@ -1,0 +1,34 @@
+[
+  {
+    "leaf": "CNC1CCOC1",
+    "source_tree_count": 4,
+    "statistics": {
+      "target": "CNC1CCOC1",
+      "search_time": 163.80192112922668,
+      "first_solution_time": 2.950284242630005,
+      "first_solution_iteration": 10,
+      "number_of_nodes": 4376,
+      "max_transforms": 7,
+      "max_children": 30,
+      "number_of_routes": 1448,
+      "number_of_solved_routes": 61,
+      "top_score": 0.994039853898894,
+      "is_solved": true,
+      "number_of_steps": 2,
+      "number_of_precursors": 2,
+      "number_of_precursors_in_stock": 2,
+      "precursors_in_stock": "O=C1CCOC1, CNCc1ccccc1",
+      "precursors_not_in_stock": "",
+      "precursors_availability": "zinc;zinc",
+      "policy_used_counts": {
+        "uspto": 3874,
+        "ringbreaker": 501
+      },
+      "profiling": {
+        "expansion_calls": 3203,
+        "reactants_generations": 84884,
+        "iterations": 2800
+      }
+    }
+  }
+]

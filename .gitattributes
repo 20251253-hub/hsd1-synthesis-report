@@ -1,0 +1,6 @@
+* text=auto
+experiment/** -text
+report/tables/*.csv -text
+*.png binary
+*.docx binary
+*.pdf binary

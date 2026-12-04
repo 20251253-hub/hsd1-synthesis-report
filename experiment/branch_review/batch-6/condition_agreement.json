@@ -1,0 +1,42 @@
+[
+  {
+    "id": "CHEMBL4909099",
+    "step": 3,
+    "askcos_candidates": 3,
+    "parrot_candidates": 15,
+    "common_top3_components": [
+      "CO",
+      "O"
+    ]
+  },
+  {
+    "id": "CHEMBL4909099",
+    "step": 3,
+    "askcos_candidates": 3,
+    "parrot_candidates": 15,
+    "common_top3_components": [
+      "CO",
+      "O=C[O-].[NH4+]",
+      "[Pd]"
+    ]
+  },
+  {
+    "id": "CHEMBL1326069",
+    "step": 1,
+    "askcos_candidates": 3,
+    "parrot_candidates": 15,
+    "common_top3_components": [
+      "CC(=O)O"
+    ]
+  },
+  {
+    "id": "CHEMBL1326069",
+    "step": 2,
+    "askcos_candidates": 3,
+    "parrot_candidates": 15,
+    "common_top3_components": [
+      "CN(C)C=O",
+      "O"
+    ]
+  }
+]
