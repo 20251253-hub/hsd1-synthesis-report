@@ -40,5 +40,30 @@ $deps = Join-Path $PSScriptRoot 'report-requirements.txt'
 if ($Replay) { $argsForRunner = @('--replay') }
 Set-Location -LiteralPath $root
 Write-Host 'Checking pinned Python and report packages...'
-& $uv run --no-project --no-config --isolated --python 3.11.18 --with-requirements $deps python $runner @argsForRunner
+$dependencyId = (Get-FileHash -LiteralPath $deps -Algorithm SHA256).Hash.Substring(0,12)
+$venv = Join-Path $cache "report-3.11.18-$dependencyId"
+$python = Join-Path $venv 'Scripts/python.exe'
+# A dedicated venv avoids UTF-8 absolute paths in overlay .pth files on Korean Windows.
+$lockPath = Join-Path $cache 'prepare-environment.lock'
+$deadline = (Get-Date).AddMinutes(10)
+while ($true) {
+    try {
+        $lock = [IO.File]::Open($lockPath, [IO.FileMode]::OpenOrCreate, [IO.FileAccess]::ReadWrite, [IO.FileShare]::None)
+        break
+    } catch [IO.IOException] {
+        if ((Get-Date) -ge $deadline) { throw }
+        Start-Sleep -Seconds 1
+    }
+}
+try {
+    if (-not (Test-Path -LiteralPath $python)) {
+        & $uv venv --no-config --python 3.11.18 $venv
+        if ($LASTEXITCODE) { throw 'Could not prepare the pinned Python environment.' }
+    }
+    & $uv pip sync --no-config --require-hashes --python $python $deps
+    if ($LASTEXITCODE) { throw 'Could not install the pinned report packages.' }
+} finally {
+    $lock.Dispose()
+}
+& $python $runner @argsForRunner
 exit $LASTEXITCODE
