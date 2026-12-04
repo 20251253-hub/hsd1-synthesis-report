@@ -1,5 +1,6 @@
 """Export the report's paragraphs, tables and inline figures without Microsoft Word."""
 from io import BytesIO
+from itertools import groupby
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -21,6 +22,24 @@ def export(docx_path):
     fonts = Path(__file__).resolve().parents[1] / "assets/fonts"
     for name, weight in (("Nanum", "Regular"), ("NanumBold", "Bold")):
         pdfmetrics.registerFont(TTFont(name, str(fonts / f"NanumGothic-{weight}.ttf")))
+    for name, filename in (("Science","DejaVuSans.ttf"),("ScienceBold","DejaVuSans-Bold.ttf")):
+        pdfmetrics.registerFont(TTFont(name, str(fonts / filename)))
+
+    def markup(text, style):
+        coverage = pdfmetrics.getFont(style.fontName).face.charToGlyph
+        alternative = "ScienceBold" if style.fontName == "NanumBold" else "Science"
+        parts = []
+        for missing, chars in groupby(text, key=lambda c: c != "\n" and not coverage.get(ord(c))):
+            segment = "".join(chars)
+            if missing:
+                full = pdfmetrics.getFont(alternative).face.charToGlyph
+                unsupported = [c for c in segment if not full.get(ord(c))]
+                if unsupported:
+                    raise ValueError(f"Missing PDF glyph: {unsupported[0]!r}")
+                parts.append(f'<font name="{alternative}">{escape(segment)}</font>')
+            else:
+                parts.append(escape(segment).replace("\n","<br/>"))
+        return "".join(parts)
 
     body = ParagraphStyle("Body", fontName="Nanum", fontSize=10, leading=16,
                           spaceAfter=7, textColor=colors.HexColor("#213241"), wordWrap="CJK")
@@ -37,7 +56,7 @@ def export(docx_path):
     for node in doc.element.body.iterchildren():
         if node.tag == qn("w:tbl"):
             table = WordTable(node, doc)
-            data = [[Paragraph(escape(c.text), head if i == 0 else cell) for c in row.cells]
+            data = [[Paragraph(markup(c.text, head if i == 0 else cell), head if i == 0 else cell) for c in row.cells]
                     for i, row in enumerate(table.rows)]
             # The component and temperature columns need different amounts of space.
             columns = [c.text for c in table.rows[0].cells]
@@ -64,13 +83,17 @@ def export(docx_path):
                 image.drawWidth, image.drawHeight = image.imageWidth*scale, image.imageHeight*scale
                 story.append(image)
             if para.text.strip():
-                story.append(Paragraph(escape(para.text).replace("\n","<br/>"), styles.get(para.style.name,body)))
+                style = styles.get(para.style.name,body)
+                story.append(Paragraph(markup(para.text,style), style))
 
     def page(canvas, document):
         canvas.saveState()
         canvas.setFont("Nanum", 8)
         canvas.setFillColor(colors.HexColor("#536575"))
-        canvas.drawString(19*mm, A4[1]-14*mm, "AI 유기합성학   /   11β-HSD1")
+        running = ParagraphStyle("Running",parent=body,fontSize=8,leading=10,textColor=colors.HexColor("#536575"))
+        title = Paragraph(markup("AI 유기합성학   /   11β-HSD1", running), running)
+        title.wrapOn(canvas, pdf.width, 12)
+        title.drawOn(canvas, 19*mm, A4[1]-14*mm)
         canvas.drawRightString(A4[0]-19*mm, 12*mm, f"{document.page}")
         canvas.restoreState()
 

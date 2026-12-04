@@ -220,7 +220,15 @@ def main():
     runs.mkdir(exist_ok=True)
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S") + "-" + uuid4().hex[:8]
     with TemporaryDirectory(prefix="hsd1-fresh-") as temp, TemporaryDirectory(dir=runs) as stage:
-        report = build(Path(temp),cache,args.replay)
+        work = Path(temp)
+        try:
+            report = build(work,cache,args.replay)
+        except Exception:
+            if (work/"report/solar-text.json").is_file():
+                diagnosis = runs/("incomplete-"+stamp)
+                shutil.copytree(work/"report",diagnosis)
+                print(f"Unverified files retained for diagnosis: {diagnosis}",file=sys.stderr)
+            raise
         staged = Path(stage)/"report"
         shutil.copytree(report,staged)
         result = runs/stamp
