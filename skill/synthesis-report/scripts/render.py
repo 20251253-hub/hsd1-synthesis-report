@@ -83,9 +83,11 @@ def main():
     doc.add_heading("11β-HSD1 후보의 합성 경로와 반응 조건",0)
     doc.add_paragraph(label)
     heading(sections[0])
-    doc.add_paragraph("표 1. 모든 말단 구조가 사용한 ZINC 재고에 포함된 경로를 한 개 이상 찾으면 해당 탐색을 완결로 집계했다.")
-    grid(doc,["후보","완결 탐색 / 종료 탐색","대표 경로"],
-         [[r["id"],f"{r['solved_runs']} / {r['total_runs']}",f"{r['steps']}단계"] for r in evidence["candidates"]])
+    doc.add_paragraph("표 1. 랜덤 포레스트의 예측 활성(pIC50), GNINA 도킹 점수 및 경로 탐색 결과. 완결 횟수는 모든 말단 구조가 ZINC 재고에 포함된 경로를 하나 이상 찾은 탐색의 수다.")
+    selection = {r["id"]:r for r in rows(EXP/"finalists.csv")}
+    grid(doc,["후보","예측 pIC50","도킹 점수","완결 / 전체","대표 경로"],
+         [[r["id"],f'{float(selection[r["id"]]["pred_pIC50"]):.2f}',f'{float(selection[r["id"]]["affinity"]):.2f}',
+           f"{r['solved_runs']} / {r['total_runs']}",f"{r['steps']}단계"] for r in evidence["candidates"]])
     doc.add_picture(str(EXP/"candidate_structures.png"),width=Cm(16.4))
     doc.add_paragraph("그림 1. 딥러닝 과제에서 선정한 후보 구조. 억제 활성과 치료 효과는 이 합성 계산에서 측정하지 않았다.")
     doc.add_page_break()
@@ -110,7 +112,11 @@ def main():
            " · ".join(NAMES.get(v,v) for v in r["common_top3_components"])] for r in overlap])
     doc.add_page_break()
     heading(sections[3])
-    doc.add_paragraph("표 4. 모델별 공개 시험 분할에서 측정한 평균 절대 오차(MAE)와 결정계수.")
+    doc.add_paragraph("표 4. 중심 후보의 단계별 모델 출력. 두 모델의 수치는 적용 범위를 점검하기 위한 진단값이다.")
+    grid(doc,["단계","Yield-BERT 진단값","DRFP-RF 진단값","보고 수율"],
+         [[r["step"],f'{r["yieldbert_diagnostic"]:.2f}',f'{r["drfp_diagnostic"]:.2f}',r["reportable_yield"]]
+          for r in evidence["yield_diagnostics"] if r["id"]==MAIN])
+    doc.add_paragraph("표 5. 모델별 공개 시험 분할에서 측정한 평균 절대 오차(MAE)와 결정계수.")
     grid(doc,["모델","시험 반응 수","MAE (%p)","R²"],
          [[k,v["test_count"],f"{v['test_mae_points']:.2f}",f"{v['test_r2']:.3f}"] for k,v in evidence["test_metrics"].items()])
     doc.add_picture(str(EXP/"validation_errors.png"),width=Cm(16.4))
@@ -119,7 +125,7 @@ def main():
     if narrative:
         doc.add_page_break()
         doc.add_heading("분석 방법과 출처", 1)
-        doc.add_paragraph("표 5. 각 도구가 이 분석에서 실제로 수행한 계산.")
+        doc.add_paragraph("표 6. 각 도구가 이 분석에서 실제로 수행한 계산.")
         grid(doc, ["도구", "입력", "이 보고서에서 사용한 결과"], [
             ["AiZynthFinder", "후보의 SMILES", "USPTO·RingBreaker 탐색 및 ZINC 말단 재고 대조"],
             ["SynthEx", "재고 밖 중간체", "로컬 중간체 탐색. AiZynthFinder 백엔드 사용"],

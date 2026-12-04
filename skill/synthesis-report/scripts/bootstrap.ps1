@@ -36,7 +36,8 @@ $env:PYTHONUTF8 = '1'
 $env:REPORT_TOOLS_DIR = $cache
 $runner = Join-Path $PSScriptRoot 'fresh_report.py'
 $deps = Join-Path $PSScriptRoot 'report-requirements.txt'
-$argsForRunner = if ($Replay) { @('--replay') } else { @() }
+[string[]]$argsForRunner = @()
+if ($Replay) { $argsForRunner = @('--replay') }
 Set-Location -LiteralPath $root
 Write-Host 'Checking pinned Python and report packages...'
 & $uv run --no-project --no-config --isolated --python 3.11.18 --with-requirements $deps python $runner @argsForRunner
