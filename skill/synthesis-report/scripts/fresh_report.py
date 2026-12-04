@@ -126,11 +126,12 @@ def generate(work, cache, key):
     evidence = agent / "verified-evidence.json"
     dump(evidence, compact_evidence(work))
     cfg = agent / "opencode.json"
+    author_skill = (work/SKILL/"SKILL.md").read_text(encoding="utf-8")
     dump(cfg, {
         "model": MODEL, "enabled_providers":["upstage"], "share":"disabled",
         "permission":{"*":"deny"},
         "agent":{"report-author":{"description":"Korean organic synthesis report author","mode":"primary",
-                    "temperature":0,"prompt":"당신은 한국어 유기화학 기말 보고서의 저자다. 사실표와 검산 데이터로 독자에게 결과를 설명한다. 작업 지시와 변수명을 본문에 복사하지 않는다."}},
+                    "temperature":0,"prompt":"당신은 유기화학 기말 연구보고서의 저자다. 아래 스킬을 집필 지침으로 따른다. 사실은 제공된 자료에서 확인하고, 한국어 산문은 직접 구성한다.\n\n"+author_skill}},
         "provider":{"upstage":{"npm":"@ai-sdk/openai-compatible","name":"Upstage",
             "options":{"baseURL":"https://api.upstage.ai/v1","apiKey":"{env:UPSTAGE_API_KEY}"},
             "models":{"solar-pro4":{"name":"Solar Pro 4","limit":{"context":131072,"output":8192}}}}}
@@ -139,10 +140,8 @@ def generate(work, cache, key):
                XDG_CONFIG_HOME=str(agent/"config"), XDG_DATA_HOME=str(agent/"data"),
                XDG_STATE_HOME=str(agent/"state"), XDG_CACHE_HOME=str(cache/"opencode-cache"))
     # Give the text directly to the provider; an attachment may require a file-reading tool.
-    prompt = (work/SKILL/"SKILL.md").read_text(encoding="utf-8") + "\n\n" + evidence.read_text(encoding="utf-8")
-    prompt += ("\n\n새 세션에서 스킬에 따라 보관된 세 후보의 최종 보고서 본문을 한국어로 작성하라. "
-               "위 JSON은 실행기에서 원본들을 미리 검산한 결과다. 네 절의 JSON 객체만 반환한다. "
-               "저장·그림·DOCX·PDF 처리는 실행기가 담당한다.")
+    prompt = ("다음은 이번 독립 실행에서 검산한 실험 자료다. 기말 보고서에 들어갈 네 절을 작성해 "
+              "JSON 객체 하나로 반환하라.\n\n"+evidence.read_text(encoding="utf-8"))
     result = subprocess.run([str(exe),"run","--format","json","--model",MODEL,"--agent","report-author","--",prompt],
                             cwd=agent,env=env,capture_output=True,encoding="utf-8",timeout=360)
     events = [json.loads(line) for line in result.stdout.splitlines() if line.strip().startswith("{")]
