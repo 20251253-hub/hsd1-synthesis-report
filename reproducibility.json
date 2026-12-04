@@ -1,0 +1,156 @@
+{
+  "verified_at": "2026-12-04T18:06:17+09:00",
+  "tested_code_commit": "d82e25515c03d07537bc304e064d3dd164bc6dc1",
+  "environment": "Windows x64, same host, new directories, empty tool cache and system-only PATH",
+  "release": {
+    "pdf_sha256": "5231fde33acae9946b50c4a3a603820aeafde4abed6a7fc816c9e4cd36fb9923",
+    "docx_sha256": "5d6d534c3cc5a123885fce0b66feb340c47a4d523572f2b746e06d319c0896b6",
+    "pdf_pages": 5,
+    "word_pages_in_local_MS_Word": 5,
+    "tables": 6,
+    "figures": 3,
+    "solar_session": "ses_dbfe4562bffe350o73ZZxs2jEP"
+  },
+  "independent_solar_runs": [
+    {
+      "mode": "source_only",
+      "source_commit": "d82e25515c03d07537bc304e064d3dd164bc6dc1",
+      "solar_session": "ses_dbfe2af5effeVFa5S57cZvRe5A",
+      "matching_evidence_files": 9,
+      "pdf_pages": 5,
+      "narrative_sha256": "b7f3af65fcf51fc1d94a8e6af1022646b3235f49f0b83a1986e2c6580f974462"
+    },
+    {
+      "mode": "fresh_and_exact",
+      "source_commit": "d82e25515c03d07537bc304e064d3dd164bc6dc1",
+      "solar_session": "ses_dbfe21536ffesSOJAJ2RvMljTu",
+      "matching_evidence_files": 9,
+      "pdf_pages": 5,
+      "narrative_sha256": "eca52e8b190bf48867b73b2eb73fe3cdc53467971f7f944e2c0b947d70141a52"
+    }
+  ],
+  "no_key_reproduction": [
+    {
+      "case": "without-previous-documents",
+      "finished": "2026-12-04T17:12:47.122515+09:00",
+      "exact_renders": 1
+    },
+    {
+      "case": "without-source-images",
+      "finished": "2026-12-04T17:13:36.887995+09:00",
+      "exact_renders": 1
+    },
+    {
+      "case": "tampered-input-and-recovery",
+      "finished": "2026-12-04T17:14:11.179553+09:00",
+      "exact_renders": 1
+    },
+    {
+      "case": "cached-offline-rebuild",
+      "finished": "2026-12-04T18:05:25.280367+09:00",
+      "exact_renders": 2
+    }
+  ],
+  "concurrent_bootstrap_and_narrative_tamper_check": {
+    "commit": "d82e25515c03d07537bc304e064d3dd164bc6dc1",
+    "parallel_from_empty_shared_tool_cache": 2,
+    "matching_docx_and_pdf": true,
+    "modified_solar_text_rejected": true,
+    "unchanged_successful_results": 2
+  },
+  "independent_model_checks": {
+    "central_and_comparator_step_counts": {
+      "CHEMBL4909099": 2,
+      "CHEMBL1326069": 1,
+      "CHEMBL3471843": 4
+    },
+    "condition_top1_matches_in_both_models": 7,
+    "max_abs_askcos_temperature_delta_K": 0.0,
+    "max_abs_yieldbert_diagnostic_delta_points": 9.5367431640625e-06,
+    "max_abs_drfp_diagnostic_delta_points": 7.105427357601002e-15,
+    "synthex_leaf_cases": 4,
+    "synthex_matching_outcomes": 4,
+    "synthex_matching_reactions": 4,
+    "yield_validation": [
+      {
+        "input": "benchmark_bert.csv",
+        "checked_rows": 14,
+        "max_abs_delta": 2.1239961789376594e-08
+      },
+      {
+        "input": "benchmark_drfp.csv",
+        "checked_rows": 20,
+        "max_abs_delta": 7.105427357601002e-15
+      },
+      {
+        "input": "input_sensitivity_bert.json",
+        "checked_rows": null,
+        "max_abs_delta": 0
+      },
+      {
+        "input": "input_sensitivity_drfp.json",
+        "checked_rows": null,
+        "max_abs_delta": 0
+      },
+      {
+        "input": "evaluation/coverage.json",
+        "checked_rows": null,
+        "max_abs_delta": 3.552713678800501e-15
+      }
+    ],
+    "alternative_reactions_combined": {
+      "reaction_rows": 29,
+      "askcos_ranked_proposals": 87,
+      "askcos_matching_ranked_ingredients": 87,
+      "askcos_max_temperature_difference_K": 0.0,
+      "parrot_ranked_rows": 435,
+      "parrot_matching_rows": 388,
+      "parrot_top3_rows_match": 82,
+      "yieldbert_max_abs_diagnostic_delta": 3.814697265625e-06,
+      "yieldbert_unconfirmed_yields": 29,
+      "drfp_max_abs_diagnostic_delta": 7.105427357601002e-15,
+      "drfp_unconfirmed_yields": 29
+    },
+    "parrot_repeat_same_original_six_batches": {
+      "alternative_ranked_rows": 435,
+      "matching_rows": 435,
+      "matching_top1": 29,
+      "max_abs_score_delta": 0.0
+    },
+    "parrot_repeat_same_29_reaction_group": {
+      "rows": 435,
+      "condition_rows_match": 435,
+      "max_abs_score_delta": 0.0
+    },
+    "stereochemistry": {
+      "all_eight_counts_and_pose_matches_equal": true,
+      "separate_extensions": [
+        {
+          "key": "WLWGRUJLCQGPOD-FQEVSTJZSA-N",
+          "pose_matches": 0,
+          "original_solved": true,
+          "repeat_solved": true,
+          "original_steps": 9,
+          "repeat_steps": 9,
+          "identical_reaction_multiset": true
+        },
+        {
+          "key": "WLWGRUJLCQGPOD-HXUWFJFHSA-N",
+          "pose_matches": 5,
+          "original_solved": true,
+          "repeat_solved": true,
+          "original_steps": 9,
+          "repeat_steps": 9,
+          "identical_reaction_multiset": true
+        }
+      ]
+    },
+    "search_settings": {
+      "sample": "lower median seed per target, policy, depth and budget; archived outcomes excluded from selection",
+      "total": 24,
+      "matching_completion": 24,
+      "matching_distinct_solved_route_sets": 24,
+      "different_cases": []
+    }
+  }
+}

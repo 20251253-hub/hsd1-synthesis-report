@@ -22,6 +22,8 @@ API 키 없이 제출 당시 결과만 재현할 때는 `run-report.cmd -Replay`
 
 제출본은 5쪽, 표 6개, 그림 3개다. 검수에서는 Windows에서 기존 보고서를 뺀 GitHub 복사본으로 독립 작성하고, 다른 복사본에서 제출본 재현도 실행했다. 서로 다른 세 Solar 세션의 근거 자료 9개(검산 JSON 2개, CSV 4개, 그림 3개)가 일치했다. 기준 PDF와 DOCX의 SHA-256은 [검수 기록](report/verification.json)에서 확인할 수 있다.
 
+[독립 재실행 검증 결과](reproducibility.json)에는 사용한 코드 버전, 새 Solar 세션, 한글 경로·오프라인 재현, 원본 모델과의 수치 비교가 담겨 있다. 세 후보의 대표 7단계에서 두 조건 모델의 1순위가 다시 일치했다. 대안 반응 29개의 Parrot 순위를 대조하려면 [원래의 6개 묶음](experiment/branch_review)과 [29개를 한꺼번에 입력한 결과](experiment/parrot_batch_check)를 함께 본다.
+
 ### 개별 검산 명령
 
 아래 명령은 Windows x64 저장소 루트에서 Python 3.11로 개별 실행할 때 사용한다. 경로 검산은 표준 라이브러리로 수행한다. 문서와 구조 그림을 함께 만들 때는 고정 버전 패키지 목록을 사용한다.
