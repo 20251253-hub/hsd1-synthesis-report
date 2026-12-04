@@ -106,8 +106,9 @@ def compact_evidence(work):
             conditions.append({"단계":r["step"],"모델":r["model"],"1순위":components(r),
                                "제안 온도":f'{float(r["temperature_K"]):.2f} K' if r["temperature_K"] else "이 설정에서 미출력"})
     coverage = read_json(work/"experiment/evaluation/coverage.json")
-    return {"선정 기록": selections, "대표 경로와 재고 완결 탐색": [
-                {"후보":c["id"],"대표 단계 수":c["steps"],"시도 횟수":c["total_runs"],
+    return {"중심 후보": data["main_candidate"],"선정 기록": selections, "대표 경로와 재고 완결 탐색": [
+                {"후보":c["id"],"분류":"중심 후보" if c["id"]==data["main_candidate"] else "비교 후보",
+                 "대표 경로의 총 단계 수":c["steps"],"시도 횟수":c["total_runs"],
                  "그중 재고 완결 경로가 한 개 이상 나온 횟수":c["solved_runs"]}
                 for c in data["candidates"]],
             "중심 후보의 조건":conditions,"대표 경로의 보고 수율":"미확정",
@@ -190,7 +191,8 @@ def build(work, cache, replay):
     dump(report/"solar-run.json",meta)
     record = (f"# Solar Pro 4 작성 기록\n\n- 제공자: {meta['provider']}\n- 모델: `{meta['model']}`"
               f"\n- OpenCode: {meta['opencode_version']}\n- 생성 시각(UTC): {meta['finished_utc']}"
-              f"\n- 세션: `{meta['session']}`\n- 본문 SHA-256: `{meta['narrative_sha256']}`\n")
+              f"\n- 세션: `{meta['session']}`\n- 스킬 SHA-256: `{meta['skill_sha256']}`"
+              f"\n- 검산 입력 SHA-256: `{meta['evidence_sha256']}`\n- 본문 SHA-256: `{meta['narrative_sha256']}`\n")
     (report/"solar-run.md").write_text(record,encoding="utf-8",newline="\n")
     execute(work,"render.py","--solar-text",str(report/"solar-text.json"))
     normalize_office_package(report/"final.docx")
@@ -227,6 +229,8 @@ def verify_documents(report):
     route = prose["합성 경로"]
     if "AiZynthFinder" not in route or re.search(r"ASKCOS(?:의|에서)?\s*(?:역합성\s*)?탐색\s*트리", route):
         raise ValueError("Incorrect route-search attribution")
+    if re.search(r"(?:중심 후보|CHEMBL4909099)[^.!?]{0,80}(?<!\d)1\s*단계\s*(?:경로가 대표|(?:대표\s*)?경로(?:로|를|다|이다|였다)|로 완결)",route):
+        raise ValueError("The central candidate has a two-step representative route")
     if "Boc" not in route or not any(term in prose["수율과 한계"] for term in ("미확정", "확정할 수 없", "확정되지 않", "미정")):
         raise ValueError("Missing protecting-group interpretation or yield limitation")
     body = " ".join(prose.values())
