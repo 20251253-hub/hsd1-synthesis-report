@@ -80,6 +80,20 @@
       "route_index": 0
     }
   ],
+  "archived_route_counts": {
+    "CHEMBL4909099": {
+      "returned": 1991,
+      "distinct_solved_reaction_sets": 29
+    },
+    "CHEMBL1326069": {
+      "returned": 2900,
+      "distinct_solved_reaction_sets": 30
+    },
+    "CHEMBL3471843": {
+      "returned": 1639,
+      "distinct_solved_reaction_sets": 4
+    }
+  },
   "additional_steps_by_batch": [
     6,
     6,
