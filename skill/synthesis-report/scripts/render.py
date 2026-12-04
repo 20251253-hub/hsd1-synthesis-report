@@ -7,6 +7,7 @@ from docx import Document
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt
 from prepare import ROOT, EXP, MAIN, main as prepare, read, rows
+from condition_labels import components, NAMES
 
 
 def grid(doc, headings, records):
@@ -90,32 +91,23 @@ def main():
     doc.add_page_break()
     heading(sections[1])
     doc.add_picture(str(ROOT/"report/figures/main_route.png"),width=Cm(16.4))
-    doc.add_paragraph("그림 2. 각 줄은 전구체에서 생성물로 향하는 정방향 반응이다. 1단계는 아마이드 형성, 2단계는 Boc 보호기 제거에 해당한다.")
+    doc.add_paragraph("그림 2. 각 줄은 전구체에서 생성물로 향하는 정방향 반응이다. 주황색은 아마이드 결합 형성 부위, 청록색은 Boc 보호기가 제거되는 부위를 표시한다.")
     doc.add_paragraph("CHEMBL3471843의 직접 4단계 경로는 입체중심 하나가 미지정된 입력에서 얻었다. 재고 밖 중간체의 탐색 결과를 이어 붙인 보완 경로는 8단계였다.")
     doc.add_page_break()
     heading(sections[2])
     overlap=[r for r in evidence["top3_overlap"] if r["id"]==MAIN]
     doc.add_paragraph("표 2. 중심 후보의 모델별 1순위 조합. 온도는 ASKCOS의 제안값이며, Parrot은 현재 설정에서 온도를 출력하지 않는다.")
-    names = {
-        "CN(C)C=O": "DMF", "ClCCl": "디클로로메탄",
-        "O=C(O)C(F)(F)F": "트리플루오로아세트산",
-        "CN(C)C(On1nnc2cccnc21)=[N+](C)C.F[P-](F)(F)(F)(F)F": "HATU",
-        "CCN(C(C)C)C(C)C": "DIPEA", "CCN=C=NCCCN(C)C": "EDC", "On1nnc2ccccc21": "HOBt",
-    }
     top = []
     for row in rows(ROOT/"report/tables/conditions_top3.csv"):
         if row["id"] != MAIN or row["rank"] != "1":
             continue
-        components = row["components"].split(" | ")
-        if row["model"] == "Parrot":
-            components = [value.split("=", 1)[1] for value in components]
         temperature = f'{float(row["temperature_K"]):.2f} K' if row["temperature_K"] else "미출력"
-        top.append([row["step"], row["model"], " · ".join(names.get(value, value) for value in components), temperature])
+        top.append([row["step"], row["model"], " · ".join(components(row)), temperature])
     grid(doc, ["단계", "모델", "용매와 시약", "온도"], top)
     doc.add_paragraph("표 3. 각 모델의 상위 세 조합에 한 번이라도 등장한 공통 성분. 조합별 순위는 저장소의 conditions_top3.csv에서 확인할 수 있다.")
     grid(doc, ["단계","ASKCOS 후보 수","Parrot 후보 수","공통 성분"],
          [[r["step"],r["askcos_candidates"],r["parrot_candidates"],
-           " · ".join(names.get(v,v) for v in r["common_top3_components"])] for r in overlap])
+           " · ".join(NAMES.get(v,v) for v in r["common_top3_components"])] for r in overlap])
     doc.add_page_break()
     heading(sections[3])
     doc.add_paragraph("표 4. 모델별 공개 시험 분할에서 측정한 평균 절대 오차(MAE)와 결정계수.")

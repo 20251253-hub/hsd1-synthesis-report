@@ -8,6 +8,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -21,6 +22,7 @@ from pypdf import PdfReader
 from docx import Document
 
 from export_portable_pdf import export
+from condition_labels import components
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -91,17 +93,28 @@ def execute(work, script, *args):
 def compact_evidence(work):
     report = work / "report"
     data = read_json(report / "evidence.json")
-    fields = ("id","selected_model","pred_pIC50","affinity","herg_risk_flag","low_similarity_flag")
-    data["selection"] = [{k:r[k] for k in fields} for r in read_csv(work/"experiment/finalists.csv")]
-    data["top_ranked_conditions"] = [
-        r for r in read_csv(report / "tables/conditions_top3.csv")
-        if r["id"] == data["main_candidate"] and r["rank"] == "1"
-    ]
+    selections = []
+    for r in read_csv(work/"experiment/finalists.csv"):
+        selections.append({"후보":r["id"],"활성 예측기":r["selected_model"],
+                           "예측 pIC50":round(float(r["pred_pIC50"]),2),
+                           "GNINA 도킹 점수":round(float(r["affinity"]),2),
+                           "hERG 위험 예측 신호":r["herg_risk_flag"]=="1",
+                           "낮은 학습 구조 유사도":r["low_similarity_flag"]=="True"})
+    conditions = []
+    for r in read_csv(report/"tables/conditions_top3.csv"):
+        if r["id"] == data["main_candidate"] and r["rank"]=="1":
+            conditions.append({"단계":r["step"],"모델":r["model"],"1순위":components(r),
+                               "온도(K)":round(float(r["temperature_K"]),2) if r["temperature_K"] else None})
     coverage = read_json(work/"experiment/evaluation/coverage.json")
-    data["AZ_similarity"] = {"test": coverage["test_nearest_similarity_quantiles"],
-                             "main_steps": [r["max_training_similarity"] for r in coverage["steps"]
-                                            if r["id"] == data["main_candidate"]]}
-    return data
+    return {"선정 기록": selections, "대표 경로와 재고 완결 탐색": [
+                {"후보":c["id"],"대표 단계 수":c["steps"],"완결 탐색":c["solved_runs"],"전체 탐색":c["total_runs"]}
+                for c in data["candidates"]],
+            "중심 후보의 조건":conditions,"대표 경로의 보고 수율":"미확정",
+            "AZ 시험 분할 최근접 유사도 5백분위":round(coverage["test_nearest_similarity_quantiles"]["p05"],3),
+            "중심 단계의 AZ 훈련 반응 최근접 유사도":[round(r["max_training_similarity"],3) for r in coverage["steps"]
+                                                    if r["id"]==data["main_candidate"]],
+            "공개 시험 분할":[{"모델":k,"시험 반응 수":v["test_count"],"MAE (%p)":round(v["test_mae_points"],2),
+                          "결정계수":round(v["test_r2"],3)} for k,v in data["test_metrics"].items()]}
 
 
 def generate(work, cache, key):
@@ -115,6 +128,8 @@ def generate(work, cache, key):
     dump(cfg, {
         "model": MODEL, "enabled_providers":["upstage"], "share":"disabled",
         "permission":{"*":"deny"},
+        "agent":{"report-author":{"description":"Korean organic synthesis report author","mode":"primary",
+                    "temperature":0,"prompt":"당신은 한국어 유기화학 기말 보고서의 저자다. 사실표와 검산 데이터로 독자에게 결과를 설명한다. 작업 지시와 변수명을 본문에 복사하지 않는다."}},
         "provider":{"upstage":{"npm":"@ai-sdk/openai-compatible","name":"Upstage",
             "options":{"baseURL":"https://api.upstage.ai/v1","apiKey":"{env:UPSTAGE_API_KEY}"},
             "models":{"solar-pro4":{"name":"Solar Pro 4","limit":{"context":131072,"output":8192}}}}}
@@ -127,7 +142,7 @@ def generate(work, cache, key):
     prompt += ("\n\n새 세션에서 스킬에 따라 보관된 세 후보의 최종 보고서 본문을 한국어로 작성하라. "
                "위 JSON은 실행기에서 원본들을 미리 검산한 결과다. 네 절의 JSON 객체만 반환한다. "
                "저장·그림·DOCX·PDF 처리는 실행기가 담당한다.")
-    result = subprocess.run([str(exe),"run","--format","json","--model",MODEL,"--",prompt],
+    result = subprocess.run([str(exe),"run","--format","json","--model",MODEL,"--agent","report-author","--",prompt],
                             cwd=agent,env=env,capture_output=True,encoding="utf-8",timeout=360)
     events = [json.loads(line) for line in result.stdout.splitlines() if line.strip().startswith("{")]
     errors = [e.get("error", {}) for e in events if e.get("type")=="error"]
@@ -197,6 +212,13 @@ def verify_documents(report):
                 if compact(cell.text) not in full_text:
                     raise ValueError(f"Table text missing from PDF: {cell.text}")
     prose = read_json(report/"solar-text.json")
+    if "IIH" not in prose["선정 근거"] or "11β-HSD1" not in prose["선정 근거"]:
+        raise ValueError("Selection narrative must identify the disease and the target")
+    route = prose["합성 경로"]
+    if "AiZynthFinder" not in route or re.search(r"ASKCOS(?:의|에서)?\s*(?:역합성\s*)?탐색\s*트리", route):
+        raise ValueError("Incorrect route-search attribution")
+    if "Boc" not in route or not any(term in prose["수율과 한계"] for term in ("미확정", "확정할 수 없", "확정되지 않", "미정")):
+        raise ValueError("Missing protecting-group interpretation or yield limitation")
     for key in SECTIONS:
         for paragraph in prose[key].split("\n\n"):
             if compact(paragraph) not in full_text:
