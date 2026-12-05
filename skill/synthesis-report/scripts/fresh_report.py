@@ -292,6 +292,8 @@ def verify_documents(report):
         raise NarrativeError("Check the direction of the signed docking scores in the selection narrative")
     if re.search(r"CHEMBL3471843(?:을|를|은|는|의)?\s*1\s*단계\s*(?:비교|대표|경로)",body):
         raise NarrativeError("CHEMBL3471843 was incorrectly described as the one-step comparator")
+    if re.search(r"(?:두 반응 중|중심 후보의 (?:첫|1)\s*단계)[^.]{0,16}(?:만 포함|와 동일|만 거)",body):
+        raise NarrativeError("The one-step comparator has a separate ether-forming reaction")
     for sentence in re.split(r"(?<=[다요])\.|[!?]",prose["수율과 한계"]):
         if "Yield-BERT" in sentence:
             clause = sentence.split("Yield-BERT",1)[1].partition("DRFP")[0]
