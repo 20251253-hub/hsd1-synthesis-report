@@ -1,20 +1,20 @@
 {
-  "verified_at": "2026-12-05T00:47:06+09:00",
-  "tested_code_commit": "719b860d6d8aaab513cd4462b838533b8599ee01",
-  "environment": "Windows x64, same host; source-only checkout and separate blank-cache replay, system-only PATH",
+  "verified_at": "2026-12-06T02:03:11+09:00",
+  "tested_code_commit": "02920cc9d04486c8bed92f2a4386ce70251559e2",
+  "environment": "Same Windows x64 host. Fresh authoring with only experiment, skill and launcher. Separate empty tools cache for no-key submission replay, system-only PATH.",
   "release": {
-    "pdf_sha256": "956bcd685d20be6acd025cdb91d1d1485e4bb7c3f7fecdfa0c37642219b20efd",
-    "docx_sha256": "0006b480d84bd90bc5d27751b56a1c47fd4af900f14e53ce9cf88f419391c9a9",
+    "pdf_sha256": "a15fb08aff8cfee0935810fcee4182ae97e7dd230b7d71df9d307b5c8e2b5a06",
+    "docx_sha256": "a36606a5adf1065a4ea6939fa8967da5e8c39afe1146c2294c577a1a04365935",
     "pdf_pages": 5,
     "word_pages_in_local_MS_Word": 5,
     "tables": 6,
     "figures": 3,
-    "solar_session": "ses_dbe44a159ffeSbH9fLWoYCbbzX"
+    "solar_session": "ses_db8d85c69ffeYsyafwJkWzF3qN"
   },
   "source_only_new_solar_session": true,
   "no_key_replay_matches_docx_and_pdf": true,
   "matching_prior_evidence_files": 9,
-  "previous_verification": "https://github.com/20251253-hub/hsd1-synthesis-report/blob/9c4824b9ae123f2c9ec5611175da8ba7fddd89ca/reproducibility.json",
+  "previous_verification": "https://github.com/20251253-hub/hsd1-synthesis-report/blob/054ca29c648fd2ff067f3cf437243e0365f0eb7e/reproducibility.json",
   "independent_model_checks_tested_code_commit": "d82e25515c03d07537bc304e064d3dd164bc6dc1",
   "independent_model_checks": {
     "central_and_comparator_step_counts": {
@@ -110,5 +110,11 @@
       "matching_distinct_solved_route_sets": 24,
       "different_cases": []
     }
+  },
+  "release_review": {
+    "direct_and_extended_comparator_routes_pdf_page": 2,
+    "external_amide_substrate_comparison_pdf_page": 3,
+    "overlap_excluded_drfp_metrics_pdf_page": 4,
+    "no_key_cold_cache_replay_seconds": 20.2
   }
 }
