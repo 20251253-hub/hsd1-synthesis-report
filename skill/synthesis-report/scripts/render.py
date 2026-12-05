@@ -166,6 +166,8 @@ def main():
         doc.add_heading("문헌과 재현 자료", 2)
         doc.add_paragraph("11β-HSD1 억제제 AZD4017의 IIH 임상시험에서 12주째 두개내압의 군 간 차이는 통계적으로 유의하지 않았다. 이 시험에 사용된 AZD4017과 본 보고서의 세 후보는 서로 다른 화합물이다.")
         doc.add_paragraph("Markey K 외. 11β-Hydroxysteroid dehydrogenase type 1 inhibition in idiopathic intracranial hypertension: a double-blind randomized controlled trial. Brain Communications (2020). https://doi.org/10.1093/braincomms/fcz050")
+        doc.add_paragraph("Evaluation of Machine Learning Models for Condition Optimization in Diverse Amide Coupling Reactions. ACS Omega (2026). https://doi.org/10.1021/acsomega.6c01866")
+        doc.add_paragraph("아마이드 반응 대조에는 저자가 공개한 Cleaned Data.zip의 산·아민 구조를 사용했다. https://doi.org/10.5281/zenodo.17337589")
         doc.add_paragraph("프로젝트 저장소: https://github.com/20251253-hub/hsd1-synthesis-report")
         doc.add_paragraph("후보 선정은 experiment/finalists.csv, 도구별 소스·버전은 experiment/model_manifest.json, 경로와 재고 대조는 experiment/결과요약.md에 연결돼 있다. 새 실행의 작성 모델과 입력 해시는 solar-run.md에 기록한다.")
     output=ROOT/"report"/("final.docx" if args.solar_text else "evidence-preview.docx")

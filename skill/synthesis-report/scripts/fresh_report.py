@@ -120,12 +120,25 @@ def compact_evidence(work):
             conditions.append({"단계":r["step"],"모델":r["model"],"1순위":components(r),
                                "제안 온도":f'{float(r["temperature_K"]):.2f} K' if r["temperature_K"] else "이 설정에서 미출력"})
     coverage = read_json(work/"experiment/evaluation/coverage.json")
+    overlap = next(row for row in coverage["split_overlap_checks"] if row["split"] == 1)
+    novel = overlap["no_identical_training_input"]
+    extension = read_json(work/"experiment/frontier/closed_tree.json")
+    literature = read_json(work/"experiment/evaluation/amide-literature-check.json")
     return {"중심 후보": data["main_candidate"],"선정 기록": selections, "대표 경로와 재고 완결 탐색": [
                 {"후보":c["id"],"분류":"중심 후보" if c["id"]==data["main_candidate"] else "비교 후보",
                  "대표 경로의 총 단계 수":c["steps"],"시도 횟수":c["total_runs"],
                  "그중 재고 완결 경로가 한 개 이상 나온 횟수":c["solved_runs"]}
                 for c in data["candidates"]],
             "중심 후보의 조건":conditions,"대표 경로의 보고 수율":"미확정",
+            "별도 연결 경로":{"후보":extension["id"],"재고 밖 중간체":extension["missing_precursor"],
+                         "연결 후 총 단계":len(extension["forward_reactions"])},
+            "공개 아마이드 결합 자료 대조":{"문헌":literature["paper"],"자료":literature["source"],
+                "대조한 반응":literature["unique_reaction_ids"],"같은 산":literature["counts"]["exact_acid"],
+                "같은 아민":literature["counts"]["exact_amine"]},
+            "DRFP-RF AZ 분할 1 중복 제외":{"전체 시험 행":overlap["test_rows"],
+                "학습에 쓰인 train·valid 입력과 동일한 시험 행":overlap["overlapping_test_rows"],
+                "잔여 행":novel["n_test"],"잔여 MAE (%p)":round(novel["mae_points"],2),
+                "잔여 결정계수":round(novel["r2"],3)},
             "AZ 시험 분할 최근접 유사도 5백분위":round(coverage["test_nearest_similarity_quantiles"]["p05"],3),
             "중심 단계의 AZ 훈련 반응 최근접 유사도":[round(r["max_training_similarity"],3) for r in coverage["steps"]
                                                     if r["id"]==data["main_candidate"]],
@@ -252,6 +265,27 @@ def verify_documents(report):
     if "Boc" not in route or not any(term in prose["수율과 한계"] for term in ("미확정", "확정할 수 없", "확정되지 않", "미정")):
         raise NarrativeError("Missing protecting-group interpretation or yield limitation")
     body = " ".join(prose.values())
+    # Check each comparison in its own paragraph before accepting a new submission.
+    evidence = compact_evidence(report.parent)
+    comparator = evidence["별도 연결 경로"]
+    direct = next(row["대표 경로의 총 단계 수"] for row in evidence["대표 경로와 재고 완결 탐색"]
+                  if row["후보"] == comparator["후보"])
+    if (comparator["후보"] not in route or "중간체" not in route or
+            any(f"{n}단계" not in compact(route) for n in (direct, comparator["연결 후 총 단계"]))):
+        raise NarrativeError("Missing direct and extended routes for the comparator")
+    condition = prose["반응 조건"].replace(",", "")
+    literature = evidence["공개 아마이드 결합 자료 대조"]
+    no_match = re.search(r"0\s*(?:건|개|회)|없|일치하지 않|찾지 못|발견되지 않", condition)
+    if (not no_match or any(term not in condition for term in
+            (str(literature["대조한 반응"]), "HATU", "EDC", "산", "아민"))):
+        raise NarrativeError("Missing substrate coverage for the two coupling conditions")
+    overlap = evidence["DRFP-RF AZ 분할 1 중복 제외"]
+    az = next(row for row in evidence["공개 시험 분할"] if row["모델"] == "DRFP-RF")
+    values = (overlap["전체 시험 행"], overlap["학습에 쓰인 train·valid 입력과 동일한 시험 행"],
+              overlap["잔여 행"], overlap["잔여 MAE (%p)"], overlap["잔여 결정계수"], az["MAE (%p)"], az["결정계수"])
+    numbers = {float(n) for n in re.findall(r"\d+(?:\.\d+)?", prose["수율과 한계"].replace(",", ""))}
+    if not numbers.issuperset(values):
+        raise NarrativeError("Missing full and overlap-excluded DRFP results")
     if re.search(r"\b(?:true|false|null)\b|(?:herg_risk_flag|low_similarity_flag|selected_model)",body,re.I):
         raise NarrativeError("Internal data representation leaked into the report narrative")
     if re.search(r"(?:결합|도킹)\s*점수[가도는]?[^.]{0,15}높",prose["선정 근거"]):

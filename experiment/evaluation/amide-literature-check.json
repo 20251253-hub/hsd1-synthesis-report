@@ -1,0 +1,18 @@
+{
+  "source": "https://doi.org/10.5281/zenodo.17337589",
+  "paper": "https://doi.org/10.1021/acsomega.6c01866",
+  "file": "Cleaned Data.zip",
+  "standardization": "RDKit FragmentParent then Uncharger, canonical isomeric SMILES, role-specific comparison",
+  "target_acid": "O=C(O)Cc1ccc2cccnc2c1",
+  "target_amine": "CC(C)(C)OC(=O)N[C@H]1CNCC12CCC2",
+  "counts": {
+    "rows": 3884,
+    "parseable_pairs": 3884,
+    "exact_acid": 0,
+    "exact_amine": 0,
+    "exact_pair": 0
+  },
+  "unique_reaction_ids": 3884,
+  "source_archive_sha256": "d947bc622cb603505b67dfc1eb48219b34b457f2a2a9686776e6cb3c0804d78a",
+  "cleaned_data_sha256": "f811464c1c7f4e84d21c89d033346f3958a94d926a277eec21caeefeccec0d10"
+}
