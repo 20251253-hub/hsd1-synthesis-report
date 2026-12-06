@@ -29,7 +29,10 @@ def formula_checks(steps):
         delta = {k:v for k,v in difference.items() if v}
         if delta != expected:
             raise ValueError(f"Unexpected elemental difference in step {step['step']}: {delta}")
+        # Mass of a proton in u, 2022 CODATA. Adduct considered: one proton, charge +1.
+        neutral_mass = rdMolDescriptors.CalcExactMolWt(Chem.MolFromSmiles(right))
         checks.append({"step":step["step"], "reactant_formulas":[f for f,_ in precursors],
+                       "neutral_exact_mass":neutral_mass, "protonated_mz":neutral_mass + 1.0072764665789,
                        "product_formula":product, "reactants_minus_product":delta})
     return checks
 
@@ -90,8 +93,11 @@ def main():
     folder = ROOT/"report/figures"
     folder.mkdir(parents=True,exist_ok=True)
     sheet.save(folder/"main_route.png")
+    checks = formula_checks(steps)
+    checks[0]["acid_smiles"] = acid
+    checks[0]["protected_amine_smiles"] = amine
     (folder.parent/"structure_check.json").write_text(
-        json.dumps(formula_checks(steps),indent=2)+"\n",encoding="utf-8",newline="\n")
+        json.dumps(checks,indent=2)+"\n",encoding="utf-8",newline="\n")
 
 
 if __name__=="__main__":

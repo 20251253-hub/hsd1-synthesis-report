@@ -107,6 +107,7 @@ def validate_searches(trials, finalists):
     inputs = {c["id"]:c["smiles"] for c in finalists}
     returned = {cid:0 for cid in inputs}
     distinct = {cid:set() for cid in inputs}
+    main_leaves = {}
     for trial in trials:
         run = read(EXP/"search_runs"/trial["file"])
         config, routes = run["settings"], run["routes"]
@@ -122,11 +123,16 @@ def validate_searches(trials, finalists):
             require(route["signature"] == digest and route["solved"] == complete, trial["file"])
             if complete:
                 solved.append(digest)
+                if cid == MAIN:
+                    leaf_set = frozenset(leaf["smiles"] for leaf in leaves)
+                    prior = main_leaves.setdefault(digest, (leaf_set, len(reactions)))
+                    require(prior == (leaf_set, len(reactions)), "Inconsistent leaves for the same reaction set")
         require(len(routes)==int(trial["returned"]) and len(solved)==int(trial["solved_returned"])
                 and len(set(solved))==int(trial["unique_solved"]), trial["file"])
         returned[cid] += len(routes)
         distinct[cid].update(solved)
-    return {cid:{"returned":returned[cid], "distinct_solved_reaction_sets":len(distinct[cid])} for cid in inputs}
+    counts = {cid:{"returned":returned[cid], "distinct_solved_reaction_sets":len(distinct[cid])} for cid in inputs}
+    return counts, main_leaves
 
 
 def main():
@@ -140,7 +146,17 @@ def main():
     listed = [t["file"] for t in trials]
     require(len(set(listed)) == len(listed) and set(listed)=={p.name for p in (EXP/"search_runs").glob("*.json")},
             "Trial index does not cover every unique search output")
-    search_audit = validate_searches(trials, finalists)
+    search_audit, main_leaves = validate_searches(trials, finalists)
+    reference = next(s for s in steps if s["id"] == MAIN and s["step"] == 1)
+    stock = {}
+    archived = {row["stock_leaf"]: row for row in read(EXP/"stock_sensitivity.json") if row["id"] == MAIN}
+    for leaf in reference["smiles"].split(">>")[0].split("."):
+        lengths = [n for leaves, n in main_leaves.values() if leaf not in leaves]
+        stock[leaf] = {"avoiding": len(lengths), "shortest": min(lengths, default=None)}
+        row = archived[leaf]
+        require((len(lengths), stock[leaf]["shortest"], len(main_leaves)) ==
+                (row["routes_avoiding_leaf"], row["min_steps_avoiding_leaf"], row["distinct_solved_routes"]),
+                "Stock sensitivity differs from archived search results")
     require(len(trials) == read(EXP/"overnight_status.json")["completed_this_run"], "Run count mismatch")
     candidates = []
     for c in finalists:
@@ -185,6 +201,7 @@ def main():
         require(read(flag)["verified_steps"] == len(reactions), f"{flag.parent.name}: incorrect batch count")
         batches.append(len(reactions))
     packet = dict(main_candidate=MAIN,candidates=candidates,selected_steps=steps,archived_route_counts=search_audit,
+                  main_stock_alternatives=stock,
                   additional_steps_by_batch=batches,successful_searches=sum(c["solved_runs"] for c in candidates),
                   total_searches=len(trials),top3_overlap=agreement,yield_diagnostics=yields,parrot_batch_comparison=compare_parrot_batches(),
                   test_metrics={key:{f:data[f] for f in ("test_count","test_mae_points","test_r2")}

@@ -2,6 +2,7 @@
 import argparse
 import json
 from pathlib import Path
+from statistics import median
 
 from docx import Document
 from docx.enum.text import WD_LINE_SPACING
@@ -151,10 +152,49 @@ def main():
          [[k,v["test_count"],f"{v['test_mae_points']:.2f}",f"{v['test_r2']:.3f}"] for k,v in evidence["test_metrics"].items()])
     doc.add_picture(str(ROOT/"report/figures/validation_errors.png"),width=Cm(16.4))
     doc.add_paragraph("그림 3. 공개 시험 분할의 오차와 조건 성분 생략에 따른 오차 변화. 두 모델은 서로 다른 시험 데이터셋에서 평가했다.")
-    doc.add_paragraph("대표 경로의 보고 수율은 모두 미확정이다. 모델 원시 출력과 보고 수율은 report/tables/yield_diagnostics.csv에 별도 열로 보존했다.")
+    split_checks = read(EXP/"evaluation/coverage.json")["split_overlap_checks"]
+    if {s["split"] for s in split_checks} != set(range(1, 11)) or len(split_checks) != 10:
+        raise ValueError("Expected one overlap-excluded benchmark for each of ten AZ splits")
+    errors, baseline = [], []
+    for split in split_checks:
+        model, average = split["no_identical_training_input"], split["constant_training_mean"]
+        if not (model["n_test"] == average["n_test"] == split["test_rows"] - split["overlapping_test_rows"]):
+            raise ValueError("DRFP and mean baseline must use the same retained test rows")
+        errors.append(model["mae_points"])
+        baseline.append(average["mae_points"])
+    wins = sum(m < b for m, b in zip(errors,baseline))
+    doc.add_paragraph(f"학습 입력과 같은 시험 행을 제외한 AZ 분할 10개에서 MAE 중앙값은 DRFP-RF {median(errors):.2f}%p, 학습 수율 평균을 항상 예측하는 기준선 {median(baseline):.2f}%p였다. 같은 시험 행에서 비교하면 {wins}개 분할에서 모델 오차가 더 작았다. 같은 자료를 나눈 결과여서 독립적인 외부 검증 10회로 해석하기는 어렵다.")
     if narrative:
+        doc.add_heading("출발물질 조달과 생성물 확인", 1).paragraph_format.page_break_before = True
+        intermediate, target = read(formula_file)
+        stock = evidence["main_stock_alternatives"]
+        total = center_search["distinct_solved_reaction_sets"]
+        doc.add_heading("어느 출발물질을 먼저 확인할까?", 2)
+        doc.add_paragraph(f"중심 후보에서 얻은 서로 다른 완결 경로 {total}종을 대상으로, 그림 2의 두 출발물질을 하나씩 구할 수 없다고 가정했다. 각 물질이 말단에 없는 경로를 원래의 탐색 결과에서 다시 셌다.")
+        stock_rows = []
+        for label, key in (("퀴놀린 고리를 포함한 카복실산", "acid_smiles"), ("Boc 보호 스피로 아민", "protected_amine_smiles")):
+            item = stock[intermediate[key]]
+            shortest = item["shortest"]
+            stock_rows.append([label, f"{item['avoiding']} / {total}", f"{shortest}단계" if shortest else "해당 경로 없음"])
+        doc.add_paragraph("표 6. 각 출발물질을 말단에서 제외해도 남는 경로.")
+        grid(doc, ["제외한 출발물질", "남은 경로 / 전체", "남은 최단 경로"], stock_rows)
+        doc.add_paragraph("이 탐색 범위에서는 카복실산의 조달 가능성을 먼저 확인할 이유가 있다. 보호된 아민에는 같은 길이의 대안이 있다. 실제 공급처 재고, 가격, 합성 성공률은 별도로 확인해야 한다.")
+        doc.add_heading("두 단계의 생성물을 어떻게 구별할까?", 2)
+        doc.add_paragraph("표 7. 중성 구조의 단일동위원소 질량과 양성자 하나가 붙은 1가 이온의 이론 m/z. 두 값 모두 구조에서 계산했다.")
+        grid(doc, ["단계별 생성물", "중성 분자식", "중성 질량 (Da)", "[M+H]⁺ m/z"],
+             [[label, row["product_formula"], f'{row["neutral_exact_mass"]:.4f}', f'{row["protonated_mz"]:.4f}']
+              for label, row in (("1단계 보호 중간체", intermediate), ("2단계 목표 아민", target))])
+        mass_delta = intermediate["protonated_mz"] - target["protonated_mz"]
+        doc.add_paragraph(f"Boc 제거 전후의 이론 m/z 차이는 {mass_delta:.4f}이다. 합성을 수행한다면 LC–MS에서 각 단계의 예상 이온과 머무름 시간을 비교하고, NMR로 Boc 보호기의 소실과 아마이드 연결을 확인할 수 있다. 같은 질량의 이성질체는 이온 질량만으로 구별하기 어려워 입체순도는 키랄 분리법으로 따로 평가해야 한다.")
+        hatu = read(EXP/"evaluation/hatu-literature.json")
+        first = next(r for r in rows(ROOT/"report/tables/conditions_top3.csv")
+                     if r["id"] == MAIN and r["step"] == "1" and r["model"] == "ASKCOS FP" and r["rank"] == "1")
+        if hatu["model_smiles"] not in first["components"].split(" | "):
+            raise ValueError("The literature comparison uses a different coupling reagent")
+        doc.add_heading("HATU라는 이름으로 연결되는 두 구조", 2)
+        doc.add_paragraph(f"공개 자료에서 축합제 이름이 HATU인 {len(hatu['records'])}건은 중심 탄소가 고리 질소와 결합한 N-옥사이드 구조로 기록됐다. ASKCOS 1순위 출력은 같은 탄소가 산소를 통해 고리에 연결된 구조다. Abdelmoty 등은 실제 HATU 결정에서 N-결합형을 확인했다. 이름은 일치해도 결합 위치가 다르므로, 문헌을 구조로 검색할 때 두 표기를 구분해야 한다. 이 두 기록은 중심 후보의 수율을 측정한 사례가 아니다.")
         doc.add_heading("분석 방법과 출처", 1).paragraph_format.page_break_before = True
-        doc.add_paragraph("표 6. 각 도구가 이 분석에서 실제로 수행한 계산.")
+        doc.add_paragraph("표 8. 각 도구가 이 분석에서 실제로 수행한 계산.")
         grid(doc, ["도구", "입력", "이 보고서에서 사용한 결과"], [
             ["AiZynthFinder", "후보의 SMILES", "USPTO·RingBreaker 탐색 및 ZINC 말단 재고 대조"],
             ["SynthEx", "재고 밖 중간체", "로컬 중간체 탐색. AiZynthFinder 백엔드 사용"],
@@ -168,6 +208,8 @@ def main():
         doc.add_paragraph("Markey K 외. 11β-Hydroxysteroid dehydrogenase type 1 inhibition in idiopathic intracranial hypertension: a double-blind randomized controlled trial. Brain Communications (2020). https://doi.org/10.1093/braincomms/fcz050")
         doc.add_paragraph("Evaluation of Machine Learning Models for Condition Optimization in Diverse Amide Coupling Reactions. ACS Omega (2026). https://doi.org/10.1021/acsomega.6c01866")
         doc.add_paragraph("아마이드 반응 대조에는 저자가 공개한 Cleaned Data.zip의 산·아민 구조를 사용했다. https://doi.org/10.5281/zenodo.17337589")
+        doc.add_paragraph("Abdelmoty I 외. Structural studies of reagents for peptide bond formation: Crystal and molecular structures of HBTU and HATU (1994). https://doi.org/10.1007/BF00126274")
+        doc.add_paragraph("표 7은 RDKit의 CalcExactMolWt와 2022 CODATA 양성자 질량을 사용했다. https://physics.nist.gov/cgi-bin/cuu/Value?arp")
         doc.add_paragraph("프로젝트 저장소: https://github.com/20251253-hub/hsd1-synthesis-report")
         doc.add_paragraph("후보 선정은 experiment/finalists.csv, 도구별 소스·버전은 experiment/model_manifest.json, 경로와 재고 대조는 experiment/결과요약.md에 연결돼 있다. 새 실행의 작성 모델과 입력 해시는 solar-run.md에 기록한다.")
     output=ROOT/"report"/("final.docx" if args.solar_text else "evidence-preview.docx")

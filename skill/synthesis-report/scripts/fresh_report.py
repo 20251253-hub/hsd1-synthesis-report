@@ -5,6 +5,7 @@ import csv
 from datetime import datetime, timezone
 import getpass
 import hashlib
+from itertools import groupby
 import json
 import os
 from pathlib import Path
@@ -124,12 +125,21 @@ def compact_evidence(work):
     novel = overlap["no_identical_training_input"]
     extension = read_json(work/"experiment/frontier/closed_tree.json")
     literature = read_json(work/"experiment/evaluation/amide-literature-check.json")
+    direct = next(c["steps"] for c in data["candidates"] if c["id"] == extension["id"])
+    az = data["test_metrics"]["DRFP-RF"]
+    counts = literature["counts"]
+    citations = {
+        "합성 경로": [f"직접 경로 {direct}단계", f"중간체 연결 경로 {len(extension['forward_reactions'])}단계"],
+        "반응 조건": [f"{literature['unique_reaction_ids']:,}건", f"같은 산 {counts['exact_acid']}건", f"같은 아민 {counts['exact_amine']}건"],
+        "수율과 한계": [f"전체 {overlap['test_rows']}건(MAE {az['test_mae_points']:.2f}%p, R² {az['test_r2']:.3f})",
+                     f"중복 {overlap['overlapping_test_rows']}건 제외 후 {novel['n_test']}건(MAE {novel['mae_points']:.2f}%p, R² {novel['r2']:.3f})"],
+    }
     return {"중심 후보": data["main_candidate"],"선정 기록": selections, "대표 경로와 재고 완결 탐색": [
                 {"후보":c["id"],"분류":"중심 후보" if c["id"]==data["main_candidate"] else "비교 후보",
                  "대표 경로의 총 단계 수":c["steps"],"시도 횟수":c["total_runs"],
                  "그중 재고 완결 경로가 한 개 이상 나온 횟수":c["solved_runs"]}
                 for c in data["candidates"]],
-            "중심 후보의 조건":conditions,"대표 경로의 보고 수율":"미확정",
+            "중심 후보의 조건":conditions,"대표 경로의 보고 수율":"미확정", "절별 정량 표기":citations,
             "별도 연결 경로":{"후보":extension["id"],"재고 밖 중간체":extension["missing_precursor"],
                          "연결 후 총 단계":len(extension["forward_reactions"])},
             "공개 아마이드 결합 자료 대조":{"문헌":literature["paper"],"자료":literature["source"],
@@ -216,6 +226,10 @@ def build(work, cache, replay, key=None):
             hashes.add(skill_digest(skill_text.replace("\n","\r\n")))
         if meta["skill_sha256"] not in hashes:
             raise ValueError("The published narrative was generated with a different skill")
+        rebuilt_input = work/"verified-evidence.json"
+        dump(rebuilt_input, compact_evidence(work))
+        if sha(rebuilt_input) != meta["evidence_sha256"]:
+            raise ValueError("Published Solar evidence differs from the rebuilt author input")
         shutil.copyfile(published/"solar-text.json",report/"solar-text.json")
     else:
         meta = generate(work,cache,key)
@@ -239,13 +253,58 @@ def build(work, cache, replay, key=None):
     return report
 
 
+def verify_comparisons(prose, evidence):
+    """Read labelled values in context, including common Korean particles and numeric formats."""
+    route = prose["합성 경로"]
+    extension = evidence["별도 연결 경로"]
+    comparator = extension["후보"]
+    direct = next(r["대표 경로의 총 단계 수"] for r in evidence["대표 경로와 재고 완결 탐색"] if r["후보"] == comparator)
+    comparison = route.partition(comparator)[2]
+    for label, steps in (("직접", direct), ("중간체", extension["연결 후 총 단계"])):
+        match = re.search(label + r"[^.!?]{0,100}?(\d+)\s*단계", comparison)
+        if not match or int(match[1]) != steps:
+            raise NarrativeError(f"Incorrect or missing {label} route length for {comparator}")
+
+    condition = prose["반응 조건"].replace(",", "")
+    proposed = [float(r["제안 온도"].split()[0]) for r in evidence["중심 후보의 조건"] if r["모델"] == "ASKCOS FP"]
+    reported = [float(v) for v in re.findall(r"(\d+(?:\.\d+)?)\s*K\b", condition, flags=re.ASCII)]
+    if reported != proposed:
+        raise NarrativeError("Report both ASKCOS temperatures in step order and Kelvin")
+    if re.search(r"Parrot(?:의|은|는|이|가|에서)?\s*(?:온도(?:는|가)?\s*)?(?:약\s*)?\d+(?:\.\d+)?\s*K", condition):
+        raise NarrativeError("Parrot does not return a temperature in this model configuration")
+    study = evidence["공개 아마이드 결합 자료 대조"]
+    if str(study["대조한 반응"]) not in condition or any(k not in condition for k in ("HATU","EDC")):
+        raise NarrativeError("Missing substrate comparison or coupling agents")
+    joint = re.search(r"산(?:과|·| 및)\s*(?:같은 |동일한 )?아민[^.!?\d]{0,20}?(\d+)\s*건", condition)
+    for role in ("산", "아민"):
+        own = re.search(r"(?:같은|동일한|일치한)\s*(?:카복실)?"+role+r"(?:은|는|도|이|가)?\s*(\d+)\s*건", condition)
+        count = own or joint
+        if not count or int(count[1]) != study["같은 "+role]:
+            raise NarrativeError(f"Incorrect exact-match count for {role}")
+
+    az = next(row for row in evidence["공개 시험 분할"] if row["모델"] == "DRFP-RF")
+    overlap = evidence["DRFP-RF AZ 분할 1 중복 제외"]
+    az_text = prose["수율과 한계"].partition("DRFP")[2].replace(",", "")
+    for label, expected in ((r"MAE|평균\s*절대\s*오차", [az["MAE (%p)"], overlap["잔여 MAE (%p)"]]),
+                            (r"R²|R\^2|결정계수", [az["결정계수"], overlap["잔여 결정계수"]])):
+        values = re.findall(r"(?:"+label+r")(?:는|은|가|이|값|:|\s)*([−-]?\d+(?:\.\d+)?)", az_text)
+        distinct_runs = [v for v, _ in groupby(float(x.replace("−","-")) for x in values)]
+        if distinct_runs != expected:
+            raise NarrativeError(f"Incorrect full or overlap-excluded DRFP {label}")
+    counts = [int(x) for x in re.findall(r"(\d+)\s*(?:개|건|행|반응)",az_text)]
+    target = [overlap["전체 시험 행"],overlap["학습에 쓰인 train·valid 입력과 동일한 시험 행"],overlap["잔여 행"]]
+    relevant = [n for n in counts if n in target]
+    if [n for n, _ in groupby(relevant)] != target:
+        raise NarrativeError("Incorrect full, excluded or retained test counts")
+
+
 def verify_documents(report):
     pages = PdfReader(report/"final.pdf").pages
     page_text = [p.extract_text() or "" for p in pages]
     if not 1 <= len(pages) <= 20 or any(not text.strip() for text in page_text):
         raise ValueError("Invalid PDF length or empty page")
     doc = Document(report/"final.docx")
-    if len(doc.inline_shapes) != 3 or len(doc.tables) < 4:
+    if len(doc.inline_shapes) != 3 or len(doc.tables) != 8:
         raise ValueError("Missing report structures or tables")
     compact = lambda text: "".join(text.split())
     full_text = compact("".join(page_text))
@@ -267,25 +326,7 @@ def verify_documents(report):
     body = " ".join(prose.values())
     # Check each comparison in its own paragraph before accepting a new submission.
     evidence = compact_evidence(report.parent)
-    comparator = evidence["별도 연결 경로"]
-    direct = next(row["대표 경로의 총 단계 수"] for row in evidence["대표 경로와 재고 완결 탐색"]
-                  if row["후보"] == comparator["후보"])
-    if (comparator["후보"] not in route or "중간체" not in route or
-            any(f"{n}단계" not in compact(route) for n in (direct, comparator["연결 후 총 단계"]))):
-        raise NarrativeError("Missing direct and extended routes for the comparator")
-    condition = prose["반응 조건"].replace(",", "")
-    literature = evidence["공개 아마이드 결합 자료 대조"]
-    no_match = re.search(r"0\s*(?:건|개|회)|없|일치하지 않|찾지 못|발견되지 않", condition)
-    if (not no_match or any(term not in condition for term in
-            (str(literature["대조한 반응"]), "HATU", "EDC", "산", "아민"))):
-        raise NarrativeError("Missing substrate coverage for the two coupling conditions")
-    overlap = evidence["DRFP-RF AZ 분할 1 중복 제외"]
-    az = next(row for row in evidence["공개 시험 분할"] if row["모델"] == "DRFP-RF")
-    values = (overlap["전체 시험 행"], overlap["학습에 쓰인 train·valid 입력과 동일한 시험 행"],
-              overlap["잔여 행"], overlap["잔여 MAE (%p)"], overlap["잔여 결정계수"], az["MAE (%p)"], az["결정계수"])
-    numbers = {float(n) for n in re.findall(r"\d+(?:\.\d+)?", prose["수율과 한계"].replace(",", ""))}
-    if not numbers.issuperset(values):
-        raise NarrativeError("Missing full and overlap-excluded DRFP results")
+    verify_comparisons(prose, evidence)
     if re.search(r"\b(?:true|false|null)\b|(?:herg_risk_flag|low_similarity_flag|selected_model)",body,re.I):
         raise NarrativeError("Internal data representation leaked into the report narrative")
     if re.search(r"(?:결합|도킹)\s*점수[가도는]?[^.]{0,15}높",prose["선정 근거"]):

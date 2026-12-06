@@ -1,0 +1,19 @@
+{
+  "source": "https://doi.org/10.5281/zenodo.17337589",
+  "reference": "https://doi.org/10.1007/BF00126274",
+  "field": "Coupling Agent",
+  "exact_name": "HATU",
+  "records": [
+    {
+      "reaction_id": "ord-80b06cc6976c44daa10c3fd64ff836d7",
+      "smiles": "CN(C)C(=[N+](C)C)N1C2=C(N=CC=C2)[N+](=N1)[O-].F[P-](F)(F)(F)(F)F"
+    },
+    {
+      "reaction_id": "ord-e7d0eca2831343e0b3c250c0fe4949ca",
+      "smiles": "CN(C)C(=[N+](C)C)N1C2=C(N=CC=C2)[N+](=N1)[O-].F[P-](F)(F)(F)(F)F"
+    }
+  ],
+  "model_smiles": "CN(C)C(On1nnc2cccnc21)=[N+](C)C.F[P-](F)(F)(F)(F)F",
+  "model_inchikey": "JNWBBCNCSMBKNE-UHFFFAOYSA-N",
+  "literature_inchikey": "FKBFHOSFPRWJNV-UHFFFAOYSA-N"
+}
