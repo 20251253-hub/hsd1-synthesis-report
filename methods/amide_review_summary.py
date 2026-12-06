@@ -80,6 +80,13 @@ def report(root,plan,state,stamp=None):
                 comparisons.append({"phase":phase["label"],"design":DESIGNS[design],"seeds":len(matched),
                     "median_delta":median(matched),"min_delta":min(matched),"max_delta":max(matched),
                     "higher_error":sum(delta>0 for delta in matched)})
+    if not stamp and state == "최종 검증 완료":
+        if len(records) != total:
+            raise ValueError("Cannot finalize an incomplete campaign")
+        # Date the result set by its last completed fit across independent audits.
+        stamp = max(datetime.fromisoformat(read(path)["finished"])
+                    for phase in plan["phases"]
+                    for path in (root / phase["name"]).glob("r*-t*-*.json")).isoformat()
     stamp=stamp or datetime.now().astimezone().isoformat(timespec="seconds")
     summary={"updated_at":stamp,"completed":len(records),"planned":total,"state":state,
              "results":rows,"matched_controls":comparisons}

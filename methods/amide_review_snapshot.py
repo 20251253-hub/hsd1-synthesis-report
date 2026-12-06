@@ -19,6 +19,8 @@ def digest(path):
 def rebuild(base, verify=True):
     data = base / "data"
     if not data.exists():
+        data = base / "experiment/amide_holdouts"
+    if not data.exists():
         data = base / "experiment/amide_holdout_preview"
     snapshot = read(data / "snapshot.json")
     plan = snapshot["plan"]

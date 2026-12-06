@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "archive_sha256": "d947bc622cb603505b67dfc1eb48219b34b457f2a2a9686776e6cb3c0804d78a",
+  "design": "row",
+  "seed": 12069,
+  "radius": 2,
+  "row_policy": "unique_record",
+  "trees": 192,
+  "n_train": 2100,
+  "n_test": 526,
+  "test_ids_sha256": "21660b6c93930240d3a523d927c0e64992f5369d11226c8dda741fbeb60cfce1",
+  "overlap": {
+    "acid": 287,
+    "amine": 357,
+    "pair": 33,
+    "acid_scaffold": 444,
+    "amine_scaffold": 467
+  },
+  "training_mean": {
+    "mae": 21.008267233387652,
+    "r2": -0.0007668141738936818
+  },
+  "training_median": {
+    "mae": 20.96880228136882,
+    "r2": -2.1511914592098336e-05
+  },
+  "substrates": {
+    "mae": 18.124408879166104,
+    "r2": 0.1541379504055711
+  },
+  "with_conditions": {
+    "mae": 18.113929216770476,
+    "r2": 0.14951919326259366
+  },
+  "reagent": {
+    "accuracy": 0.6692015209125475,
+    "majority_accuracy": 0.279467680608365,
+    "macro_recall": 0.5043612697188886,
+    "unseen_label_rows": 0
+  },
+  "finished": "2026-12-06T12:07:38+09:00"
+}

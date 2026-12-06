@@ -63,6 +63,16 @@ def main(root):
             if p["phase"]==phase:
                 doc.add_paragraph(f'{p["design"]} 분할에서 기록 조건을 포함한 모델의 MAE는 대조군 대비 중앙값 {p["median_delta"]:+.2f}%p 차이가 났다. {p["seeds"]}개 짝 중 {p["higher_error"]}개에서 오차가 더 컸고, 차이의 범위는 {p["min_delta"]:+.2f}~{p["max_delta"]:+.2f}%p였다.')
     doc.add_heading("해석과 출처",1)
+    if complete:
+        doc.add_heading("새 기질에서 오차가 커지는 경향은 얼마나 일관적인가?",2)
+        pairs = [p for p in summary["matched_controls"] if p["design"] == "두 기질 모두 미관측"]
+        grid(doc,["자료와 지문 설정","MAE 차이 중앙값 (%p)","오차가 더 컸던 반복"],[
+            [p["phase"], f'{p["median_delta"]:+.2f}', f'{p["higher_error"]} / {p["seeds"]}'] for p in pairs])
+        doc.add_paragraph("각 값은 같은 시험 행을 쓴 두 모델의 오차를 먼저 뺀 뒤, 반복별 차이의 중앙값을 구한 결과다. 양수이면 산과 아민을 모두 가린 모델의 오차가 더 크다. 설정마다 반복 수가 다르고 일부 시드를 공유하므로 네 행을 독립 실험처럼 합산할 수 없다.")
+        raw = first.get("두 기질 모두 미관측")
+        control = first.get("두 기질 대조군")
+        if raw and control:
+            doc.add_paragraph(f'원자료에서 기질만으로 문헌에 기록된 축합제를 맞힌 비율은 두 기질을 가렸을 때 {raw["reagent_accuracy"]:.1%}, 대조군에서 {control["reagent_accuracy"]:.1%}였다. 가린 집합의 최빈 시약 기준선은 {raw["majority_accuracy"]:.1%}였다. 문헌의 선택을 일부 예측할 수 있어도, 중심 후보에서 어느 축합제가 더 높은 분리 수율을 주는지는 같은 기질로 확인해야 한다.')
     doc.add_paragraph("기질이 달라지면서 관측 조건과 수율 분포도 함께 달라질 수 있다. 이 결과는 공개 자료에 대한 새 모델의 검증이다. ASKCOS 또는 Parrot 자체의 정확도, 중심 후보의 실험 수율, 사람 효소에 대한 억제 활성은 별도 측정이 필요하다.")
     doc.add_paragraph("연구 자료 및 원논문  https://doi.org/10.5281/zenodo.17337589  ·  https://doi.org/10.1021/acsomega.6c01866")
     with TemporaryDirectory(dir=root) as tmp:

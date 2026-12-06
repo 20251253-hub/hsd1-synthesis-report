@@ -2,7 +2,9 @@
 
 이 연구 브랜치에서는 아마이드 반응의 산과 아민이 학습 자료에 없을 때 생기는 성능 변화를 조사한다. [후속 실험 설계·재실행 방법](methods/amide_holdouts.md) · [6쪽 제출본을 만든 버전](https://github.com/20251253-hub/hsd1-synthesis-report/tree/367cdbc8378673f5b0ee8b8ae6491d4f805b6f40)
 
-Windows x64에서 `run-report.cmd -AmideReview`를 실행하면 첫 정식 시드 12060의 8개 분할 기록으로 후속 부록을 재생성한다. 첫 실행에는 인터넷 연결이 필요하다. 새로 만든 DOCX·PDF·CSV·JSON 네 파일은 `runs/amide-*`에 저장되며 배포 시의 SHA-256과 자동으로 대조한다. 전체 448회 중 한 시드의 중간 결과다.
+**교수자 재현** · Windows x64에서 이 브랜치의 ZIP을 풀고 **`reproduce-all.cmd`를 한 번 더블클릭**한다. 첫 실행에는 인터넷 연결이 필요하다. 개인 API 키 없이 본문을 저장된 실험과 작성 기록에서 재생성하고, 후속 부록은 448개 분할 기록에서 다시 집계한다. 새 출력은 `runs/` 아래에 저장되며 본문의 PDF·Word 및 근거 파일 9개, 부록의 PDF·Word·CSV·JSON을 배포본 해시와 대조한다. 모델 재학습 절차는 [후속 실험 방법](methods/amide_holdouts.md)에 있다.
+
+[후속 부록 PDF](report/amide-review/amide-holdouts.pdf) · [Word](report/amide-review/amide-holdouts.docx) · [448개 분할의 점수 CSV](report/amide-review/split_metrics.csv)
 
 AI 유기합성학 기말 프로젝트. 중심 후보 CHEMBL4909099에서 아마이드 형성과 Boc 제거로 이어지는 2단계 경로를 검토하고 두 비교 후보의 결과를 함께 제시한다. 공간을 많이 차지하는 모델 환경은 외부 저장소로 참조한다.
 

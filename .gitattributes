@@ -1,6 +1,7 @@
 * text=auto
 experiment/** -text
 report/tables/*.csv -text
+report/amide-review/*.csv -text
 report/solar-text.json -text
 report/evidence.json -text
 report/structure_check.json -text
