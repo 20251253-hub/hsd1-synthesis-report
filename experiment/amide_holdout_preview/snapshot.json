@@ -1,0 +1,58 @@
+{
+  "plan": {
+    "archive_sha256": "d947bc622cb603505b67dfc1eb48219b34b457f2a2a9686776e6cb3c0804d78a",
+    "phases": [
+      {
+        "name": "primary",
+        "label": "원자료 · 반경 2",
+        "start_seed": 12060,
+        "seeds": 24,
+        "radius": 2,
+        "policy": "all",
+        "available": "2026-12-06T11:50:00+09:00"
+      },
+      {
+        "name": "unique",
+        "label": "동일 기록 통합",
+        "start_seed": 12060,
+        "seeds": 16,
+        "radius": 2,
+        "policy": "unique_record",
+        "available": "2026-12-06T11:50:00+09:00"
+      },
+      {
+        "name": "radius3",
+        "label": "지문 반경 민감도",
+        "start_seed": 12060,
+        "seeds": 8,
+        "radius": 3,
+        "policy": "all",
+        "available": "2026-12-06T18:00:00+09:00"
+      },
+      {
+        "name": "confirmation",
+        "label": "사전 지정 추가 시드",
+        "start_seed": 15060,
+        "seeds": 8,
+        "radius": 2,
+        "policy": "unique_record",
+        "available": "2026-12-07T00:05:00+09:00"
+      }
+    ],
+    "trees": 192
+  },
+  "as_of": "2026-12-06T11:54:58+09:00",
+  "state": "중간 집계",
+  "completed": 8,
+  "inputs": {
+    "primary/inputs-r2.json": "0f44ddce1b73d83f353fb11b7e8bcbe6c6e1c1e30d50bd26c39be804544c61f2",
+    "primary/r2-t192-12060-acid.json": "de80c8ae2d0e3720ac3ef5cd620fe05d859dab56c152487f6226db7266f25b62",
+    "primary/r2-t192-12060-amine.json": "fbdf9d11890c56698407882c41b10f1ce477d572dae5d18b7d772b4ac8b0f540",
+    "primary/r2-t192-12060-both.json": "a65eadedb44945e3300d4c5d221aabee1085377fffb257ed2602e443937d4b72",
+    "primary/r2-t192-12060-both_matched.json": "fde408b78876d11f1fdf6b3cae0b53a23e6653728bc88c6f614dd3875630c5c1",
+    "primary/r2-t192-12060-both_scaffold.json": "4b5512551a25aa45bf569ac69c47ca527c8ed51e0165d017b62a3151c29b4dee",
+    "primary/r2-t192-12060-pair.json": "4d6ec221ff0732739576e52c5fab3c8189ec591e85dd093eb1956106f0510a5c",
+    "primary/r2-t192-12060-row.json": "b32335867b8bb925f936861af4e0024f275641aede6a4336bc91ece1ef817765",
+    "primary/r2-t192-12060-scaffold_matched.json": "02d34cd1daab68a08d02a78647284a7314eb2cde730f9dbf1dd61fd972a2e706"
+  }
+}

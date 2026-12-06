@@ -1,4 +1,4 @@
-param([switch]$Replay)
+param([switch]$Replay, [switch]$AmideReview)
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '../../..')).Path
 $cache = if ($env:REPORT_TOOLS_DIR) { $env:REPORT_TOOLS_DIR } else { Join-Path $env:LOCALAPPDATA 'hsd1-report-tools' }
@@ -39,6 +39,7 @@ $runner = Join-Path $PSScriptRoot 'fresh_report.py'
 $deps = Join-Path $PSScriptRoot 'report-requirements.txt'
 [string[]]$argsForRunner = @()
 if ($Replay) { $argsForRunner = @('--replay') }
+if ($AmideReview) { $runner = Join-Path $root 'methods/amide_review_snapshot.py' }
 Set-Location -LiteralPath $root
 Write-Host 'Checking pinned Python and report packages...'
 $dependencyId = (Get-FileHash -LiteralPath $deps -Algorithm SHA256).Hash.Substring(0,12)

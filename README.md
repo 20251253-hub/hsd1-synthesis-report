@@ -1,5 +1,9 @@
 # 특발성 두개내압 항진증의 11β-HSD1 억제 후보 3종에 대한 합성 가능성 평가
 
+이 연구 브랜치에서는 아마이드 반응의 산과 아민이 학습 자료에 없을 때 생기는 성능 변화를 조사한다. [후속 실험 설계·재실행 방법](methods/amide_holdouts.md) · [6쪽 제출본을 만든 버전](https://github.com/20251253-hub/hsd1-synthesis-report/tree/367cdbc8378673f5b0ee8b8ae6491d4f805b6f40)
+
+Windows x64에서 `run-report.cmd -AmideReview`를 실행하면 첫 정식 시드 12060의 8개 분할 기록으로 후속 부록을 재생성한다. 첫 실행에는 인터넷 연결이 필요하다. 새로 만든 DOCX·PDF·CSV·JSON 네 파일은 `runs/amide-*`에 저장되며 배포 시의 SHA-256과 자동으로 대조한다. 전체 448회 중 한 시드의 중간 결과다.
+
 AI 유기합성학 기말 프로젝트. 중심 후보 CHEMBL4909099에서 아마이드 형성과 Boc 제거로 이어지는 2단계 경로를 검토하고 두 비교 후보의 결과를 함께 제시한다. 공간을 많이 차지하는 모델 환경은 외부 저장소로 참조한다.
 
 - [제출용 보고서 PDF](report/final.pdf) · [Word 파일](report/final.docx) · [Solar Pro 4 생성 기록](report/solar-run.md)
