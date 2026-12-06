@@ -1,6 +1,6 @@
 {
-  "verified_at": "2026-12-06T11:40:28+09:00",
-  "tested_code_commit": "895ca54059788fdc53ebfdbb2baef35343ea554a",
+  "verified_at": "2026-12-06T11:43:59+09:00",
+  "tested_code_commit": "3ead0c397d5c3a2519eb2e7968c12c70f0a5da7f",
   "environment": "Same Windows x64 host. Fresh authoring with only experiment, skill and launcher. Separate empty tools cache for no-key submission replay, system-only PATH.",
   "release": {
     "pdf_sha256": "ff98acaa3f171b7d64722c4ef0b1b991a027a0949c4dd0275cfe39d33bfbf249",
@@ -121,13 +121,14 @@
     "hatu_named_records_checked": 2,
     "rerun_drfp_splits": 10,
     "rerun_drfp_coverage_max_abs_delta": 3.552713678800501e-15,
-    "narrative_negative_fixtures_rejected": 9,
+    "narrative_negative_fixtures_rejected": 11,
     "previous_false_acceptances_retested_in_rendered_documents": [
       "route lengths",
       "full and filtered MAE",
       "full and filtered R2",
       "excluded and retained test counts"
     ],
-    "tampered_solar_input_hash_rejected": true
+    "tampered_solar_input_hash_rejected": true,
+    "additional_independent_solar_session": "ses_db6c45671fferqccrY04dpeDgs"
   }
 }
