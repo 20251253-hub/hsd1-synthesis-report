@@ -289,7 +289,7 @@ def verify_comparisons(prose, evidence):
                             (r"R²|R\^2|결정계수", [az["결정계수"], overlap["잔여 결정계수"]])):
         values = re.findall(r"(?:"+label+r")(?:는|은|가|이|값|:|\s)*([−-]?\d+(?:\.\d+)?)", az_text)
         distinct_runs = [v for v, _ in groupby(float(x.replace("−","-")) for x in values)]
-        if distinct_runs != expected:
+        if not distinct_runs or distinct_runs != expected * (len(distinct_runs) // 2):
             raise NarrativeError(f"Incorrect full or overlap-excluded DRFP {label}")
     counts = [int(x) for x in re.findall(r"(\d+)\s*(?:개|건|행|반응)",az_text)]
     target = [overlap["전체 시험 행"],overlap["학습에 쓰인 train·valid 입력과 동일한 시험 행"],overlap["잔여 행"]]

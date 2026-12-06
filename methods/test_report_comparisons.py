@@ -24,6 +24,8 @@ class ReportComparisons(unittest.TestCase):
         verify_comparisons({**self.prose, "반응 조건":grouped}, self.evidence)
         repeated = self.prose["수율과 한계"].replace("중복 74건", "전체 225건의 MAE는 20.80%p, R²는 0.232였다. 중복 74건")
         verify_comparisons({**self.prose, "수율과 한계":repeated}, self.evidence)
+        repeated += " 전체 집단은 MAE 20.80%p, R² 0.232였고 잔여 집단은 MAE 22.88%p, R² 0.103이었다."
+        verify_comparisons({**self.prose, "수율과 한계":repeated}, self.evidence)
 
     def test_wrong_associations(self):
         for section, a, b in [
