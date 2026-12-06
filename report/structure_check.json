@@ -5,17 +5,23 @@
       "C11H9NO2",
       "C12H22N2O2"
     ],
+    "neutral_exact_mass": 395.2208917880001,
+    "protonated_mz": 396.228168254579,
     "product_formula": "C23H29N3O3",
     "reactants_minus_product": {
       "O": 1,
       "H": 2
-    }
+    },
+    "acid_smiles": "O=C(O)Cc1ccc2cccnc2c1",
+    "protected_amine_smiles": "CC(C)(C)OC(=O)N[C@H]1CNCC12CCC2"
   },
   {
     "step": 2,
     "reactant_formulas": [
       "C23H29N3O3"
     ],
+    "neutral_exact_mass": 295.168462292,
+    "protonated_mz": 296.1757387585789,
     "product_formula": "C18H21N3O",
     "reactants_minus_product": {
       "C": 5,

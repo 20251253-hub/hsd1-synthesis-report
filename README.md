@@ -20,13 +20,15 @@ Windows 10/11 x64에서 ZIP을 풀거나 저장소를 복제한 후 **`run-repor
 
 API 키 없이 제출 당시 결과만 재현할 때는 `run-report.cmd -Replay`를 실행한다. 이 모드의 결과는 `runs/<실행>/final.pdf`에 저장된다.
 
-12월 6일 제출본은 PDF와 Word 모두 5쪽이며 표 6개, 그림 3개를 담았다. PDF 2쪽은 비교 후보의 직접 경로와 중간체를 연결한 경로를, 3쪽은 공개 아마이드 반응 3,884건에서 두 기질을 대조한 결과를 설명한다. 4쪽은 학습에 쓰인 입력과 동일한 시험 행 74개를 제외했을 때 수율 예측 오차가 어떻게 달라지는지 보여준다. [문헌 기질 대조 기록](experiment/evaluation/amide-literature-check.json) · [수율 시험 분할 원자료](experiment/evaluation/coverage.json)
+12월 6일 제출본은 PDF와 Word 모두 6쪽이며 표 8개, 그림 3개를 담았다. 2쪽은 비교 후보의 직접·연결 경로를, 3쪽은 공개 아마이드 반응 3,884건에서 두 기질을 대조한 결과를 설명한다. 4쪽은 중복 입력을 제외한 수율 오차와 10개 분할의 단순 평균 기준선을 비교한다. 5쪽은 출발물질별 대체 경로 수, Boc 제거 전후의 이론 질량, HATU 이름으로 기록된 두 구조를 다룬다. [문헌 기질 대조](experiment/evaluation/amide-literature-check.json) · [HATU 원자료 레코드](experiment/evaluation/hatu-literature.json) · [수율 시험 분할](experiment/evaluation/coverage.json)
 
-기존 보고서를 제외한 복사본에서 새 Solar 세션으로 작성한 후 같은 Windows PC에서 빈 도구 캐시로 제출본을 복원했다. 복원된 PDF와 DOCX는 각각 제출본과 바이트까지 일치했다. 원본으로부터 다시 생성한 검산 JSON 2개, CSV 4개, 그림 3개도 이전 제출본과 일치했다. [파일별 SHA-256](report/verification.json)
+기존 보고서를 제외한 복사본에서 새 Solar 세션으로 작성한 후 같은 Windows PC에서 빈 도구 캐시로 제출본을 복원했다. 재생성된 검산 JSON 2개, CSV 4개, 그림 3개, PDF 및 DOCX는 이 제출본의 파일과 각각 바이트까지 일치했다. [파일별 SHA-256](report/verification.json)
 
 [독립 재실행 검증 결과](reproducibility.json)에는 사용한 코드 버전, 새 Solar 세션, 한글 경로·오프라인 재현, 원본 모델과의 수치 비교가 담겨 있다. 세 후보의 대표 7단계에서 두 조건 모델의 1순위가 다시 일치했다. 대안 반응 29개의 Parrot 순위를 대조하려면 [원래의 6개 묶음](experiment/branch_review)과 [29개를 한꺼번에 입력한 결과](experiment/parrot_batch_check)를 함께 본다.
 
 ### 개별 검산 명령
+
+문헌 대조를 독립적으로 확인하려면 [저자 공개 ZIP](https://doi.org/10.5281/zenodo.17337589)을 받은 뒤 RDKit이 설치된 Python에서 `python methods/check_amide_substrates.py "<받은 ZIP 경로>"`를 실행한다. 아카이브와 내부 데이터의 해시를 확인하고 산·아민 및 HATU 기록을 원본 CSV에서 다시 집계한다. 스킬의 수치 서술 검사는 보고서 환경에서 `python methods/test_report_comparisons.py`로 실행할 수 있다.
 
 아래 명령은 Windows x64 저장소 루트에서 Python 3.11로 개별 실행할 때 사용한다. 경로 검산은 표준 라이브러리로 수행한다. 문서와 구조 그림을 함께 만들 때는 고정 버전 패키지 목록을 사용한다.
 

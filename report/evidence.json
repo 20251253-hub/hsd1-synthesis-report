@@ -94,6 +94,16 @@
       "distinct_solved_reaction_sets": 4
     }
   },
+  "main_stock_alternatives": {
+    "O=C(O)Cc1ccc2cccnc2c1": {
+      "avoiding": 0,
+      "shortest": null
+    },
+    "CC(C)(C)OC(=O)N[C@H]1CNCC12CCC2": {
+      "avoiding": 22,
+      "shortest": 2
+    }
+  },
   "additional_steps_by_batch": [
     6,
     6,
