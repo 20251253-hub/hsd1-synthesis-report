@@ -157,7 +157,7 @@ def compact_evidence(work):
                           "결정계수":round(v["test_r2"],3)} for k,v in data["test_metrics"].items()]}
 
 
-def generate(work, cache, key):
+def generate(work, cache, key, feedback=None):
     exe = prepare_opencode(cache)
     # The model sees only the current skill and verified inputs, never a previous report or session.
     agent = work / "author"
@@ -180,7 +180,11 @@ def generate(work, cache, key):
                XDG_STATE_HOME=str(agent/"state"), XDG_CACHE_HOME=str(cache/"opencode-cache"))
     # Give the text directly to the provider; an attachment may require a file-reading tool.
     prompt = ("다음은 이번 독립 실행에서 검산한 실험 자료다. 기말 보고서에 들어갈 네 절을 작성해 "
-              "JSON 객체 하나로 반환하라.\n\n"+evidence.read_text(encoding="utf-8"))
+              "JSON 객체 하나로 반환하라.\n\n"+evidence.read_text(encoding="utf-8")+
+              "\n각 절의 결론을 쓰기 전에 ‘절별 정량 표기’의 비교 대상·건수·측정값을 빠짐없이 짝지어라. "
+              "1단계 조건은 모델 이름을 먼저 쓰고 그 모델의 시약과 용매를 이어서 설명하라.")
+    if feedback:
+        prompt += "\n이전 독립 생성에서 검산에 실패한 항목은 다음과 같다. 이번에는 원자료로 이 항목을 확인하라. "+feedback
     result = subprocess.run([str(exe),"run","--format","json","--model",MODEL,"--agent","report-author","--",prompt],
                             cwd=agent,env=env,capture_output=True,encoding="utf-8",timeout=360)
     events = [json.loads(line) for line in result.stdout.splitlines() if line.strip().startswith("{")]
@@ -207,7 +211,7 @@ def generate(work, cache, key):
             "narrative_sha256":sha(narrative),"token_usage":usage}
 
 
-def build(work, cache, replay, key=None):
+def build(work, cache, replay, key=None, feedback=None):
     shutil.copytree(ROOT/"experiment",work/"experiment")
     shutil.copytree(ROOT/SKILL,work/SKILL,ignore=shutil.ignore_patterns("__pycache__","*.pyc"))
     report = work/"report"
@@ -232,7 +236,7 @@ def build(work, cache, replay, key=None):
             raise ValueError("Published Solar evidence differs from the rebuilt author input")
         shutil.copyfile(published/"solar-text.json",report/"solar-text.json")
     else:
-        meta = generate(work,cache,key)
+        meta = generate(work,cache,key,feedback)
     dump(report/"solar-run.json",meta)
     record = (f"# Solar Pro 4 작성 기록\n\n- 제공자: {meta['provider']}\n- 모델: `{meta['model']}`"
               f"\n- OpenCode: {meta['opencode_version']}\n- 생성 시각(UTC): {meta['finished_utc']}"
@@ -266,7 +270,20 @@ def verify_comparisons(prose, evidence):
             raise NarrativeError(f"Incorrect or missing {label} route length for {comparator}")
 
     condition = prose["반응 조건"].replace(",", "")
-    proposed = [float(r["제안 온도"].split()[0]) for r in evidence["중심 후보의 조건"] if r["모델"] == "ASKCOS FP"]
+    proposals = evidence["중심 후보의 조건"]
+    first_phase = re.split(r"2\s*단계", condition, maxsplit=1)[0]
+    mentions = list(re.finditer(r"ASKCOS(?:\s*FP)?|Parrot", first_phase, flags=re.I))
+    descriptions = {"ASKCOS FP": [], "Parrot": []}
+    for index, match in enumerate(mentions):
+        end = mentions[index + 1].start() if index + 1 < len(mentions) else len(first_phase)
+        model = "Parrot" if match[0].lower() == "parrot" else "ASKCOS FP"
+        descriptions[model].append(first_phase[match.end():end].lower().replace("dcm", "디클로로메탄"))
+    for row in proposals:
+        if row["단계"] == "1" and not any(
+                all(term.lower() in description for term in row["1순위"])
+                for description in descriptions[row["모델"]]):
+            raise NarrativeError(f"Check the first-step reagent and solvent assignment for {row['모델']}")
+    proposed = [float(r["제안 온도"].split()[0]) for r in proposals if r["모델"] == "ASKCOS FP"]
     reported = [float(v) for v in re.findall(r"(\d+(?:\.\d+)?)\s*K\b", condition, flags=re.ASCII)]
     if reported != proposed:
         raise NarrativeError("Report both ASKCOS temperatures in step order and Kelvin")
@@ -294,7 +311,10 @@ def verify_comparisons(prose, evidence):
     counts = [int(x) for x in re.findall(r"(\d+)\s*(?:개|건|행|반응)",az_text)]
     target = [overlap["전체 시험 행"],overlap["학습에 쓰인 train·valid 입력과 동일한 시험 행"],overlap["잔여 행"]]
     relevant = [n for n in counts if n in target]
-    if [n for n, _ in groupby(relevant)] != target:
+    labelled = [int(x) for x in re.findall(r"잔여(?:\s*시험)?(?:\s*행)?\s*(\d+)\s*(?:개|건|행)",az_text)]
+    excluded = [int(x) for x in re.findall(r"(\d+)\s*(?:개|건|행)(?:을|를)?\s*제외",az_text)]
+    if ([n for n, _ in groupby(relevant)][:3] != target or
+            any(n != target[2] for n in labelled) or any(n != target[1] for n in excluded)):
         raise NarrativeError("Incorrect full, excluded or retained test counts")
 
 
@@ -377,11 +397,12 @@ def main():
     result = runs/stamp
     with TemporaryDirectory(dir=runs) as stage:
         staged = Path(stage)/"report"
+        feedback = None
         for attempt in (1,2):
             with TemporaryDirectory(prefix="hsd1-fresh-") as temp:
                 work = Path(temp)
                 try:
-                    report = build(work,cache,replay,key)
+                    report = build(work,cache,replay,key,feedback)
                 except NarrativeError as error:
                     if (work/"report/solar-text.json").is_file():
                         diagnosis = runs/f"incomplete-{stamp}-{attempt}"
@@ -389,6 +410,7 @@ def main():
                         print(f"Unverified draft: {diagnosis}",file=sys.stderr)
                     if replay or attempt == 2:
                         raise
+                    feedback = str(error)
                     print(f"{error}. Generating once more in an empty workspace.",flush=True)
                     continue
                 shutil.copytree(report,staged)
