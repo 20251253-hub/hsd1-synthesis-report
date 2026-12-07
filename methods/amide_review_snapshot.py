@@ -17,11 +17,12 @@ def digest(path):
 
 
 def rebuild(base, verify=True):
-    data = base / "data"
-    if not data.exists():
-        data = base / "experiment/amide_holdouts"
-    if not data.exists():
-        data = base / "experiment/amide_holdout_preview"
+    # The standalone supplement bundles its snapshot in data/. The submission
+    # repository records the full study under experiment/amide_holdouts/.
+    submission = (base / "reproduce-all.cmd").is_file() or (base / "experiment").is_dir()
+    data = base / "experiment/amide_holdouts" if submission else base / "data"
+    if not (data / "snapshot.json").is_file():
+        raise FileNotFoundError(f"Missing study snapshot: {data / 'snapshot.json'}")
     snapshot = read(data / "snapshot.json")
     plan = snapshot["plan"]
     files = {p.relative_to(data).as_posix(): p for p in data.glob("*/*.json")}
@@ -38,6 +39,8 @@ def rebuild(base, verify=True):
     summary = report(output, plan, snapshot["state"], snapshot["as_of"])
     if summary["completed"] != snapshot["completed"]:
         raise ValueError("Unexpected number of validated splits")
+    if submission and summary["completed"] != summary["planned"]:
+        raise ValueError(f"Incomplete submission: {summary['completed']} of {summary['planned']} splits")
     render(output)
     hashes = {name: digest(output / name) for name in OUTPUTS}
     if verify and hashes != read(data / "expected.json"):
