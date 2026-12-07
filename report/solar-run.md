@@ -3,8 +3,10 @@
 - 제공자: Upstage Console
 - 모델: `upstage/solar-pro4`
 - OpenCode: 1.19.6
-- 생성 시각(UTC): 2026-12-06T02:37:03+00:00
-- 세션: `ses_db6c9e500ffewnVeUfDYga6GVu`
-- 스킬 SHA-256: `8b47e40c6c69cb381473992aba2b452af4acd8e3617b3eca65c4fd02598cd128`
-- 검산 입력 SHA-256: `40e8daa205a531dc6241ace9ebe351634e8abd3b0c45fd782325f6b137eb75da`
-- 본문 SHA-256: `8c5eb91d57eba8987f7d2109a48fef543de763e2cbaa91f44cb6e4e53f7b6e30`
+- 생성 시각(UTC): 2026-12-07T13:45:29+00:00
+- 세션: `ses_daf3f9478ffeDiM7PwjzF0me4R`
+- 스킬 SHA-256: `684df8617d3d2ae232cf8449d76430373d9c864043e653b88dd179f40dad22db`
+- 검산 입력 SHA-256: `f5a21beff193b8d54ba4e32d62d704a85e3722c2339db493f4372ebc419eaae3`
+- 본문 SHA-256: `12b2f5ecdab2d298c1608df2f8113d461a31e39c0861fb0f671519ab8093ae9c`
+- Solar가 호출한 Python 검산 도구: study_verify (call_da6c11defb8649379e1ddb9c)
+- 동일 Solar 세션의 최종 근거 범위 검토(UTC): 2026-12-07T13:48:58+00:00 · authoring/scope-response.json

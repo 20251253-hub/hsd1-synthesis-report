@@ -27,6 +27,15 @@ class ReportComparisons(unittest.TestCase):
         repeated += " 전체 225건은 MAE 20.80%p, R² 0.232였고 잔여 151건은 MAE 22.88%p, R² 0.103이었다."
         verify_comparisons({**self.prose, "수율과 한계":repeated}, self.evidence)
 
+    def test_other_benchmark_between_two_drfp_statements(self):
+        extra = (" Yield-BERT는 별도 자료 1,188건에서 MAE 4.23%p, 결정계수 0.949였다. "
+                 "DRFP-RF의 전체 225건은 MAE 20.80%p, R² 0.232였다.")
+        report = {**self.prose, "수율과 한계": self.prose["수율과 한계"] + extra}
+        verify_comparisons(report, self.evidence)
+        report["수율과 한계"] = self.prose["수율과 한계"] + extra.replace("20.80","22.88")
+        with self.assertRaises(NarrativeError):
+            verify_comparisons(report, self.evidence)
+
     def test_wrong_associations(self):
         for section, a, b in [
             ("합성 경로","4단계","8단계"),

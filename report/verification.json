@@ -1,24 +1,36 @@
 {
-  "pages": 6,
-  "docx_tables": 8,
+  "pages": 7,
+  "docx_tables": 9,
   "docx_figures": 3,
   "solar_sections_verified": [
     "선정 근거",
     "합성 경로",
     "반응 조건",
-    "수율과 한계"
+    "수율과 한계",
+    "경로 집계",
+    "조건 재현",
+    "수율 기준선",
+    "출발물질 조달",
+    "생성물 확인",
+    "HATU 구조",
+    "1단계 전자 이동",
+    "2단계 전자 이동",
+    "1단계 형식전하",
+    "2단계 형식전하",
+    "1단계 성분 역할",
+    "2단계 성분 역할"
   ],
   "artifacts_sha256": {
     "evidence.json": "7a95ad267f17f1f7ec9c0cc7ab01964879b390eb50b0a3fec8be416e8613bf23",
     "structure_check.json": "ee7b8e9c2e7834ec9a6ef1dda13f9e5afb357bdfdeccdc4fd0d8b0ba3d2b6d0b",
     "figures/candidate_structures.png": "d50ee2604912c9552fdca335f589401d21b711e91c360c4ce03f391eb631bed0",
     "figures/main_route.png": "aaf13baa7038fa5af267b9af21ba1a2675da7d00b842fff3f41837162f37f131",
-    "figures/validation_errors.png": "7d8d69c80d9211d8cfca96b938a6a431e75c1865fd6d2b340f5b643532e4ec0a",
+    "figures/validation_errors.png": "528e09a6e5bb73c8fc6252fd73e6edf5dbf6cbb61a1537ff717bff3a3ffbe63f",
     "tables/candidates.csv": "60d3e16913c0e9dc919242b5b205027faa1f073f82a488346e75782d0c50d70d",
     "tables/conditions_top3.csv": "86d61694adba0b931fa423e4d5f4b9545d89ff16bec295fe535019d82d44e07a",
     "tables/route_steps.csv": "e253612cf775997df68b7214b9b42363e260fb4b4010d072a5775c81a4960378",
     "tables/yield_diagnostics.csv": "cde686d11a6f7262d03a834c219f0c9cc6c83aae2a0c934a88797f00905fab96"
   },
-  "docx_sha256": "1cbde1d2b92cc076cfec912dad984ba237cee9e53c38aae72c28345c3fc68841",
-  "pdf_sha256": "ff98acaa3f171b7d64722c4ef0b1b991a027a0949c4dd0275cfe39d33bfbf249"
+  "docx_sha256": "08b779bc1f9b7e7a83d6db8f4769cc4c5406fe0d839bdd302e3a7fa494d311e8",
+  "pdf_sha256": "29b93aa2694f1c9d27ac8927722e75cb75be16cdd75b5e67230c154bc56a698a"
 }

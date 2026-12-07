@@ -46,7 +46,7 @@ def benchmark_figure(output):
             y = 440 - 300 * value / maximum
             pen.rectangle((x-51, y, x+51, 439), fill=fill)
             pen.text((x, y-7), f"{value:.2f}", font=standard, anchor="mb", fill="#263d49")
-        for x, label in zip((left+117, left+350, left+580), ("시험 분할 10개", "전체 입력", "반응물만")):
+        for x, label in zip((left+117, left+350, left+580), ("시험 분할 10개", "전체 입력", "조건 생략")):
             pen.text((x, 470), label, font=standard, anchor="mm", fill="#263d49")
         pen.text((left+465, 531), f"같은 시험 반응 {count}건에서 입력 비교", font=standard, anchor="mm", fill="#405766")
     canvas.save(output)

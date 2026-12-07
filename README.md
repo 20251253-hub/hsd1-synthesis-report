@@ -1,8 +1,8 @@
 # 특발성 두개내압 항진증의 11β-HSD1 억제 후보 3종에 대한 합성 가능성 평가
 
-이 연구 브랜치에서는 아마이드 반응의 산과 아민이 학습 자료에 없을 때 생기는 성능 변화를 조사한다. [후속 실험 설계·재실행 방법](methods/amide_holdouts.md) · [6쪽 제출본을 만든 버전](https://github.com/20251253-hub/hsd1-synthesis-report/tree/367cdbc8378673f5b0ee8b8ae6491d4f805b6f40)
+제출 본문은 세 후보 중 CHEMBL4909099의 아마이드 형성과 Boc 제거를 중심으로 경로·조건·수율 모델의 적용 범위와 문헌 기전을 다룬다. 후속 부록은 산과 아민이 학습 자료에 없을 때의 예측 오차를 검증한 별도 계산 자료다. [제출 본문 PDF](report/final.pdf) · [Word](report/final.docx) · [검토 기록](report/submission-checks.json)
 
-**교수자 재현** · Windows x64에서 이 브랜치의 ZIP을 풀고 **`reproduce-all.cmd`를 한 번 더블클릭**한다. 첫 실행에는 인터넷 연결이 필요하다. 개인 API 키 없이 본문을 저장된 실험과 작성 기록에서 재생성하고, 후속 부록은 448개 분할 기록에서 다시 집계한다. 새 출력은 `runs/` 아래에 저장되며 본문의 PDF·Word 및 근거 파일 9개, 부록의 PDF·Word·CSV·JSON을 배포본 해시와 대조한다. 모델 재학습 절차는 [후속 실험 방법](methods/amide_holdouts.md)에 있다.
+**교수자 재현** · Windows x64에서 저장소 ZIP을 풀고 **`reproduce-all.cmd`를 한 번 더블클릭**한다. 첫 실행에는 인터넷 연결이 필요하다. 개인 API 키 없이 본문을 저장된 실험과 Solar의 두 작성 응답에서 재생성하고, 후속 부록은 448개 분할 기록에서 다시 집계한다. 새 출력은 `runs/` 아래에 저장되며 본문의 PDF·Word 및 근거 파일 9개, 부록의 PDF·Word·CSV·JSON을 배포본 해시와 대조한다. 모델 재학습 절차는 [후속 실험 방법](methods/amide_holdouts.md)에 있다.
 
 [후속 부록 PDF](report/amide-review/amide-holdouts.pdf) · [Word](report/amide-review/amide-holdouts.docx) · [448개 분할의 점수 CSV](report/amide-review/split_metrics.csv)
 
@@ -26,11 +26,13 @@ Windows 10/11 x64에서 ZIP을 풀거나 저장소를 복제한 후 **`run-repor
 
 API 키 없이 제출 당시 결과만 재현할 때는 `run-report.cmd -Replay`를 실행한다. 이 모드의 결과는 `runs/<실행>/final.pdf`에 저장된다.
 
-12월 6일 제출본은 PDF와 Word 모두 6쪽이며 표 8개, 그림 3개를 담았다. 2쪽은 비교 후보의 직접·연결 경로를, 3쪽은 공개 아마이드 반응 3,884건에서 두 기질을 대조한 결과를 설명한다. 4쪽은 중복 입력을 제외한 수율 오차와 10개 분할의 단순 평균 기준선을 비교한다. 5쪽은 출발물질별 대체 경로 수, Boc 제거 전후의 이론 질량, HATU 이름으로 기록된 두 구조를 다룬다. [문헌 기질 대조](experiment/evaluation/amide-literature-check.json) · [HATU 원자료 레코드](experiment/evaluation/hatu-literature.json) · [수율 시험 분할](experiment/evaluation/coverage.json)
+12월 7일 제출본은 PDF 7쪽, 이 PC의 Microsoft Word 출력 8쪽이며 표 9개와 그림 3개를 담았다. PDF 3–4쪽은 공개 자료의 기질 일치와 수율 예측 오차, 5쪽은 출발물질 대안·이론 질량·HATU 구조, 6쪽은 단계별 전자 이동·형식전하·시약 역할, 7쪽은 도구와 출처다. [문헌 기질 대조](experiment/evaluation/amide-literature-check.json) · [HATU 원자료 레코드](experiment/evaluation/hatu-literature.json) · [수율 시험 분할](experiment/evaluation/coverage.json)
+
+새로 작성할 때 Solar Pro 4가 `study_verify`를 호출해 Python으로 원자료를 검산한다. 같은 세션이 경로 집계의 대상, 수율 기준선의 분할 범위, 중성 아마이드 생성의 전하 수지를 다시 점검한다. 원 응답, 교정 응답, 작성 지침과 해시를 함께 보존하며 검토자는 제출 문장을 수동 편집하지 않는다. [작성 기록](report/solar-run.md) · [원 응답](report/authoring/initial-response.json) · [세 문단의 Solar 재작성 응답](report/authoring/scope-response.json) · [재검토 프롬프트](skill/synthesis-report/references/review-scope.md)
 
 기존 보고서를 제외한 복사본에서 새 Solar 세션으로 작성한 후 같은 Windows PC에서 빈 도구 캐시로 제출본을 복원했다. 재생성된 검산 JSON 2개, CSV 4개, 그림 3개, PDF 및 DOCX는 이 제출본의 파일과 각각 바이트까지 일치했다. [파일별 SHA-256](report/verification.json)
 
-[독립 재실행 검증 결과](reproducibility.json)에는 사용한 코드 버전, 새 Solar 세션, 한글 경로·오프라인 재현, 원본 모델과의 수치 비교가 담겨 있다. 세 후보의 대표 7단계에서 두 조건 모델의 1순위가 다시 일치했다. 대안 반응 29개의 Parrot 순위를 대조하려면 [원래의 6개 묶음](experiment/branch_review)과 [29개를 한꺼번에 입력한 결과](experiment/parrot_batch_check)를 함께 본다.
+[12월 6일 판본의 독립 재실행 기록](reproducibility.json)에는 당시 코드 버전과 원본 모델의 수치 비교가 담겨 있다. 세 후보의 대표 7단계에서 두 조건 모델의 1순위가 다시 일치했다. 12월 7일 판본의 원문 대조·쪽수·SMILES 재실행 결과는 [최종 검토 기록](report/submission-checks.json)에 있다. 대안 반응 29개의 Parrot 순위 비교에는 [원래의 6개 묶음](experiment/branch_review)과 [29개를 한꺼번에 입력한 결과](experiment/parrot_batch_check)를 사용했다.
 
 ### 개별 검산 명령
 

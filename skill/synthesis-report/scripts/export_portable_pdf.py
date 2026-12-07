@@ -61,7 +61,7 @@ def export(docx_path):
             # The component and temperature columns need different amounts of space.
             columns = [c.text for c in table.rows[0].cells]
             widths = {"용매와 시약": (.10,.20,.49,.21), "공통 성분": (.10,.19,.19,.52),
-                      "이 보고서에서 사용한 결과": (.24,.25,.51)}
+                      "이 보고서에서 사용한 결과": (.24,.25,.51), "2단계 · Boc 제거": (.18,.41,.41)}
             fractions = widths.get(columns[-1], widths.get(columns[-2], [1/len(columns)]*len(columns)))
             view = Table(data, colWidths=[(pdf.width-12)*f for f in fractions], repeatRows=1, hAlign="LEFT")
             view.setStyle(TableStyle([

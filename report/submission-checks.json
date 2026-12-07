@@ -1,0 +1,63 @@
+{
+  "assessment_date_KST": "2026-12-07",
+  "accepted_main": {
+    "final.docx": "08b779bc1f9b7e7a83d6db8f4769cc4c5406fe0d839bdd302e3a7fa494d311e8",
+    "final.pdf": "29b93aa2694f1c9d27ac8927722e75cb75be16cdd75b5e67230c154bc56a698a"
+  },
+  "course_evidence": [
+    "수업 제공 W12 pp. 58, 63–65",
+    "W13 pp. 16–17",
+    "02_반응과_전자이동_개선_v2.pdf pp. 83–84",
+    "수업 제공 예시 ZIP README"
+  ],
+  "course_notice_scope": "수업자료가 인용한 원 공지 TXT는 확인하지 못했다. 공개 저장소에는 수업자료 사본을 포함하지 않는다.",
+  "authorship": {
+    "model": "upstage/solar-pro4",
+    "session": "ses_daf3f9478ffeDiM7PwjzF0me4R",
+    "tool_call_id": "call_da6c11defb8649379e1ddb9c",
+    "raw_assistant_json_responses_matched": 2,
+    "unchanged_solar_fields": 13,
+    "revised_solar_fields": [
+      "경로 집계",
+      "수율 기준선",
+      "1단계 전자 이동"
+    ],
+    "narrative_sha256": "12b2f5ecdab2d298c1608df2f8113d461a31e39c0861fb0f671519ab8093ae9c"
+  },
+  "visual": {
+    "pdf_pages_inspected": 7,
+    "local_word_pages_inspected": 8,
+    "tables": 9,
+    "figures": 3,
+    "paragraphs_and_table_cells_checked": 181,
+    "supplement_pdf_pages": 6,
+    "supplement_local_word_pages": 9
+  },
+  "independent_authoring": {
+    "previous_report_present": false,
+    "different_solar_session": "ses_daf39966bffe39SeIeb89F32Y6",
+    "matching_experiment_tables_figures_and_json": 9,
+    "entrypoint": "run-report.cmd"
+  },
+  "case_rerun": {
+    "environment": "Windows host with the model installations and data already present",
+    "input": "CHEMBL4909099; seed 2026",
+    "same_selected_two_steps": true,
+    "number_of_returned_routes": {
+      "archived": 287,
+      "new": 290
+    },
+    "number_of_solved_routes": {
+      "archived": 53,
+      "new": 53
+    },
+    "same_first_rank_conditions": true,
+    "experimentally_isolated_yields": "unmeasured"
+  },
+  "supplement": {
+    "splits": 448,
+    "study": "공개 아마이드 반응의 분할별 원수치 집계",
+    "docx_table_values_rechecked": 288
+  },
+  "scope": "독립 재집필은 문장이 달라질 수 있다. 제출본 복원은 저장된 Solar 응답을 사용해 파일 단위로 대조한다. 다른 PC의 보안 정책·망 설정, 실험 수율·표적 효능은 검증 범위 밖이다."
+}

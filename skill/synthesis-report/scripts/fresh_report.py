@@ -10,6 +10,7 @@ import json
 import os
 from pathlib import Path
 import re
+from statistics import median
 import shutil
 import subprocess
 import sys
@@ -28,7 +29,9 @@ from condition_labels import components
 
 ROOT = Path(__file__).resolve().parents[3]
 SKILL = Path("skill/synthesis-report")
-SECTIONS = ("선정 근거", "합성 경로", "반응 조건", "수율과 한계")
+SECTIONS = ("선정 근거", "합성 경로", "반응 조건", "수율과 한계", "경로 집계", "조건 재현", "수율 기준선",
+            "출발물질 조달", "생성물 확인", "HATU 구조", "1단계 전자 이동", "2단계 전자 이동",
+            "1단계 형식전하", "2단계 형식전하", "1단계 성분 역할", "2단계 성분 역할")
 MODEL = "upstage/solar-pro4"
 CLI_VERSION = "1.19.6"
 CLI_PACKAGE = f"https://registry.npmjs.org/opencode-windows-x64/-/opencode-windows-x64-{CLI_VERSION}.tgz"
@@ -128,13 +131,40 @@ def compact_evidence(work):
     direct = next(c["steps"] for c in data["candidates"] if c["id"] == extension["id"])
     az = data["test_metrics"]["DRFP-RF"]
     counts = literature["counts"]
+    structures = read_json(report / "structure_check.json")
+    acid = data["main_stock_alternatives"][structures[0]["acid_smiles"]]
+    amine = data["main_stock_alternatives"][structures[0]["protected_amine_smiles"]]
+    center = data["archived_route_counts"][data["main_candidate"]]
+    parrot = data["parrot_batch_comparison"]
+    hatu = read_json(work/"experiment/evaluation/hatu-literature.json")
+    split_checks = coverage["split_overlap_checks"]
+    model_errors = [s["no_identical_training_input"]["mae_points"] for s in split_checks]
+    baseline_errors = [s["constant_training_mean"]["mae_points"] for s in split_checks]
     citations = {
         "합성 경로": [f"직접 경로 {direct}단계", f"중간체 연결 경로 {len(extension['forward_reactions'])}단계"],
         "반응 조건": [f"{literature['unique_reaction_ids']:,}건", f"같은 산 {counts['exact_acid']}건", f"같은 아민 {counts['exact_amine']}건"],
         "수율과 한계": [f"전체 {overlap['test_rows']}건(MAE {az['test_mae_points']:.2f}%p, R² {az['test_r2']:.3f})",
                      f"중복 {overlap['overlapping_test_rows']}건 제외 후 {novel['n_test']}건(MAE {novel['mae_points']:.2f}%p, R² {novel['r2']:.3f})"],
     }
-    return {"중심 후보": data["main_candidate"],"선정 기록": selections, "대표 경로와 재고 완결 탐색": [
+    return {"중심 후보": data["main_candidate"],"선정 기록": selections,
+            "고찰 근거": {
+                "중심 후보 경로 집계":{"반환한 경로 기록 수":center["returned"],"반응 문자열 집합이 다른 완결 경로 수":center["distinct_solved_reaction_sets"]},
+                "대표 2단계 경로의 두 말단을 한 번에 하나씩 제외한 재집계":{"카복실산을 제외하고 남은 경로 수":acid["avoiding"],"Boc 보호 아민을 제외하고 남은 경로 수":amine["avoiding"],
+                    "보호 아민을 제외한 최단 단계 수":amine["shortest"],"계산 범위":"보관된 완결 경로의 말단. 실제 공급처 재고는 조사하지 않음"},
+                "단계별 이론 양성자 첨가 이온 m/z":[round(r["protonated_mz"],4) for r in structures],
+                "두 이론 이온의 m/z 차이":round(structures[0]["protonated_mz"]-structures[1]["protonated_mz"],4),
+                "HATU 명칭과 결합 위치":{"공개 자료의 HATU 이름 행 수":len(hatu["records"]),
+                    "공개 자료와 결정 구조":"중심 탄소가 고리 질소에 결합한 N-옥사이드",
+                    "ASKCOS 요청":"단계 반응 SMILES, 추가 시약 없음",
+                    "ASKCOS가 반환한 첫 번째 추천 조합의 HATU":"중심 탄소가 산소를 거쳐 고리에 연결됨"},
+                "Parrot 입력 묶음 재계산":{"동일 묶음 수":parrot["groups"],"동일 묶음에서 순위·점수까지 재현된 조건 행":parrot["all_rows"],
+                    "순서 유지·묶음 변경 시 반응 수":parrot["alternative_reactions"],"1순위 변경 반응 수":parrot["alternative_reactions"]-parrot["top1_matched"],
+                    "상위 세 순위 비교 행":parrot["top3_rows"],"그중 같은 순위에서 조합이 일치한 행":parrot["top3_matched"]},
+                "중복 제외 분할의 MAE 중앙값과 비교":{"분할 수":len(split_checks),"DRFP-RF":round(median(model_errors),2),
+                    "학습 수율 평균 기준선":round(median(baseline_errors),2),
+                    "모델 MAE가 더 작은 분할 수":sum(a<b for a,b in zip(model_errors,baseline_errors))},
+                "전자 이동·형식전하·문헌":(work/SKILL/"references/mechanism-evidence.md").read_text(encoding="utf-8")},
+            "대표 경로와 재고 완결 탐색": [
                 {"후보":c["id"],"분류":"중심 후보" if c["id"]==data["main_candidate"] else "비교 후보",
                  "대표 경로의 총 단계 수":c["steps"],"시도 횟수":c["total_runs"],
                  "그중 재고 완결 경로가 한 개 이상 나온 횟수":c["solved_runs"]}
@@ -157,6 +187,25 @@ def compact_evidence(work):
                           "결정계수":round(v["test_r2"],3)} for k,v in data["test_metrics"].items()]}
 
 
+def author_environment(agent, cache, key):
+    return dict(os.environ, UPSTAGE_API_KEY=key, OPENCODE_CONFIG=str(agent/"opencode.json"), OPENCODE_DISABLE_AUTOUPDATE="1",
+                XDG_CONFIG_HOME=str(agent/"config"), XDG_DATA_HOME=str(agent/"data"),
+                XDG_STATE_HOME=str(agent/"state"), XDG_CACHE_HOME=str(cache/"opencode-cache"))
+
+
+def ask_author(exe, agent, env, prompt, session=None):
+    args = [str(exe),"run","--format","json","--model",MODEL,"--agent","report-author"]
+    if session:
+        args.extend(["--session",session])
+    result = subprocess.run([*args,"--",prompt],cwd=agent,env=env,capture_output=True,encoding="utf-8",timeout=360)
+    events = [json.loads(line) for line in result.stdout.splitlines() if line.strip().startswith("{")]
+    errors = [e.get("error", {}) for e in events if e.get("type")=="error"]
+    if result.returncode or errors:
+        status = [(e.get("name"), e.get("data",{}).get("statusCode")) for e in errors]
+        raise RuntimeError(f"OpenCode did not generate a report (exit {result.returncode}, {status}).")
+    return events
+
+
 def generate(work, cache, key, feedback=None):
     exe = prepare_opencode(cache)
     # The model sees only the current skill and verified inputs, never a previous report or session.
@@ -168,31 +217,32 @@ def generate(work, cache, key, feedback=None):
     author_skill = (work/SKILL/"SKILL.md").read_text(encoding="utf-8")
     dump(cfg, {
         "model": MODEL, "enabled_providers":["upstage"], "share":"disabled",
-        "permission":{"*":"deny"},
+        "permission":{"*":"deny","study_verify":"allow"},
+        "mcp":{"study":{"type":"local","command":[sys.executable,"-X","utf8",str(work/SKILL/"scripts/author_evidence_tool.py")],
+                        "enabled":True,"timeout":90000}},
         "agent":{"report-author":{"description":"Korean organic synthesis report author","mode":"primary",
                     "temperature":0,"prompt":"당신은 유기화학 기말 연구보고서의 저자다. 아래 스킬을 집필 지침으로 따른다. 사실은 제공된 자료에서 확인하고, 한국어 산문은 직접 구성한다.\n\n"+author_skill}},
         "provider":{"upstage":{"npm":"@ai-sdk/openai-compatible","name":"Upstage",
             "options":{"baseURL":"https://api.upstage.ai/v1","apiKey":"{env:UPSTAGE_API_KEY}"},
             "models":{"solar-pro4":{"name":"Solar Pro 4","limit":{"context":131072,"output":8192}}}}}
     })
-    env = dict(os.environ, UPSTAGE_API_KEY=key, OPENCODE_CONFIG=str(cfg), OPENCODE_DISABLE_AUTOUPDATE="1",
-               XDG_CONFIG_HOME=str(agent/"config"), XDG_DATA_HOME=str(agent/"data"),
-               XDG_STATE_HOME=str(agent/"state"), XDG_CACHE_HOME=str(cache/"opencode-cache"))
-    # Give the text directly to the provider; an attachment may require a file-reading tool.
-    prompt = ("다음은 이번 독립 실행에서 검산한 실험 자료다. 기말 보고서에 들어갈 네 절을 작성해 "
-              "JSON 객체 하나로 반환하라.\n\n"+evidence.read_text(encoding="utf-8")+
-              "\n각 절의 결론을 쓰기 전에 ‘절별 정량 표기’의 비교 대상·건수·측정값을 빠짐없이 짝지어라. "
+    env = author_environment(agent,cache,key)
+    prompt = ("먼저 study_verify 도구를 인수 없이 직접 호출하라. Python이 이번 실행의 원자료를 다시 검산한다. "
+              "도구가 반환한 근거로 본문, 고찰, 단계별 기전 표의 셀을 모두 직접 작성하라. "
+              "각 값은 한국어 문자열이다. JSON 키는 다음과 같다. "+json.dumps(SECTIONS,ensure_ascii=False)+"\n"
+              "JSON 객체 하나로 반환하라."
+              "\n수율과 한계에는 도구 결과의 ‘절별 정량 표기’에서 전체·제외·잔여 세 행 수와 각각의 측정값을 모두 옮겨 해당 집단과 짝지어라. "
               "1단계 조건은 모델 이름을 먼저 쓰고 그 모델의 시약과 용매를 이어서 설명하라.")
     if feedback:
         prompt += "\n이전 독립 생성에서 검산에 실패한 항목은 다음과 같다. 이번에는 원자료로 이 항목을 확인하라. "+feedback
-    result = subprocess.run([str(exe),"run","--format","json","--model",MODEL,"--agent","report-author","--",prompt],
-                            cwd=agent,env=env,capture_output=True,encoding="utf-8",timeout=360)
-    events = [json.loads(line) for line in result.stdout.splitlines() if line.strip().startswith("{")]
-    errors = [e.get("error", {}) for e in events if e.get("type")=="error"]
-    if result.returncode or errors:
-        status = [(e.get("name"), e.get("data",{}).get("statusCode")) for e in errors]
-        raise RuntimeError(f"OpenCode did not generate a report (exit {result.returncode}, {status}).")
-    text = "".join(e["part"]["text"] for e in events if e.get("type")=="text").strip()
+    events = ask_author(exe,agent,env,prompt)
+    calls = [i for i,e in enumerate(events) if e.get("type")=="tool_use" and
+             e.get("part",{}).get("tool")=="study_verify" and e["part"].get("state",{}).get("status")=="completed"]
+    receipt = agent/"tool-verified-evidence.json"
+    if not calls or not receipt.is_file() or sha(receipt)!=sha(evidence):
+        raise NarrativeError("Solar must call study_verify successfully and receive the independently verified evidence")
+    call = events[calls[-1]]["part"]
+    text = "".join(e["part"]["text"] for e in events[calls[-1]+1:] if e.get("type")=="text").strip()
     if text.startswith("```") and text.endswith("```"):
         text = text.split("\n",1)[1].rsplit("```",1)[0].strip()
     try:
@@ -200,7 +250,7 @@ def generate(work, cache, key, feedback=None):
     except json.JSONDecodeError as error:
         raise NarrativeError("Solar did not return a JSON object") from error
     if not isinstance(sections,dict) or set(sections)!=set(SECTIONS) or any(not isinstance(v,str) or not v.strip() for v in sections.values()):
-        raise NarrativeError("Solar did not return four complete narrative sections")
+        raise NarrativeError("Solar returned missing or unexpected narrative fields")
     narrative = work/"report/solar-text.json"
     narrative.write_text(text+"\n",encoding="utf-8",newline="\n")
     usage = [e["part"]["tokens"] for e in events if e.get("type")=="step_finish"]
@@ -208,7 +258,54 @@ def generate(work, cache, key, feedback=None):
     return {"provider":"Upstage Console","model":MODEL,"opencode_version":CLI_VERSION,
             "session":session,"finished_utc":datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "skill_sha256":skill_digest(author_skill),"skill_hash_format":"UTF-8 LF","evidence_sha256":sha(evidence),
-            "narrative_sha256":sha(narrative),"token_usage":usage}
+            "narrative_sha256":sha(narrative),"token_usage":usage,
+            "author_evidence_tool":{"name":call["tool"],"status":call["state"]["status"],
+                                    "call_id":call["callID"],"result_sha256":sha(receipt)}}
+
+
+REVIEW_FIELDS = {"경로 집계","수율 기준선","1단계 전자 이동"}
+
+
+def review_scopes(session_work, output_work, cache, key, meta):
+    report = output_work/"report"
+    trace = report/"authoring"
+    trace.mkdir()
+    original = trace/"initial-response.json"
+    shutil.copyfile(report/"solar-text.json",original)
+    if sha(original) != meta["narrative_sha256"]:
+        raise ValueError("The draft differs from the initial Solar response")
+    prompt = (output_work/SKILL/"references/review-scope.md").read_text(encoding="utf-8")
+    agent = session_work/"author"
+    events = ask_author(prepare_opencode(cache),agent,author_environment(agent,cache,key),prompt,meta["session"])
+    if {e["sessionID"] for e in events if e.get("sessionID")} != {meta["session"]}:
+        raise ValueError("The scope review came from another session")
+    text = "".join(e["part"]["text"] for e in events if e.get("type")=="text").strip()
+    if text.startswith("```") and text.endswith("```"):
+        text = text.split("\n",1)[1].rsplit("```",1)[0].strip()
+    revision = trace/"scope-response.json"
+    revision.write_text(text+"\n",encoding="utf-8",newline="\n")
+    changes = read_json(revision)
+    if not isinstance(changes,dict) or set(changes)!=REVIEW_FIELDS or not all(isinstance(v,str) and v.strip() for v in changes.values()):
+        raise NarrativeError("Solar must return exactly the requested three scope-review paragraphs")
+    dump(report/"solar-text.json",{**read_json(original),**changes})
+    meta = dict(meta, narrative_sha256=sha(report/"solar-text.json"))
+    meta["scope_review"] = {"session":meta["session"],"prompt_sha256":skill_digest(prompt),
+         "initial_sha256":sha(original),"revision_sha256":sha(revision),"fields":sorted(changes),
+         "finished_utc":datetime.now(timezone.utc).isoformat(timespec="seconds"),
+         "token_usage":[e["part"]["tokens"] for e in events if e.get("type")=="step_finish"]}
+    return meta
+
+
+def verify_author_sources(work,meta):
+    report = work/"report"
+    trace = report/"authoring"
+    info = meta["scope_review"]
+    before,revision = trace/"initial-response.json",trace/"scope-response.json"
+    prompt = (work/SKILL/"references/review-scope.md").read_text(encoding="utf-8")
+    if (info["session"]!=meta["session"] or sha(before)!=info["initial_sha256"] or sha(revision)!=info["revision_sha256"]
+        or info["prompt_sha256"]!=skill_digest(prompt) or set(read_json(revision))!=REVIEW_FIELDS
+        or {**read_json(before),**read_json(revision)}!=read_json(report/"solar-text.json")):
+        raise ValueError("Published paragraphs differ from the recorded Solar authoring history")
 
 
 def build(work, cache, replay, key=None, feedback=None):
@@ -234,19 +331,16 @@ def build(work, cache, replay, key=None, feedback=None):
         dump(rebuilt_input, compact_evidence(work))
         if sha(rebuilt_input) != meta["evidence_sha256"]:
             raise ValueError("Published Solar evidence differs from the rebuilt author input")
+        receipt = meta.get("author_evidence_tool",{})
+        if (receipt.get("name")!="study_verify" or receipt.get("status")!="completed" or
+                not receipt.get("call_id") or receipt.get("result_sha256")!=sha(rebuilt_input)):
+            raise ValueError("The recorded author tool call does not match the rebuilt evidence")
         shutil.copyfile(published/"solar-text.json",report/"solar-text.json")
+        shutil.copytree(published/"authoring",report/"authoring")
     else:
         meta = generate(work,cache,key,feedback)
-    dump(report/"solar-run.json",meta)
-    record = (f"# Solar Pro 4 작성 기록\n\n- 제공자: {meta['provider']}\n- 모델: `{meta['model']}`"
-              f"\n- OpenCode: {meta['opencode_version']}\n- 생성 시각(UTC): {meta['finished_utc']}"
-              f"\n- 세션: `{meta['session']}`\n- 스킬 SHA-256: `{meta['skill_sha256']}`"
-              f"\n- 검산 입력 SHA-256: `{meta['evidence_sha256']}`\n- 본문 SHA-256: `{meta['narrative_sha256']}`\n")
-    (report/"solar-run.md").write_text(record,encoding="utf-8",newline="\n")
-    execute(work,"render.py","--solar-text",str(report/"solar-text.json"))
-    normalize_office_package(report/"final.docx")
-    export(report/"final.docx")
-    verify_documents(report)
+        meta = review_scopes(work,work,cache,key,meta)
+    finish_report(work,meta)
     if replay:
         reference = read_json(ROOT/"report/verification.json")
         rebuilt = read_json(report/"verification.json")
@@ -255,6 +349,23 @@ def build(work, cache, replay, key=None, feedback=None):
                 raise ValueError(f"Published report replay differs: {field}")
         print("Replay matches the published evidence, DOCX and PDF (SHA-256).",flush=True)
     return report
+
+
+def finish_report(work,meta):
+    report = work/"report"
+    verify_author_sources(work,meta)
+    dump(report/"solar-run.json",meta)
+    record = (f"# Solar Pro 4 작성 기록\n\n- 제공자: {meta['provider']}\n- 모델: `{meta['model']}`"
+              f"\n- OpenCode: {meta['opencode_version']}\n- 생성 시각(UTC): {meta['finished_utc']}"
+              f"\n- 세션: `{meta['session']}`\n- 스킬 SHA-256: `{meta['skill_sha256']}`"
+              f"\n- 검산 입력 SHA-256: `{meta['evidence_sha256']}`\n- 본문 SHA-256: `{meta['narrative_sha256']}`\n")
+    record += f"- Solar가 호출한 Python 검산 도구: {meta['author_evidence_tool']['name']} ({meta['author_evidence_tool']['call_id']})\n"
+    record += f"- 동일 Solar 세션의 최종 근거 범위 검토(UTC): {meta['scope_review']['finished_utc']} · authoring/scope-response.json\n"
+    (report/"solar-run.md").write_text(record,encoding="utf-8",newline="\n")
+    execute(work,"render.py","--solar-text",str(report/"solar-text.json"))
+    normalize_office_package(report/"final.docx")
+    export(report/"final.docx")
+    verify_documents(report)
 
 
 def verify_comparisons(prose, evidence):
@@ -301,12 +412,19 @@ def verify_comparisons(prose, evidence):
 
     az = next(row for row in evidence["공개 시험 분할"] if row["모델"] == "DRFP-RF")
     overlap = evidence["DRFP-RF AZ 분할 1 중복 제외"]
-    az_text = prose["수율과 한계"].partition("DRFP")[2].replace(",", "")
-    for label, expected in ((r"MAE|평균\s*절대\s*오차", [az["MAE (%p)"], overlap["잔여 MAE (%p)"]]),
-                            (r"R²|R\^2|결정계수", [az["결정계수"], overlap["잔여 결정계수"]])):
-        values = re.findall(r"(?:"+label+r")(?:는|은|가|이|값|:|\s)*([−-]?\d+(?:\.\d+)?)", az_text)
-        distinct_runs = [v for v, _ in groupby(float(x.replace("−","-")) for x in values)]
-        if not distinct_runs or distinct_runs != expected * (len(distinct_runs) // 2):
+    spans = re.split(r"(Yield-BERT|DRFP(?:-RF)?)",prose["수율과 한계"].replace(",",""))
+    az_text = " ".join(segment for model,segment in zip(spans[1::2],spans[2::2]) if model.startswith("DRFP"))
+    sizes = (overlap["전체 시험 행"],overlap["잔여 행"])
+    for label, expected in ((r"MAE|평균\s*절대\s*오차", (az["MAE (%p)"], overlap["잔여 MAE (%p)"])),
+                            (r"R²|R\^2|결정계수", (az["결정계수"], overlap["잔여 결정계수"]))):
+        observed = set()
+        for metric in re.finditer(r"(?:"+label+r")(?:는|은|가|이|값|:|\s)*([−-]?\d+(?:\.\d+)?)",az_text):
+            # Match a score to the population it describes, including later restatements.
+            sample_sizes = [int(n) for n in re.findall(r"(\d+)\s*(?:건|행|개|반응)",az_text[:metric.start()]) if int(n) in sizes]
+            if not sample_sizes or float(metric[1].replace("−","-"))!=expected[sizes.index(sample_sizes[-1])]:
+                raise NarrativeError(f"Incorrect DRFP {label} for the stated sample")
+            observed.add(sample_sizes[-1])
+        if observed!=set(sizes):
             raise NarrativeError(f"Incorrect full or overlap-excluded DRFP {label}")
     counts = [int(x) for x in re.findall(r"(\d+)\s*(?:개|건|행|반응)",az_text)]
     target = [overlap["전체 시험 행"],overlap["학습에 쓰인 train·valid 입력과 동일한 시험 행"],overlap["잔여 행"]]
@@ -315,7 +433,7 @@ def verify_comparisons(prose, evidence):
     excluded = [int(x) for x in re.findall(r"(\d+)\s*(?:개|건|행)(?:을|를)?\s*제외",az_text)]
     if ([n for n, _ in groupby(relevant)][:3] != target or
             any(n != target[2] for n in labelled) or any(n != target[1] for n in excluded)):
-        raise NarrativeError("Incorrect full, excluded or retained test counts")
+        raise NarrativeError(f"DRFP 전체 {target[0]}건 → 동일 입력 {target[1]}건 제외 → 잔여 {target[2]}건 순서로 세 건수를 모두 써야 합니다.")
 
 
 def verify_documents(report):
@@ -324,7 +442,7 @@ def verify_documents(report):
     if not 1 <= len(pages) <= 20 or any(not text.strip() for text in page_text):
         raise ValueError("Invalid PDF length or empty page")
     doc = Document(report/"final.docx")
-    if len(doc.inline_shapes) != 3 or len(doc.tables) != 8:
+    if len(doc.inline_shapes) != 3 or len(doc.tables) != 9:
         raise ValueError("Missing report structures or tables")
     compact = lambda text: "".join(text.split())
     full_text = compact("".join(page_text))
@@ -344,6 +462,19 @@ def verify_documents(report):
     if "Boc" not in route or not any(term in prose["수율과 한계"] for term in ("미확정", "확정할 수 없", "확정되지 않", "미정")):
         raise NarrativeError("Missing protecting-group interpretation or yield limitation")
     body = " ".join(prose.values())
+    conditions = prose["반응 조건"]
+    if re.search(r"두\s*단계\s*모두[^.]{0,32}축합제[^.]{0,24}다르",conditions):
+        raise NarrativeError("Only step 1 has different coupling reagents; step 2 agrees on DCM and TFA")
+    if re.search(r"(?:ASKCOS(?: FP)?|모델)(?:의|에)?\s*입력\s*구조[는가은][^.]{0,70}(?:O-연결|산소를 거쳐)",prose["HATU 구조"]):
+        raise NarrativeError("The O-linked HATU structure is in the ASKCOS recommendation output")
+    if re.search(r"(?:공개|시험 분할)[^.!?]{0,60}(?:분리 수율을 직접 대조|측정된 분리 수율을 비교)",conditions):
+        raise NarrativeError("The archive has no matched substrates; propose a new comparison experiment")
+    if "아마이드" not in prose["선정 근거"] or not any(w in prose["선정 근거"] for w in ("탈보호","Boc","보호기")):
+        raise NarrativeError("Selection needs the stated reason to study the central two-step route")
+    if re.search(r"[a-z]+_[a-z_]+|(?<![A-Za-z0-9_])null(?![A-Za-z0-9_])",body):
+        raise NarrativeError("An internal field name or null value leaked into the narrative")
+    if "비공유전자쌍을 양성자화" in body or "비공유 전자쌍을 양성자화" in body:
+        raise NarrativeError("The oxygen atom accepts a proton via its lone pair")
     # Check each comparison in its own paragraph before accepting a new submission.
     evidence = compact_evidence(report.parent)
     verify_comparisons(prose, evidence)

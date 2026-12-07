@@ -2,22 +2,62 @@
   "provider": "Upstage Console",
   "model": "upstage/solar-pro4",
   "opencode_version": "1.19.6",
-  "session": "ses_db6c9e500ffewnVeUfDYga6GVu",
-  "finished_utc": "2026-12-06T02:37:03+00:00",
-  "skill_sha256": "8b47e40c6c69cb381473992aba2b452af4acd8e3617b3eca65c4fd02598cd128",
+  "session": "ses_daf3f9478ffeDiM7PwjzF0me4R",
+  "finished_utc": "2026-12-07T13:45:29+00:00",
+  "skill_sha256": "684df8617d3d2ae232cf8449d76430373d9c864043e653b88dd179f40dad22db",
   "skill_hash_format": "UTF-8 LF",
-  "evidence_sha256": "40e8daa205a531dc6241ace9ebe351634e8abd3b0c45fd782325f6b137eb75da",
-  "narrative_sha256": "8c5eb91d57eba8987f7d2109a48fef543de763e2cbaa91f44cb6e4e53f7b6e30",
+  "evidence_sha256": "f5a21beff193b8d54ba4e32d62d704a85e3722c2339db493f4372ebc419eaae3",
+  "narrative_sha256": "12b2f5ecdab2d298c1608df2f8113d461a31e39c0861fb0f671519ab8093ae9c",
   "token_usage": [
     {
-      "total": 4031,
-      "input": 3240,
-      "output": 791,
+      "total": 3338,
+      "input": 3331,
+      "output": 7,
       "reasoning": 0,
       "cache": {
         "write": 0,
         "read": 0
       }
+    },
+    {
+      "total": 8309,
+      "input": 4931,
+      "output": 2258,
+      "reasoning": 0,
+      "cache": {
+        "write": 0,
+        "read": 1120
+      }
     }
-  ]
+  ],
+  "author_evidence_tool": {
+    "name": "study_verify",
+    "status": "completed",
+    "call_id": "call_da6c11defb8649379e1ddb9c",
+    "result_sha256": "f5a21beff193b8d54ba4e32d62d704a85e3722c2339db493f4372ebc419eaae3"
+  },
+  "scope_review": {
+    "session": "ses_daf3f9478ffeDiM7PwjzF0me4R",
+    "prompt_sha256": "67fe3f7a427c1ea5db04116c69945a4bae29d60b925d515df8fab1ca078d9894",
+    "initial_sha256": "e5744e2e35ce4839fc567dc822520f0b9af35a428671a73569e0779022a9e4ec",
+    "revision_sha256": "0c03dd62a093b0889efe57631b02d12685c37e5992b6e2952ea857b1c935d4ac",
+    "fields": [
+      "1단계 전자 이동",
+      "경로 집계",
+      "수율 기준선"
+    ],
+    "finished_utc": "2026-12-07T13:48:58+00:00",
+    "token_usage": [
+      {
+        "total": 8974,
+        "input": 4178,
+        "output": 316,
+        "reasoning": 0,
+        "cache": {
+          "write": 0,
+          "read": 4480
+        }
+      }
+    ]
+  }
 }
